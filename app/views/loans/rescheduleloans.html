@@ -1,176 +1,124 @@
-<div ng-controller="RescheduleLoansRequestController">
+<div class="ui-v2 lf-page" ng-controller="RescheduleLoansRequestController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.heading.rescheduleloan' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.rescheduleloan' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.rescheduleloan' | translate}}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-calendar"></i> {{'label.heading.rescheduleloan' | translate}}
-		</div>
+	<div class="ui-card">
+		<form name="createloanrescheduleform" novalidate="" rc-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
 
-		<form name="createloanrescheduleform" novalidate="" class="form-horizontal" rc-submit="submit()">
-			<api-validate></api-validate>
+				<div class="ui-section">
+					<div class="ui-grid">
+						<div class="ui-field">
+							<label for="rescheduleFromDate">{{'label.input.installmentOn' | translate}}<span class="required">*</span></label>
+							<input id="rescheduleFromDate" type="text" name="rescheduleFromDate" datepicker-pop="dd MMMM yyyy"
+								   class="form-control" ng-model="formData.rescheduleFromDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
+						</div>
+						<div class="ui-field">
+							<label for="submittedOnDate">{{'label.input.submittedOnDate' | translate}}<span class="required">*</span></label>
+							<input id="submittedOnDate" type="text" name="submittedOnDate" datepicker-pop="dd MMMM yyyy"
+								   class="form-control" ng-model="formData.submittedOnDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
+						</div>
+						<div class="ui-field">
+							<label>{{'label.input.rescheduleReasonId' | translate}}<span class="required">*</span></label>
+							<select chosen="codes" class="form-control" value="{{rescheduleReasonCode.id}}"
+									ng-options="rescheduleReasonCode.id as rescheduleReasonCode.name for rescheduleReasonCode in codes"
+									ng-model="formData.rescheduleReasonId">
+								<option style="display:none" value="">{{'label.menu.rescheduleReason' | translate}}</option>
+							</select>
+						</div>
+						<div class="ui-field ui-span-all">
+							<label>{{ 'label.input.comments' | translate }}</label>
+							<textarea rows="2" class="form-control" ng-model="comments"></textarea>
+						</div>
+					</div>
+				</div>
 
-			<div class="form-group">
-				<label class="control-label col-sm-3">{{'label.input.installmentOn' | translate}}<span class="required">*</span></label>
-				<div class="col-sm-4">
-					<input id="rescheduleFromDate" type="text" name="rescheduleFromDate" datepicker-pop="dd MMMM yyyy"
-						   class="form-control" ng-model="formData.rescheduleFromDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
-				</div>
-			</div>
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.rescheduleoptions' | translate}}</h4>
+					</div>
+					<div class="ui-grid">
+						<div class="ui-field ui-span-all">
+							<label class="ui-check"><input type="checkbox" ng-model="changeRepaymentDate"> {{ 'label.input.changeRepaymentDate' | translate }}</label>
+						</div>
+						<div class="ui-field" ng-show="changeRepaymentDate">
+							<label for="adjustedDueDate">{{ 'label.input.installemtrescheduledto' | translate }}</label>
+							<input id="adjustedDueDate" type="text" name="adjustedDueDate" datepicker-pop="dd MMMM yyyy"
+								   class="form-control" ng-model="formData.adjustedDueDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
+						</div>
 
-			<div class="form-group">
-				<label class="control-label col-sm-3">{{'label.input.rescheduleReasonId' | translate}}<span class="required">*</span></label>
-				<div class="col-sm-4">
-					<select chosen="codes" class="form-control" value="{{rescheduleReasonCode.id}}"
-							ng-options="rescheduleReasonCode.id as rescheduleReasonCode.name for rescheduleReasonCode in codes"
-							ng-model="formData.rescheduleReasonId">
-						<option style="display:none" value="">{{'label.menu.rescheduleReason' | translate}}</option>
-					</select>
-				</div>
-			</div>
+						<div class="ui-field ui-span-all">
+							<label class="ui-check"><input type="checkbox" ng-model="introduceGracePeriods"> {{ 'label.input.introduceGracePeriods' | translate }}</label>
+						</div>
+						<div class="ui-field" ng-show="introduceGracePeriods">
+							<label for="principalgrace">{{ 'label.input.graceOnPrincipal' | translate }}</label>
+							<input id="principalgrace" type="text" class="form-control" ng-model="formData.graceOnPrincipal">
+						</div>
+						<div class="ui-field" ng-show="introduceGracePeriods">
+							<label for="interestgrace">{{ 'label.input.graceOnInterest' | translate }}</label>
+							<input id="interestgrace" class="form-control" type="text" ng-model="formData.graceOnInterest">
+						</div>
 
-			<div class="form-group">
-				<label class="control-label col-sm-3">{{'label.input.submittedOnDate' | translate}}<span class="required">*</span></label>
-				<div class="col-sm-4">
-					<input id="submittedOnDate" type="text" name="submittedOnDate" datepicker-pop="dd MMMM yyyy"
-						   class="form-control" ng-model="formData.submittedOnDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
-				</div>
-			</div>
+						<div class="ui-field ui-span-all">
+							<label class="ui-check"><input type="checkbox" ng-model="extendRepaymentPeriod"> {{ 'label.input.extendRepaymentPeriod' | translate }}</label>
+						</div>
+						<div class="ui-field" ng-show="extendRepaymentPeriod">
+							<label for="newrepayments">{{ 'label.input.noofnewrepayments' | translate }}</label>
+							<input id="newrepayments" type="text" class="form-control" ng-model="formData.extraTerms">
+						</div>
 
-			<div class="form-group">
-				<label class="control-label col-sm-3">{{ 'label.input.comments' | translate }}</label>
-				<div class="col-sm-4">
-					<textarea rows="2" class="form-control" ng-model="comments"></textarea>
-				</div>
-			</div>
+						<div class="ui-field ui-span-all">
+							<label class="ui-check"><input type="checkbox" ng-model="adjustinterestrates"> {{ 'label.input.adjustinterestrates' | translate }}</label>
+						</div>
+						<div class="ui-field" ng-show="adjustinterestrates">
+							<label for="newinterestrate">{{ 'label.input.newinterestrate' | translate }}</label>
+							<input id="newinterestrate" type="text" class="form-control" ng-model="formData.newInterestRate">
+						</div>
 
-			<div class="ca-section-heading">
-				<i class="fa fa-sliders"></i> {{'label.heading.rescheduleoptions' | translate}}
-			</div>
+						<div class="ui-field ui-span-all">
+							<label class="ui-check"><input type="checkbox" ng-model="changeEMI"> {{ 'label.input.changeEMI' | translate }}</label>
+						</div>
+						<div class="ui-field" data-ng-show="changeEMI">
+							<label>{{ 'label.input.emi.change.upto' | translate }}</label>
+							<input id="adjustedDueDate" type="text" name="adjustedDueDate" datepicker-pop="dd MMMM yyyy"
+								   class="form-control" ng-model="formData.endDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
+						</div>
+						<div class="ui-field" data-ng-show="changeEMI">
+							<label>{{ 'label.input.new.emi' | translate }}</label>
+							<input id="interestgrace" class="form-control" type="text" ng-model="formData.emi">
+						</div>
 
-			<div class="form-group">
-				<div class="col-sm-offset-3 col-sm-4">
-					<label>
-						<input type="checkbox" ng-model="changeRepaymentDate">&nbsp;
-						{{ 'label.input.changeRepaymentDate' | translate }}
-					</label>
-				</div>
-			</div>
-			<div class="form-group" ng-show="changeRepaymentDate">
-				<label class="control-label col-sm-3">{{ 'label.input.installemtrescheduledto' | translate }}</label>
-				<div class="col-sm-4">
-					<input id="adjustedDueDate" type="text" name="adjustedDueDate" datepicker-pop="dd MMMM yyyy"
-						   class="form-control" ng-model="formData.adjustedDueDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
-				</div>
-			</div>
-
-			<div class="form-group">
-				<div class="col-sm-offset-3 col-sm-4">
-					<label>
-						<input type="checkbox" ng-model="introduceGracePeriods">&nbsp;
-						{{ 'label.input.introduceGracePeriods' | translate }}
-					</label>
-				</div>
-			</div>
-			<div class="form-group" ng-show="introduceGracePeriods">
-				<label class="control-label col-sm-3">{{ 'label.input.graceOnPrincipal' | translate }}</label>
-				<div class="col-sm-4">
-					<input id="principalgrace" type="text" class="form-control" ng-model="formData.graceOnPrincipal">
-				</div>
-			</div>
-			<div class="form-group" ng-show="introduceGracePeriods">
-				<label class="control-label col-sm-3">{{ 'label.input.graceOnInterest' | translate }}</label>
-				<div class="col-sm-4">
-					<input id="interestgrace" class="form-control" type="text" ng-model="formData.graceOnInterest">
-				</div>
-			</div>
-
-			<div class="form-group">
-				<div class="col-sm-offset-3 col-sm-4">
-					<label>
-						<input type="checkbox" ng-model="extendRepaymentPeriod">&nbsp;
-						{{ 'label.input.extendRepaymentPeriod' | translate }}
-					</label>
-				</div>
-			</div>
-			<div class="form-group" ng-show="extendRepaymentPeriod">
-				<label class="control-label col-sm-3">{{ 'label.input.noofnewrepayments' | translate }}</label>
-				<div class="col-sm-4">
-					<input id="newrepayments" type="text" class="form-control" ng-model="formData.extraTerms">
-				</div>
-			</div>
-
-			<div class="form-group">
-				<div class="col-sm-offset-3 col-sm-4">
-					<label>
-						<input type="checkbox" ng-model="adjustinterestrates">&nbsp;
-						{{ 'label.input.adjustinterestrates' | translate }}
-					</label>
-				</div>
-			</div>
-			<div class="form-group" ng-show="adjustinterestrates">
-				<label class="control-label col-sm-3">{{ 'label.input.newinterestrate' | translate }}</label>
-				<div class="col-sm-4">
-					<input id="newinterestrate" type="text" class="form-control" ng-model="formData.newInterestRate">
+						<div class="ui-field ui-span-all">
+							<label class="ui-check"><input type="checkbox" ng-model="changeFixedPrincipalPercentagePerInstallment"> {{ 'label.input.change.fixed.principal.percentage.per.installment' | translate }}</label>
+						</div>
+						<div class="ui-field" ng-show="changeFixedPrincipalPercentagePerInstallment">
+							<label for="newFixedPrincipalPercentagePerInstallment">{{ 'label.input.new.fixed.principal.percentage.per.installment' | translate }}</label>
+							<input id="newFixedPrincipalPercentagePerInstallment" type="text" class="form-control"
+								   ng-model="formData.newFixedPrincipalPercentagePerInstallment">
+						</div>
+					</div>
 				</div>
 			</div>
 
-			<div class="form-group">
-				<div class="col-sm-offset-3 col-sm-4">
-					<label>
-						<input type="checkbox" ng-model="changeEMI">&nbsp;
-						{{ 'label.input.changeEMI' | translate }}
-					</label>
-				</div>
-			</div>
-			<div class="form-group" data-ng-show="changeEMI">
-				<label class="control-label col-sm-3">{{ 'label.input.emi.change.upto' | translate }}</label>
-				<div class="col-sm-4">
-					<input id="adjustedDueDate" type="text" name="adjustedDueDate" datepicker-pop="dd MMMM yyyy"
-						   class="form-control" ng-model="formData.endDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
-				</div>
-			</div>
-			<div class="form-group" data-ng-show="changeEMI">
-				<label class="control-label col-sm-3">{{ 'label.input.new.emi' | translate }}</label>
-				<div class="col-sm-4">
-					<input id="interestgrace" class="form-control" type="text" ng-model="formData.emi">
-				</div>
-			</div>
-
-			<div class="form-group">
-				<div class="col-sm-offset-3 col-sm-4">
-					<label>
-						<input type="checkbox" ng-model="changeFixedPrincipalPercentagePerInstallment">&nbsp;
-						{{ 'label.input.change.fixed.principal.percentage.per.installment' | translate }}
-					</label>
-				</div>
-			</div>
-			<div class="form-group" ng-show="changeFixedPrincipalPercentagePerInstallment">
-				<label class="control-label col-sm-3">{{ 'label.input.new.fixed.principal.percentage.per.installment' | translate }}</label>
-				<div class="col-sm-4">
-					<input id="newFixedPrincipalPercentagePerInstallment" type="text" class="form-control"
-						   ng-model="formData.newFixedPrincipalPercentagePerInstallment">
-				</div>
-			</div>
-
-			<div class="ca-form-actions">
-				<button type="button" data-ng-click="cancel()" class="btn btn-default btn-sm">{{ 'label.button.cancel' | translate }}</button>
-				<button type="button" data-ng-click="submit()" class="btn btn-primary btn-sm" has-permission='APPROVE_RESCHEDULELOAN'>
-					{{'label.button.save' | translate}}
+			<div class="ui-form-foot">
+				<button type="button" data-ng-click="cancel()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+				<button type="button" data-ng-click="submit()" class="btn btn-primary" has-permission='APPROVE_RESCHEDULELOAN'>
+					{{'label.button.reschedule' | translate}}
 				</button>
 			</div>
-
 		</form>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

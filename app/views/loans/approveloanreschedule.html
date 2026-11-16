@@ -1,44 +1,41 @@
-<div class="content-container" ng-controller="ApproveLoanRescheduleRequestController">
+<div class="content-container ui-v2 lf-page" ng-controller="ApproveLoanRescheduleRequestController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.heading.approveloanreschedule' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
-			<span class="ca-hero-chip"><i class="fa fa-calendar"></i>
+				<span class="ui-crumb-sep">/</span>
 				<a href="#/loans/{{loanId}}/viewreschedulerequest/">{{'label.anchor.reschedulerequest' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.approveloanreschedule' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.approveloanreschedule' | translate}}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-check-circle"></i> {{'label.heading.approveloanreschedule' | translate}}
-		</div>
+	<div class="ui-card">
+		<form name="approveloanrescheduleform" novalidate="" rc-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
 
-		<form name="approveloanrescheduleform" novalidate="" class="form-horizontal" rc-submit="submit()">
-			<api-validate></api-validate>
-
-			<div class="form-group">
-				<label class="control-label col-sm-3">{{'label.input.approvedOnDate' | translate}}<span class="required">*</span></label>
-				<div class="col-sm-4">
-					<input id="approvedOnDate" type="text" name="approvedOnDate" datepicker-pop="dd MMMM yyyy"
-						   class="form-control" ng-model="formData.approvedOnDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
+				<div class="ui-grid-1">
+					<div class="ui-field">
+						<label for="approvedOnDate">{{'label.input.approvedOnDate' | translate}}<span class="required">*</span></label>
+						<input id="approvedOnDate" type="text" name="approvedOnDate" datepicker-pop="dd MMMM yyyy"
+							   class="form-control" ng-model="formData.approvedOnDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
+					</div>
 				</div>
 			</div>
 
-			<div class="ca-form-actions">
-				<button id="cancel" ng-click="cancel()" class="btn btn-default btn-sm">{{ 'label.button.cancel' | translate }}</button>
-				<button id="save" ng-click="approve()" type="submit" class="btn btn-primary btn-sm" has-permission="APPROVERESCHEDULE_LOAN">
-					{{'label.button.save' | translate}}
+			<div class="ui-form-foot">
+				<button id="cancel" ng-click="cancel()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+				<button id="save" ng-click="approve()" type="submit" class="btn btn-primary" has-permission="APPROVERESCHEDULE_LOAN">
+					{{'label.button.approve' | translate}}
 				</button>
 			</div>
-
 		</form>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

@@ -1,19 +1,22 @@
-<div class="content-container" ng-controller="ViewClientCollateralController">
-    <ul class="breadcrumb">
-        <li><a href="#/clients">{{'label.anchor.clients' | translate}}</a></li>
-        <li><a href="#/viewclient/{{clientId}}">{{'label.anchor.clientcollateral' | translate}}</a></li>
-        <li class="active">{{collateralId}}</li>
-    </ul>
-    <div class="card well">
-        <h3 class="bolder">{{collateral.name}}
-            <div class="form-group pull-right">
-             <a href="#/viewclient/{{clientId}}/editclientcollateral/{{collateralId}}" class="btn btn-primary" has-permission='UPDATE_CLIENT_COLLATERAL_PRODUCT'><i class="fa fa-edit "></i>&nbsp;&nbsp;{{'label.button.edit' | translate}}</a>
-             <button type="button" data-ng-click="deleteClientCollateral()" class="btn btn-danger" has-permission='DELETE_CLIENT_COLLATERAL_PRODUCT'><i
-                     class="fa fa-trash-o"></i>&nbsp;&nbsp;{{'label.button.delete' | translate}}
-             </button>
-         </div>
-        </h3>
-        <hr>
+<div class="content-container ui-v2" ng-controller="ViewClientCollateralController">
+
+    <div class="ui-page-head">
+        <div class="ui-page-head-main">
+            <nav class="ui-crumb">
+                <a href="#/clients">{{'label.anchor.clients' | translate}}</a>
+                <span class="ui-crumb-sep">/</span>
+                <a href="#/viewclient/{{clientId}}">{{'label.anchor.clientcollateral' | translate}}</a>
+                <span class="ui-crumb-sep">/</span>
+                <span>{{collateralId}}</span>
+            </nav>
+            <h1 class="ui-title">{{collateral.name}}</h1>
+        </div>
+        <div class="ui-head-actions">
+            <a href="#/viewclient/{{clientId}}/editclientcollateral/{{collateralId}}" class="btn btn-default btn-sm" has-permission='UPDATE_CLIENT_COLLATERAL_PRODUCT'><i class="fa fa-edit"></i> {{'label.button.edit' | translate}}</a>
+            <button type="button" data-ng-click="deleteClientCollateral()" class="btn btn-danger-outline btn-sm" has-permission='DELETE_CLIENT_COLLATERAL_PRODUCT'><i class="fa fa-trash-o"></i> {{'label.button.delete' | translate}}</button>
+        </div>
+    </div>
+
     <script type="text/ng-template" id="deleteclientcollateral.html">
         <div class="modal-header silver">
             <h3 class="bolder">{{'label.heading.delete' | translate}}</h3>
@@ -21,45 +24,49 @@
         <div class="modal-body">
             <api-validate></api-validate>
             <br>
-            <button class="btn btn-warning" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
-            <button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
+            <button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+            <button class="btn btn-danger" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
         </div>
     </script>
-    <div class="row">
-        <div class="col-md-6">
-            <table class="table table-bordered table-striped">
-                <tr>
-                    <td>{{'label.heading.name' | translate}}</td>
-                    <td>{{collateral.name}}</td>
-                </tr>
-                <tr>
-                    <td>{{'label.heading.quantity' | translate}}</td>
-                    <td>{{collateral.quantity}}</td>
-                </tr>
-            </table>
+
+    <div class="ui-summary">
+        <div class="ui-summary-item">
+            <span class="ui-summary-label">{{'label.heading.name' | translate}}</span>
+            <span class="ui-summary-value">{{collateral.name}}</span>
+        </div>
+        <div class="ui-summary-item">
+            <span class="ui-summary-label">{{'label.heading.quantity' | translate}}</span>
+            <span class="ui-summary-value ui-num">{{collateral.quantity}}</span>
         </div>
     </div>
-    <div class="row">
-        <h3 class="bolder"> Transaction Details </h3>
-        <hr>
-        <table class="table">
-            <thead>
-            <tr class="graybg">
-                <th>{{'label.heading.id' | translate}}</th>
-                <th>{{'label.heading.lastRepayment' | translate}}</th>
-                <th>{{'label.heading.remainingAmount' | translate}}</th>
-                <th>{{'label.heading.lastRepaymentDate' | translate}}</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr class="pointer-main" dir-paginate="transaction in loanTransactions | itemsPerPage: TransactionsPerPage">
-                <td class="pointer" >{{transaction.loanId}}</td>
-                <td class="pointer" >{{transaction.lastRepayment}}</td>
-                <td class="pointer" >{{transaction.remainingAmount}}</td>
-                <td class="pointer" >{{transaction.lastRepaymentDate.date | date}}</td>
-            </tr>
-            </tbody>
-        </table>
+
+    <div class="ui-card">
+        <div class="ui-card-head">
+            <h3 class="ui-card-title">{{'label.heading.transactiondetails' | translate}}</h3>
+        </div>
+        <div class="ui-card-body ui-card-body--flush">
+            <div class="ui-table-wrap">
+                <table class="ui-table">
+                    <thead>
+                    <tr>
+                        <th>{{'label.heading.id' | translate}}</th>
+                        <th class="num">{{'label.heading.lastRepayment' | translate}}</th>
+                        <th class="num">{{'label.heading.remainingAmount' | translate}}</th>
+                        <th>{{'label.heading.lastRepaymentDate' | translate}}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="pointer-main" dir-paginate="transaction in loanTransactions | itemsPerPage: TransactionsPerPage">
+                        <td class="pointer" >{{transaction.loanId}}</td>
+                        <td class="pointer num" >{{transaction.lastRepayment}}</td>
+                        <td class="pointer num" >{{transaction.remainingAmount}}</td>
+                        <td class="pointer" >{{transaction.lastRepaymentDate.date | date}}</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ui-empty" ng-show="!loanTransactions.length">{{'label.nodata' | translate}}</div>
+        </div>
     </div>
-    </div>
+
 </div>

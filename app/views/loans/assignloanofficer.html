@@ -1,48 +1,44 @@
-<div class="content-container" ng-controller="AssignLoanOfficerController">
+<div class="content-container ui-v2 lf-page" ng-controller="AssignLoanOfficerController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{ 'label.heading.assignloanofficer' | translate }}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{ 'label.heading.assignloanofficer' | translate }}</span>
+			</nav>
+			<h1 class="ui-title">{{ 'label.heading.assignloanofficer' | translate }}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-user"></i> {{ 'label.heading.assignloanofficer' | translate }}
-		</div>
+	<div class="ui-card">
+		<form name="assignloanofficerform" novalidate="" ng-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
 
-		<form class="form-horizontal" name="assignloanofficerform" novalidate="" ng-submit="submit()">
-			<api-validate></api-validate>
+				<div class="ui-grid-1">
+					<div class="ui-field">
+						<label for="toLoanOfficerId">{{ 'label.input.toloanofficer' | translate }}<span class="required">*</span></label>
+						<select class="form-control" id="toLoanOfficerId" ng-model="formData.toLoanOfficerId"
+								ng-options="loanOfficer.id as loanOfficer.displayName for loanOfficer in loanOfficers"
+								value="{{loanOfficer.id}}"></select>
+					</div>
 
-			<div class="form-group">
-				<label class="control-label col-sm-3" for="toLoanOfficerId">{{ 'label.input.toloanofficer' | translate }}<span class="required">*</span></label>
-				<div class="col-sm-4">
-					<select class="form-control" id="toLoanOfficerId" ng-model="formData.toLoanOfficerId"
-							ng-options="loanOfficer.id as loanOfficer.displayName for loanOfficer in loanOfficers"
-							value="{{loanOfficer.id}}"></select>
+					<div class="ui-field">
+						<label for="assignmentDate">{{ 'label.input.assignmentdate' | translate }}<span class="required">*</span></label>
+						<input class="form-control" id="assignmentDate" type="text" datepicker-pop="dd MMMM yyyy"
+							   ng-model="formData.assignmentDate" is-open="opened" max="restrictDate"/>
+					</div>
 				</div>
 			</div>
 
-			<div class="form-group">
-				<label class="control-label col-sm-3" for="assignmentDate">{{ 'label.input.assignmentdate' | translate }}<span class="required">*</span></label>
-				<div class="col-sm-4">
-					<input class="form-control" id="assignmentDate" type="text" datepicker-pop="dd MMMM yyyy"
-						   ng-model="formData.assignmentDate" is-open="opened" max="restrictDate"/>
-				</div>
+			<div class="ui-form-foot">
+				<button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate }}</button>
+				<button id="save" type="submit" ng-disabled="!assignloanofficerform.$valid" has-permission='BULKREASSIGN_LOAN' class="btn btn-primary">{{ 'label.heading.assignloanofficer' | translate }}</button>
 			</div>
-
-			<div class="ca-form-actions">
-				<button id="cancel" type="reset" class="btn btn-default btn-sm" ng-click="cancel()">{{ 'label.button.cancel' | translate }}</button>
-				<button id="save" type="submit" ng-disabled="!assignloanofficerform.$valid" has-permission='BULKREASSIGN_LOAN' class="btn btn-primary btn-sm">{{ 'label.button.save' | translate }}</button>
-			</div>
-
 		</form>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

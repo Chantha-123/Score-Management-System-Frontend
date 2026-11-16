@@ -20,28 +20,44 @@
                         name: "label.button.edit",
                         href: "#/editclient",
                         icon: "fa fa-edit",
-                        taskPermissionName: "UPDATE_CLIENT"
+                        taskPermissionName: "UPDATE_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-default",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     },
                     {
                         name: "label.button.activate",
                         href: "#/client",
                         subhref: "activate",
                         icon: "fa fa-check",
-                        taskPermissionName: "ACTIVATE_CLIENT"
+                        taskPermissionName: "ACTIVATE_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-primary",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     },
                     {
                         name: "label.button.close",
                         href: "#/client",
                         subhref: "close",
                         icon: "fa fa-remove-circle",
-                        taskPermissionName: "CLOSE_CLIENT"
+                        taskPermissionName: "CLOSE_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-danger-outline",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: true
                     },
                     {
                         name: "label.button.reject",
                         href: "#/client",
                         subhref: "reject",
                         icon: "fa fa-remove-circle",
-                        taskPermissionName: "REJECT_CLIENT"
+                        taskPermissionName: "REJECT_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-danger-outline",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: true
                     }
                 ],
                 "Closed":[
@@ -50,7 +66,11 @@
                         href: "#/client",
                         subhref: "reactivate",
                         icon: "fa fa-check",
-                        taskPermissionName: "REACTIVATE_CLIENT"
+                        taskPermissionName: "REACTIVATE_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-primary",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     }
 
                 ],
@@ -60,7 +80,11 @@
                         href: "#/client",
                         subhref: "undoReject",
                         icon: "icon-ok-sign",
-                        taskPermissionName: "UNDOREJECT_CLIENT"
+                        taskPermissionName: "UNDOREJECT_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-danger-outline",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     }
 
                 ],
@@ -70,7 +94,11 @@
                         href: "#/client",
                         subhref: "undoWithdrawn",
                         icon: "icon-ok-sign",
-                        taskPermissionName: "UNDOWITHDRAWAL_CLIENT"
+                        taskPermissionName: "UNDOWITHDRAWAL_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-danger-outline",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     }
 
 
@@ -80,13 +108,21 @@
                         name: "label.button.edit",
                         href: "#/editclient",
                         icon: "fa fa-edit",
-                        taskPermissionName: "UPDATE_CLIENT"
+                        taskPermissionName: "UPDATE_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-default",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     },
                     {
                         name: "label.button.newloan",
                         href: "#/newclientloanaccount",
                         icon: "fa fa-plus",
-                        taskPermissionName: "CREATE_LOAN"
+                        taskPermissionName: "CREATE_LOAN",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-primary",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     },
                     // {
                     //     name: "label.button.newsaving",
@@ -112,7 +148,11 @@
                         href: "#/client",
                         subhref: "close",
                         icon: "fa fa-times-circle-o",
-                        taskPermissionName: "CLOSE_CLIENT"
+                        taskPermissionName: "CLOSE_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-danger-outline",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     },
 
                 ],
@@ -122,21 +162,33 @@
                         href: "#/client",
                         subhref: "acceptclienttransfer",
                         icon: "fa fa-check",
-                        taskPermissionName: "ACCEPTTRANSFER_CLIENT"
+                        taskPermissionName: "ACCEPTTRANSFER_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-primary",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     },
                     {
                         name: "label.button.rejecttransfer",
                         href: "#/client",
                         subhref: "rejecttransfer",
                         icon: "fa fa-times",
-                        taskPermissionName: "REJECTTRANSFER_CLIENT"
+                        taskPermissionName: "REJECTTRANSFER_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-danger-outline",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     },
                     {
                         name: "label.button.undotransfer",
                         href: "#/client",
                         subhref: "undotransfer",
                         icon: "fa fa-undo",
-                        taskPermissionName: "WITHDRAWTRANSFER_CLIENT"
+                        taskPermissionName: "WITHDRAWTRANSFER_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-danger-outline",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     }
                 ],
                 "Transfer on hold": [
@@ -145,7 +197,11 @@
                         href: "#/client",
                         subhref: "undotransfer",
                         icon: "fa fa-undo",
-                        taskPermissionName: "WITHDRAWTRANSFER_CLIENT"
+                        taskPermissionName: "WITHDRAWTRANSFER_CLIENT",
+                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                        btnClass: "btn-danger-outline",
+                        // inMore: shown in the page header "More" menu instead of as a button
+                        inMore: false
                     }
                 ],
                 "Assign Staff": {
@@ -153,7 +209,11 @@
                     href: "#/client",
                     subhref: "assignstaff",
                     icon: "fa fa-user",
-                    taskPermissionName: "ASSIGNSTAFF_CLIENT"
+                    taskPermissionName: "ASSIGNSTAFF_CLIENT",
+                    // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
+                    btnClass: "btn-default",
+                    // inMore: shown in the page header "More" menu instead of as a button
+                    inMore: true
                 }
             }
         }

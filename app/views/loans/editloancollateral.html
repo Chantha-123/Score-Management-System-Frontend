@@ -1,57 +1,50 @@
-<div class="content-container" ng-controller="EditLoanCollateralController">
+<div class="content-container ui-v2 lf-page" ng-controller="EditLoanCollateralController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{ 'label.anchor.editloancollateral' | translate }}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
-			<span class="ca-hero-chip"><i class="fa fa-shield"></i>
+				<span class="ui-crumb-sep">/</span>
 				<a href="#/loan/{{loanId}}/viewcollateral/{{collateralId}}">{{'label.anchor.loanviewcollateral' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{ 'label.anchor.editloancollateral' | translate }}</span>
+			</nav>
+			<h1 class="ui-title">{{ 'label.anchor.editloancollateral' | translate }}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-shield"></i> {{ 'label.anchor.editloancollateral' | translate }}
-		</div>
+	<div class="ui-card">
+		<form ng-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
 
-		<form class="form-horizontal" ng-submit="submit()">
-			<api-validate></api-validate>
+				<div class="ui-grid-1">
+					<div class="ui-field">
+						<label for="collateralTypeId">{{ 'label.input.type' | translate }}<span class="required">*</span></label>
+						<select id="collateralTypeId" ng-model="formData.collateralTypeId" class="form-control"
+								ng-options="collateralType.id as collateralType.name for collateralType in collateralTypes"
+								value="{{collateralType.id}}"></select>
+					</div>
 
-			<div class="form-group">
-				<label class="control-label col-sm-3" for="collateralTypeId">{{ 'label.input.type' | translate }}<span class="required">*</span></label>
-				<div class="col-sm-4">
-					<select id="collateralTypeId" ng-model="formData.collateralTypeId" class="form-control"
-							ng-options="collateralType.id as collateralType.name for collateralType in collateralTypes"
-							value="{{collateralType.id}}"></select>
+					<div class="ui-field">
+						<label for="value">{{ 'label.input.amount' | translate }}</label>
+						<input id="value" type="text" class="form-control" ng-model="formData.value">
+					</div>
+
+					<div class="ui-field">
+						<label for="description">{{ 'label.input.description' | translate }}</label>
+						<textarea id="description" ng-model="formData.description" class="form-control" rows="4"></textarea>
+					</div>
 				</div>
 			</div>
 
-			<div class="form-group">
-				<label class="control-label col-sm-3" for="value">{{ 'label.input.amount' | translate }}</label>
-				<div class="col-sm-4">
-					<input id="value" type="text" class="form-control" ng-model="formData.value">
-				</div>
+			<div class="ui-form-foot">
+				<button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate }}</button>
+				<button id="save" type="submit" class="btn btn-primary" has-permission='UPDATE_COLLATERAL'>{{ 'label.button.save' | translate }}</button>
 			</div>
-
-			<div class="form-group">
-				<label class="control-label col-sm-3" for="description">{{ 'label.input.description' | translate }}</label>
-				<div class="col-sm-4">
-					<textarea id="description" ng-model="formData.description" class="form-control" rows="4"></textarea>
-				</div>
-			</div>
-
-			<div class="ca-form-actions">
-				<button id="cancel" type="reset" class="btn btn-default btn-sm" ng-click="cancel()">{{ 'label.button.cancel' | translate }}</button>
-				<button id="save" type="submit" class="btn btn-primary btn-sm" has-permission='UPDATE_COLLATERAL'>{{ 'label.button.save' | translate }}</button>
-			</div>
-
 		</form>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

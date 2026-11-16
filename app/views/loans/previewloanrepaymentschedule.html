@@ -1,86 +1,88 @@
-<div class="content-container" ng-controller="PreviewLoanRepaymentScheduleController">
+<div class="content-container ui-v2 lf-page" ng-controller="PreviewLoanRepaymentScheduleController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.heading.newrepaymentreschedule' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
-			<span class="ca-hero-chip"><i class="fa fa-calendar"></i>
+				<span class="ui-crumb-sep">/</span>
 				<a href="#/loans/{{loanId}}/viewreschedulerequest/">{{'label.anchor.reschedulerequest' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.newrepaymentreschedule' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.newrepaymentreschedule' | translate}}</h1>
+		</div>
+		<div class="ui-head-actions">
+			<button type="button" ng-click="reject()" class="btn btn-danger-outline" has-permission="REJECTRESCHEDULE_LOAN">
+				<i class="fa fa-times"></i>{{'label.button.reject' | translate}}
+			</button>
+			<button type="button" ng-click="approve()" class="btn btn-primary" has-permission="APPROVERESCHEDULE_LOAN">
+				<i class="fa fa-check"></i>{{ 'label.button.approve' | translate }}
+			</button>
 		</div>
 	</div>
 
-	<div class="ca-card">
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-table"></i> {{'label.heading.newrepaymentreschedule' | translate}}
-			<div class="pull-right" style="margin-left:auto;">
-				<button type="button" ng-click="reject()" class="btn btn-sm btn-warning" has-permission="REJECTRESCHEDULE_LOAN">
-					<i class="fa fa-times"></i> {{'label.button.reject' | translate}}
+	<div class="ui-card">
+		<form name="previewloanrescheduleform" novalidate="" rc-submit="submit()">
+			<div class="ui-card-head">
+				<h3 class="ui-card-title"><i class="fa fa-table"></i> {{'label.heading.repaymentschedule' | translate}}</h3>
+			</div>
+			<div class="ui-card-body ui-card-body--flush">
+				<api-validate></api-validate>
+
+				<div class="ui-table-wrap">
+					<table class="table ui-table">
+						<colgroup span="4"></colgroup>
+						<thead>
+							<tr>
+								<th colspan="1" scope="colgroup"></th>
+								<th colspan="2" scope="colgroup" class="lf-th-group">{{'label.heading.loanamountandbalance' | translate}}</th>
+								<th colspan="3" scope="colgroup" class="lf-th-group">{{'label.heading.totalcostofloan' | translate}}</th>
+								<th colspan="1" scope="colgroup" class="num">{{'label.heading.installmenttotals' | translate}}</th>
+							</tr>
+							<tr>
+								<th scope="col">{{'label.heading.date' | translate}}</th>
+								<th scope="col" class="num">{{'label.heading.principaldue' | translate}}</th>
+								<th scope="col" class="num">{{'label.heading.balanceofloan' | translate}}</th>
+								<th scope="col" class="num">{{'label.heading.interest' | translate}}</th>
+								<th scope="col" class="num">{{'label.heading.fees' | translate}}</th>
+								<th scope="col" class="num">{{'label.heading.penalties' | translate}}</th>
+								<th scope="col" class="num">{{'label.heading.outstanding' | translate}}</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr ng-repeat="period in data.periods">
+								<td>{{period.dueDate | DateFormat}}</td>
+								<td class="num">{{period.principalDue | number}}</td>
+								<td class="num">{{period.principalLoanBalanceOutstanding | number}}</td>
+								<td class="num">{{period.interestOriginalDue | number}}</td>
+								<td class="num">{{period.feeChargesDue | number}}</td>
+								<td class="num">{{period.penaltyChargesDue | number}}</td>
+								<td class="num">{{period.totalOutstandingForPeriod | number}}</td>
+							</tr>
+						</tbody>
+						<tfoot>
+							<tr>
+								<th>{{'label.heading.total' | translate}}</th>
+								<th class="num">{{data.totalPrincipalExpected | number}}</th>
+								<th>&nbsp;</th>
+								<th class="num">{{data.totalInterestCharged | number}}</th>
+								<th class="num">{{data.totalFeeChargesCharged | number}}</th>
+								<th class="num">{{data.totalPenaltyChargesCharged | number}}</th>
+								<th class="num">{{data.totalRepaymentExpected | number}}</th>
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+			</div>
+
+			<div class="ui-form-foot">
+				<button type="button" ng-click="back()" class="btn btn-default">
+					<i class="fa fa-arrow-left"></i>{{'label.button.back' | translate}}
 				</button>
-				<button type="button" ng-click="approve()" class="btn btn-sm btn-success" has-permission="APPROVERESCHEDULE_LOAN">
-					<i class="fa fa-check"></i> {{ 'label.button.approve' | translate }}
-				</button>
 			</div>
-		</div>
-
-		<form name="previewloanrescheduleform" novalidate="" class="form-horizontal" rc-submit="submit()">
-			<api-validate></api-validate>
-
-			<div class="table-responsive">
-				<table class="table table-striped">
-					<colgroup span="4"></colgroup>
-					<thead>
-						<tr>
-							<th colspan="1" scope="colgroup"></th>
-							<th colspan="2" scope="colgroup">{{'label.heading.loanamountandbalance' | translate}}</th>
-							<th colspan="3" scope="colgroup">{{'label.heading.totalcostofloan' | translate}}</th>
-							<th colspan="1" scope="colgroup">{{'label.heading.installmenttotals' | translate}}</th>
-						</tr>
-						<tr>
-							<th scope="col">{{'label.heading.date' | translate}}</th>
-							<th scope="col">{{'label.heading.principaldue' | translate}}</th>
-							<th scope="col">{{'label.heading.balanceofloan' | translate}}</th>
-							<th scope="col">{{'label.heading.interest' | translate}}</th>
-							<th scope="col">{{'label.heading.fees' | translate}}</th>
-							<th scope="col">{{'label.heading.penalties' | translate}}</th>
-							<th scope="col">{{'label.heading.outstanding' | translate}}</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr ng-repeat="period in data.periods">
-							<td>{{period.dueDate | DateFormat}}</td>
-							<td>{{period.principalDue | number}}</td>
-							<td>{{period.principalLoanBalanceOutstanding | number}}</td>
-							<td>{{period.interestOriginalDue | number}}</td>
-							<td>{{period.feeChargesDue | number}}</td>
-							<td>{{period.penaltyChargesDue | number}}</td>
-							<td>{{period.totalOutstandingForPeriod | number}}</td>
-						</tr>
-					</tbody>
-					<tfoot class="ui-widget-header">
-						<tr>
-							<th>{{'label.heading.total' | translate}}</th>
-							<th>{{data.totalPrincipalExpected | number}}</th>
-							<th>&nbsp;</th>
-							<th>{{data.totalInterestCharged | number}}</th>
-							<th>{{data.totalFeeChargesCharged | number}}</th>
-							<th>{{data.totalPenaltyChargesCharged | number}}</th>
-							<th>{{data.totalRepaymentExpected | number}}</th>
-						</tr>
-					</tfoot>
-				</table>
-			</div>
-
-			<div class="ca-form-actions">
-				<button type="button" ng-click="back()" class="btn btn-default btn-sm">{{'label.button.back' | translate}}</button>
-			</div>
-
 		</form>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

@@ -2,7 +2,8 @@ define(['underscore'], function () {
     var styles = {
         css: [
             'fontawesome.css',
-            'styles.css'
+            'styles.css',
+            'theme.css'   // must stay last: overrides styles.css (see styles/theme.css)
             ]
     };
 

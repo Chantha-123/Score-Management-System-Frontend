@@ -1,10 +1,4 @@
-<div class="content-container loan-page" ng-controller="ViewLoanDetailsController">
-    <ul class="breadcrumb">
-        <li ng-show="loandetails.clientName"><a
-                ng-href="#/viewclient/{{loandetails.clientId}}">{{loandetails.clientName}}</a></li>
-        <li ng-show="loandetails.group"><a ng-href="#/viewgroup/{{loandetails.group.id}}">{{loandetails.group.name}}</a></li>
-        <li class="active">{{loandetails.loanProductName}}({{loandetails.accountNo}})</li>
-    </ul>
+<div class="content-container ui-v2 lv-page" ng-controller="ViewLoanDetailsController">
 
     <script type="text/ng-template" id="delcharge.html">
         <div class="modal-header silver">
@@ -13,699 +7,382 @@
         <div class="modal-body">
             <api-validate></api-validate>
             <br>
-            <button class="btn btn-warning" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
-            <button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
+            <button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+            <button class="btn btn-danger" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
         </div>
     </script>
 
-    <style>
-        /* ── LP Hero ── */
-        .lp-hero {
-            padding: 28px 24px 22px;
-            background: -webkit-linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #1d4ed8 100%);
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #1d4ed8 100%);
-            border-bottom: none;
-            position: relative;
-            z-index: 100;
-            overflow: visible;
-        }
-        .lp-hero-title {
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            -webkit-box-align: center;
-            -ms-flex-align: center;
-            align-items: center;
-            -ms-flex-wrap: wrap;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 10px;
-            position: relative;
-            z-index: 1;
-        }
-        .lp-loan-name {
-            font-size: 24px;
-            font-weight: 800;
-            color: #ffffff;
-            margin: 0;
-            letter-spacing: -0.3px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-        .lp-hero-meta {
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-wrap: wrap;
-            flex-wrap: wrap;
-            gap: 8px;
-            -webkit-box-align: center;
-            -ms-flex-align: center;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-            margin-bottom: 16px;
-        }
-        .lp-meta-chip {
-            display: -webkit-inline-box;
-            display: -ms-inline-flexbox;
-            display: inline-flex;
-            -webkit-box-align: center;
-            -ms-flex-align: center;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 12px;
-            background: rgba(255,255,255,0.12);
-            border-radius: 20px;
-            font-size: 12px;
-            color: rgba(255,255,255,0.85);
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-        .lp-meta-chip i { color: rgba(255,255,255,0.55); font-size: 11px; }
-        .lp-meta-chip strong { color: #ffffff; }
-        .lp-hero-actions {
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-wrap: wrap;
-            flex-wrap: wrap;
-            gap: 8px;
-            -webkit-box-align: center;
-            -ms-flex-align: center;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* ── Status Badges ── */
-        .lp-status-badge {
-            display: -webkit-inline-box;
-            display: -ms-inline-flexbox;
-            display: inline-flex;
-            -webkit-box-align: center;
-            -ms-flex-align: center;
-            align-items: center;
-            gap: 4px;
-            padding: 3px 9px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            white-space: nowrap;
-            vertical-align: middle;
-        }
-        .lp-badge-active   { background: #d1fae5; color: #064e3b; border: 1px solid #6ee7b7; }
-        .lp-badge-arrears  { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
-        .lp-badge-pending  { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
-        .lp-badge-approved { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
-        .lp-badge-overpaid { background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; }
-        .lp-badge-closed   { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-
-        /* ── Hero Buttons ── */
-        .lp-btn-primary {
-            background: #ffffff;
-            color: #1a2744;
-            border: 1.5px solid #ffffff;
-            border-radius: 7px;
-            font-weight: 600;
-            font-size: 13px;
-            padding: 7px 16px;
-            -webkit-transition: background 0.18s, -webkit-box-shadow 0.18s;
-            transition: background 0.18s, box-shadow 0.18s;
-        }
-        .lp-btn-primary:hover, .lp-btn-primary:focus {
-            background: #f0f4ff;
-            color: #1a2744;
-            -webkit-box-shadow: 0 4px 14px rgba(26,39,68,0.25);
-            box-shadow: 0 4px 14px rgba(26,39,68,0.25);
-        }
-        .lp-btn-outline {
-            background: transparent;
-            color: rgba(255,255,255,0.85);
-            border: 1.5px solid rgba(255,255,255,0.4);
-            border-radius: 7px;
-            font-weight: 600;
-            font-size: 13px;
-            padding: 7px 16px;
-            -webkit-transition: background 0.18s;
-            transition: background 0.18s;
-        }
-        .lp-btn-outline:hover { background: rgba(255,255,255,0.12); color: #ffffff; }
-
-        /* ── KPI Row ── */
-        .lp-kpi-row {
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            gap: 0;
-            padding: 0;
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            -ms-flex-wrap: wrap;
-            flex-wrap: wrap;
-        }
-        .lp-kpi-card {
-            -webkit-box-flex: 1;
-            -ms-flex: 1;
-            flex: 1;
-            min-width: 160px;
-            background: #ffffff;
-            border-right: 1px solid #e2e8f0;
-            border-top: 3px solid transparent;
-            padding: 20px 20px 16px;
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            gap: 14px;
-            -webkit-box-align: flex-start;
-            -ms-flex-align: flex-start;
-            align-items: flex-start;
-            -webkit-box-shadow: none;
-            box-shadow: none;
-            -webkit-transition: background 0.2s;
-            transition: background 0.2s;
-        }
-        .lp-kpi-card:hover { background: #f8fafc; }
-        .lp-kpi-card:last-child { border-right: none; }
-        .lp-kpi-outstanding { border-top-color: #1a2744; }
-        .lp-kpi-overdue     { border-top-color: #d9534f; }
-        .lp-kpi-paid        { border-top-color: #00b894; }
-        .lp-kpi-progress    { border-top-color: #c9a84c; -webkit-box-flex: 2; -ms-flex: 2; flex: 2; min-width: 240px; }
-        .lp-kpi-icon {
-            width: 42px; height: 42px;
-            border-radius: 10px;
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            -webkit-box-align: center;
-            -ms-flex-align: center;
-            align-items: center;
-            -webkit-box-pack: center;
-            -ms-flex-pack: center;
-            justify-content: center;
-            font-size: 18px;
-            -ms-flex-negative: 0;
-            flex-shrink: 0;
-        }
-        .lp-kpi-outstanding .lp-kpi-icon { background: #edf0f7; color: #1a2744; }
-        .lp-kpi-overdue     .lp-kpi-icon { background: #fef2f2; color: #d9534f; }
-        .lp-kpi-paid        .lp-kpi-icon { background: #e0faf3; color: #00b894; }
-        .lp-kpi-progress    .lp-kpi-icon { background: #fdf5e0; color: #c9a84c; }
-        .lp-kpi-content { -webkit-box-flex: 1; -ms-flex: 1; flex: 1; min-width: 0; }
-        .lp-kpi-label { font-size: 10.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 4px; }
-        .lp-kpi-value { font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.1; }
-        .lp-kpi-sub   { font-size: 11px; color: #94a3b8; margin-top: 4px; }
-        .lp-progress-bar { height: 10px; border-radius: 5px; margin: 10px 0 4px; }
-        .lp-progress-bar .progress-bar { border-radius: 5px; }
-        .lp-progress-labels {
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            -webkit-box-pack: justify;
-            -ms-flex-pack: justify;
-            justify-content: space-between;
-            font-size: 11px;
-            color: #94a3b8;
-        }
-
-        /* ── Info Section ── */
-        .lp-info-section { padding: 20px 24px 16px; border-bottom: 1px solid #e2e8f0; }
-        .lp-info-grid {
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            overflow: hidden;
-            font-size: 13px;
-            margin-bottom: 0;
-        }
-        .lp-info-row {
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        .lp-info-row:last-child { border-bottom: none; }
-        .lp-info-label {
-            width: 44%;
-            padding: 9px 12px;
-            background: #f8fafc;
-            color: #94a3b8;
-            font-size: 10.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            border-right: 1px solid #f1f5f9;
-            -ms-flex-negative: 0;
-            flex-shrink: 0;
-        }
-        .lp-info-value { padding: 9px 12px; color: #1e293b; -webkit-box-flex: 1; -ms-flex: 1; flex: 1; font-weight: 500; font-size: 12.5px; }
-
-        /* ── Horizontal Tab Nav ── */
-        .lp-tab-wrap { padding: 0; }
-        .lp-tab-nav {
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            -ms-flex-wrap: wrap;
-            flex-wrap: wrap;
-            gap: 0;
-            margin: 0;
-            padding: 0 16px;
-            background: #ffffff;
-            border-bottom: 2px solid #e2e8f0;
-            list-style: none;
-        }
-        .lp-tab-nav > li { float: none; }
-        .lp-tab-nav > li > a {
-            display: block;
-            border-radius: 0;
-            padding: 11px 16px;
-            color: #64748b;
-            font-size: 13px;
-            font-weight: 500;
-            white-space: nowrap;
-            border-bottom: 3px solid transparent;
-            margin-bottom: -2px;
-            background: transparent;
-            -webkit-transition: color 0.15s, border-color 0.15s;
-            transition: color 0.15s, border-color 0.15s;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        .lp-tab-nav > li > a:hover {
-            color: #c9a84c;
-            background: transparent;
-            text-decoration: none;
-            border-bottom-color: rgba(201,168,76,0.4);
-        }
-        .lp-tab-nav > li.active > a,
-        .lp-tab-nav > li.active > a:hover,
-        .lp-tab-nav > li.active > a:focus {
-            background: transparent;
-            color: #c9a84c;
-            border-bottom-color: #c9a84c;
-            font-weight: 700;
-        }
-        .lp-tab-nav > li > a i { margin-right: 5px; }
-        .lp-tab-body { padding: 24px 16px 16px; min-height: 300px; }
-
-        /* ── Section headings in tabs ── */
-        .lp-section-heading {
-            margin: 0 0 16px !important;
-            padding: 10px 14px !important;
-            background: #f8fafc !important;
-            border-left: 4px solid #c9a84c !important;
-            border-bottom: 1px solid #e2e8f0 !important;
-            border-top: none !important;
-            border-right: none !important;
-            border-radius: 0 6px 6px 0 !important;
-            font-size: 11px !important;
-            font-weight: 700 !important;
-            color: #1e293b !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.7px !important;
-            display: -webkit-box !important;
-            display: -ms-flexbox !important;
-            display: flex !important;
-            -webkit-box-align: center;
-            -ms-flex-align: center;
-            align-items: center !important;
-            gap: 8px !important;
-        }
-        .lp-section-heading i { color: #c9a84c !important; font-size: 13px !important; }
-
-        /* ── Actions dropdown ── */
-        .lp-hero-actions { position: relative; z-index: 200; }
-        .lp-actions-dropdown .dropdown-menu {
-            border: none;
-            border-radius: 10px;
-            -webkit-box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-            padding: 6px 0;
-            min-width: 210px;
-            z-index: 1100 !important;
-            position: absolute !important;
-        }
-        .lp-actions-dropdown .dropdown-menu > li > a {
-            padding: 9px 16px;
-            font-size: 13px;
-            color: #334155;
-        }
-        .lp-actions-dropdown .dropdown-menu > li > a:hover { background: #f0f9ff; color: #1d4ed8; }
-        .lp-actions-dropdown .dropdown-menu > li.divider { margin: 5px 0; }
-    </style>
-
-    <div class="card loan-page-card">
-        <div class="form-horizontal" ng-show="report">
-        	<div class="form-group" ng-show="viewLoanReport">
-                 <label class="control-label col-sm-2">{{'label.input.fromdate' | translate}}<span
-                         class="required">*</span></label>
-                 <div class="col-sm-3">
-                 	<input id="startDate" class="date-disable form-control" readonly type="text"
-                            datepicker-pop="{{df}}" ng-model="date.fromDate" is-open="opened" min="minDate"
-                            max="restrictDate"/>
-                 </div>
-                 <label class="control-label col-sm-2">{{'label.input.todate' | translate}}<span
-                         class="required">*</span></label>
-                 <div class="col-sm-3">
-                 	<input id="endDate" class="date-disable form-control" readonly type="text"
-                            datepicker-pop="{{df}}" ng-model="date.toDate" is-open="opened" min="minDate"
-                            max="restrictDate"/>
-                 </div>
-             </div>
-             <div class="col-md-11 center" ng-show="viewLoanReport">
-                 <button ng-click="viewLoanDetails()" class="btn btn-default ng-binding">{{'label.button.back' | translate}} </button>
-                 <button ng-click="viewprintdetails()" class="btn btn-primary ng-binding">{{'label.button.viewprint' | translate}} </button>
-             </div>
-        </div>
-        <div ng-hide="hidePentahoReport" ng-show="report" class="col-md-12 alert-block span tab-content">
-            <button ng-show="printbtn" ng-click="printReport()" class="btn btn-primary">{{'label.button.print' | translate}}</button>
-            <div id="printcontent">
-                <iframe id="rptLoadingFrame" ng-show="viewReport" ng-src="{{viewReportDetails}}" frameborder="0" width="100%" height="800px"></iframe>
-            </div>
-            <div class="col-md-13 center" ng-show="viewTransactionReport">
-                <button ng-click="viewLoanDetails()" class="btn btn-default ng-binding">{{'label.button.back' | translate}} </button>
-            </div>
-        </div>
-        <br>
-        <div ng-hide="report">
-
-            <!-- ══════════════════ HERO ══════════════════ -->
-            <div class="lp-hero">
-                <div class="lp-hero-title">
-                    <h2 class="lp-loan-name">{{loandetails.loanProductName}}</h2>
-                    <span class="lp-status-badge" ng-class="{
+    <!-- ══════════════════ PAGE HEAD ══════════════════ -->
+    <div class="ui-page-head">
+        <div class="ui-page-head-main">
+            <nav class="ui-crumb">
+                <a href="#/clients" ng-show="loandetails.clientName">{{'label.anchor.clients' | translate}}</a>
+                <span class="ui-crumb-sep" ng-show="loandetails.clientName">/</span>
+                <a ng-show="loandetails.clientName" ng-href="#/viewclient/{{loandetails.clientId}}">{{loandetails.clientName}}</a>
+                <span class="ui-crumb-sep" ng-show="loandetails.clientName">/</span>
+                <a ng-show="loandetails.group" ng-href="#/viewgroup/{{loandetails.group.id}}">{{loandetails.group.name}}</a>
+                <span class="ui-crumb-sep" ng-show="loandetails.group">/</span>
+                <span>{{'label.heading.loan' | translate}} #{{loandetails.accountNo}}</span>
+            </nav>
+            <h1 class="ui-title">
+                <span>{{loandetails.loanProductName}}</span>
+                <span class="lv-acct">#{{loandetails.accountNo}}</span>
+                <span class="ui-pill lv-status" ng-class="{
                         'lp-badge-active':   loandetails.status.code == 'loanStatusType.active' && !loandetails.inArrears,
                         'lp-badge-arrears':  loandetails.inArrears,
                         'lp-badge-pending':  loandetails.status.code == 'loanStatusType.submitted.and.pending.approval',
                         'lp-badge-approved': loandetails.status.code == 'loanStatusType.approved',
                         'lp-badge-overpaid': loandetails.status.code == 'loanStatusType.overpaid',
                         'lp-badge-closed':   loandetails.status.code == 'loanStatusType.closed' || loandetails.status.code == 'loanStatusType.writtenOff'
-                    }"><i class="fa fa-circle" style="font-size:7px;vertical-align:middle;"></i>&nbsp;{{loandetails.status.value}}</span>
-                </div>
-                <div class="lp-hero-meta">
-                    <span class="lp-meta-chip"><i class="fa fa-tag"></i> <strong>#{{loandetails.accountNo}}</strong></span>
-                    <span class="lp-meta-chip" ng-show="loandetails.loanOfficerName"><i class="fa fa-user-o"></i> {{loandetails.loanOfficerName}}</span>
-                    <span class="lp-meta-chip" ng-hide="loandetails.loanOfficerName"><i class="fa fa-user-o"></i> <em style="opacity:0.65;">{{'label.unassigned' | translate}}</em></span>
-                    <span class="lp-meta-chip"><i class="fa fa-money"></i> {{loandetails.currency.code}}</span>
-                    <span class="lp-meta-chip" ng-show="loandetails.timeline.actualDisbursementDate">
-                        <i class="fa fa-calendar"></i> {{'label.heading.disbursementdate' | translate}}: <strong>{{loandetails.timeline.actualDisbursementDate | DateFormat}}</strong>
-                    </span>
-                    <span class="lp-meta-chip" ng-show="loandetails.clientName">
-                        <i class="fa fa-user"></i> <a ng-href="#/viewclient/{{loandetails.clientId}}" style="color:rgba(255,255,255,0.85);">{{loandetails.clientName}}</a>
-                    </span>
-                </div>
-                <div class="lp-hero-actions">
-                    <a href="#/creditBureauSummary/{{loandetails.id}}/{{productId}}" ng-show="cblpstatusactive" class="btn lp-btn-outline">
-                        <i class="fa fa-search-plus"></i>&nbsp;{{'label.button.creditcheck' | translate}}
-                    </a>
-                    <div uib-dropdown class="lp-actions-dropdown">
-                        <button type="button" class="btn lp-btn-primary" uib-dropdown-toggle>
-                            <i class="fa fa-cog"></i>&nbsp;{{'label.button.actions' | translate}}&nbsp;<span class="caret"></span>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-right">
-                            <li ng-repeat="button in buttons.singlebuttons" ng-show="button.name" has-permission='{{button.taskPermissionName}}'>
-                                <a ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
-                                    <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
-                                </a>
-                            </li>
-                            <li class="divider" ng-show="buttons.options && buttons.singlebuttons.length > 0"></li>
-                            <li ng-repeat="button in buttons.options" has-permission='{{button.taskPermissionName}}'>
-                                <a ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
-                                    <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ══════════════════ KPI ROW ══════════════════ -->
-            <div class="lp-kpi-row" ng-show="loandetails.summary">
-                <div class="lp-kpi-card lp-kpi-outstanding">
-                    <div class="lp-kpi-icon"><i class="fa fa-balance-scale"></i></div>
-                    <div class="lp-kpi-content">
-                        <div class="lp-kpi-label">Outstanding</div>
-                        <div class="lp-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOutstanding | number}}</div>
-                        <div class="lp-kpi-sub">Total remaining balance</div>
-                    </div>
-                </div>
-                <div class="lp-kpi-card lp-kpi-overdue">
-                    <div class="lp-kpi-icon"><i class="fa fa-exclamation-circle"></i></div>
-                    <div class="lp-kpi-content">
-                        <div class="lp-kpi-label">Overdue</div>
-                        <div class="lp-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOverdue | number}}</div>
-                        <div class="lp-kpi-sub" ng-show="loandetails.inArrears" style="color:#dc2626;font-weight:700;">In Arrears</div>
-                        <div class="lp-kpi-sub" ng-hide="loandetails.inArrears">No overdue amount</div>
-                    </div>
-                </div>
-                <div class="lp-kpi-card lp-kpi-paid">
-                    <div class="lp-kpi-icon"><i class="fa fa-check-circle"></i></div>
-                    <div class="lp-kpi-content">
-                        <div class="lp-kpi-label">Total Paid</div>
-                        <div class="lp-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalRepayment | number}}</div>
-                        <div class="lp-kpi-sub">of {{loandetails.currency.displaySymbol}} {{loandetails.summary.totalExpectedRepayment | number}}</div>
-                    </div>
-                </div>
-                <div class="lp-kpi-card lp-kpi-progress">
-                    <div class="lp-kpi-icon"><i class="fa fa-pie-chart"></i></div>
-                    <div class="lp-kpi-content">
-                        <div class="lp-kpi-label">Repayment Progress</div>
-                        <div class="progress lp-progress-bar">
-                            <div class="progress-bar"
-                                 ng-class="{'progress-bar-danger': loandetails.inArrears, 'progress-bar-success': !loandetails.inArrears}"
-                                 role="progressbar"
-                                 ng-style="{width: ((loandetails.summary.totalRepayment / loandetails.summary.totalExpectedRepayment) * 100) + '%'}">
-                            </div>
-                        </div>
-                        <div class="lp-progress-labels">
-                            <span>{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalRepayment | number}} paid</span>
-                            <span>Matures: {{loandetails.timeline.expectedMaturityDate | DateFormat}}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ══════════════════ INFO + SUMMARY TABLE ══════════════════ -->
-            <div class="lp-info-section">
-                <div class="row">
-                    <div ng-class="{'col-sm-4': loandetails.summary, 'col-sm-12': !loandetails.summary}">
-                        <div class="lp-info-grid">
-                            <div class="lp-info-row">
-                                <span class="lp-info-label">{{'label.heading.loanpurpose' | translate}}</span>
-                                <span class="lp-info-value">{{loandetails.loanPurposeName}}<span ng-hide="loandetails.loanPurposeName" class="text-muted">{{'label.heading.notprovided' | translate}}</span></span>
-                            </div>
-                            <div class="lp-info-row">
-                                <span class="lp-info-label">{{'label.heading.currency' | translate}}</span>
-                                <span class="lp-info-value">{{loandetails.currency.name}} ({{loandetails.currency.code}})</span>
-                            </div>
-                            <div class="lp-info-row">
-                                <span class="lp-info-label">{{'label.heading.loanofficer' | translate}}</span>
-                                <span class="lp-info-value">
-                                    <span ng-hide="loandetails.loanOfficerName" class="text-muted">{{'label.unassigned' | translate}}</span>
-                                    {{loandetails.loanOfficerName}}
-                                    <a ng-show="loandetails.loanOfficerName" ng-click="clickEvent('unassignloanofficer', loandetails.id)" has-permission='REMOVELOANOFFICER_LOAN' class="text-muted" style="margin-left:4px"><i class="fa fa-times"></i></a>
-                                </span>
-                            </div>
-                            <div class="lp-info-row">
-                                <span class="lp-info-label">{{'label.heading.externalid' | translate}}</span>
-                                <span class="lp-info-value">{{loandetails.externalId}}<span ng-hide="loandetails.externalId" class="text-muted">{{'label.heading.notprovided' | translate}}</span></span>
-                            </div>
-                            <div class="lp-info-row">
-                                <span class="lp-info-label">{{'label.heading.proposedamount' | translate}}</span>
-                                <span class="lp-info-value">{{loandetails.currency.displaySymbol}} {{loandetails.proposedPrincipal | number}}</span>
-                            </div>
-                            <div class="lp-info-row" ng-show="showApprovedAmountBasedOnStatus()">
-                                <span class="lp-info-label">{{'label.heading.approvedamount' | translate}}</span>
-                                <span class="lp-info-value">{{loandetails.currency.displaySymbol}} {{loandetails.approvedPrincipal | number}}</span>
-                            </div>
-                            <div class="lp-info-row" ng-show="showDisbursedAmountBasedOnStatus()">
-                                <span class="lp-info-label">{{'label.heading.disburseamount' | translate}}</span>
-                                <span class="lp-info-value">{{loandetails.currency.displaySymbol}} {{loandetails.principal | number}}</span>
-                            </div>
-                            <div class="lp-info-row">
-                                <span class="lp-info-label">{{'label.heading.disbursementdate' | translate}}</span>
-                                <span class="lp-info-value">{{loandetails.timeline.actualDisbursementDate | DateFormat}}<span ng-hide="loandetails.timeline.actualDisbursementDate" class="text-muted">{{'label.heading.notavailable' | translate}}</span></span>
-                            </div>
-                            <div class="lp-info-row">
-                                <span class="lp-info-label">{{'label.account.maturity.date' | translate}}</span>
-                                <span class="lp-info-value">{{loandetails.timeline.expectedMaturityDate | DateFormat}}</span>
-                            </div>
-                            <div class="lp-info-row" ng-show="loandetails.numberOfRepayments">
-                                <span class="lp-info-label">{{'label.heading.numberOfRepayments' | translate}}</span>
-                                <span class="lp-info-value">{{loandetails.numberOfRepayments | number}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-8" ng-show="loandetails.summary">
-                        <table class="table loan-summary-table lv-table">
-                            <thead>
-                            <tr>
-                                <th class="empty"></th>
-                                <th>{{'label.heading.original' | translate}}</th>
-                                <th>{{'label.heading.paid' | translate}}</th>
-                                <th>{{'label.heading.waived' | translate}}</th>
-                                <th>{{'label.heading.writtenoff' | translate}}</th>
-                                <th class="loan-summary-outstanding">{{'label.heading.outstanding' | translate}}</th>
-                                <th>{{'label.heading.overdue' | translate}}</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <th>{{'label.heading.principal' | translate}}</th>
-                                <td>{{loandetails.summary.principalDisbursed | number}}</td>
-                                <td>{{loandetails.summary.principalPaid | number}}</td>
-                                <td>&nbsp;</td>
-                                <td>{{loandetails.summary.principalWrittenOff | number}}</td>
-                                <td class="loan-summary-outstanding">{{loandetails.summary.principalOutstanding | number}}</td>
-                                <td>{{loandetails.summary.principalOverdue | number}}</td>
-                            </tr>
-                            <tr>
-                                <th>{{'label.heading.interest' | translate}}</th>
-                                <td>{{loandetails.summary.interestCharged | number}}</td>
-                                <td>{{loandetails.summary.interestPaid | number}}</td>
-                                <td>{{loandetails.summary.interestWaived | number}}</td>
-                                <td>{{loandetails.summary.interestWrittenOff | number}}</td>
-                                <td class="loan-summary-outstanding">{{loandetails.summary.interestOutstanding | number}}</td>
-                                <td>{{loandetails.summary.interestOverdue | number}}</td>
-                            </tr>
-                            <tr>
-                                <th>{{'label.heading.fees' | translate}}</th>
-                                <td>{{loandetails.summary.feeChargesCharged | number}}</td>
-                                <td>{{loandetails.summary.feeChargesPaid | number}}</td>
-                                <td>{{loandetails.summary.feeChargesWaived | number}}</td>
-                                <td>{{loandetails.summary.feeChargesWrittenOff | number}}</td>
-                                <td class="loan-summary-outstanding">{{loandetails.summary.feeChargesOutstanding | number}}</td>
-                                <td>{{loandetails.summary.feeChargesOverdue | number}}</td>
-                            </tr>
-                            <tr>
-                                <th>{{'label.heading.penalties' | translate}}</th>
-                                <td>{{loandetails.summary.penaltyChargesCharged | number}}</td>
-                                <td>{{loandetails.summary.penaltyChargesPaid | number}}</td>
-                                <td>{{loandetails.summary.penaltyChargesWaived | number}}</td>
-                                <td>{{loandetails.summary.penaltyChargesWrittenOff | number}}</td>
-                                <td class="loan-summary-outstanding">{{loandetails.summary.penaltyChargesOutstanding | number}}</td>
-                                <td>{{loandetails.summary.penaltyChargesOverdue | number}}</td>
-                            </tr>
-                            </tbody>
-                            <tfoot>
-                            <tr>
-                                <th>{{'label.heading.total' | translate}}</th>
-                                <th>{{loandetails.summary.totalExpectedRepayment | number}}</th>
-                                <th>{{loandetails.summary.totalRepayment | number}}</th>
-                                <th>{{loandetails.summary.totalWaived | number}}</th>
-                                <th>{{loandetails.summary.totalWrittenOff | number}}</th>
-                                <th class="loan-summary-outstanding">{{loandetails.summary.totalOutstanding | number}}</th>
-                                <th>{{loandetails.summary.totalOverdue | number}}</th>
-                            </tr>
-                            </tfoot>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ══════════════════ TAB NAV + CONTENT ══════════════════ -->
-            <div class="lp-tab-wrap" ng-init="loanDetailUI = loanDetailUI || {}; loanDetailUI.tab = loanDetailUI.tab || 'repaymentschedule'">
-                <ul class="lp-tab-nav">
-                    <li ng-class="{active: loanDetailUI.tab == 'repaymentschedule'}">
-                        <a ng-click="loanDetailUI.tab = 'repaymentschedule'">
-                            <i class="fa fa-calendar-o"></i>{{'label.heading.repaymentschedule' | translate}}
+                    }"><span ng-show="loandetails.inArrears">{{'loanStatusType.witharrears' | translate}}</span><span ng-hide="loandetails.inArrears">{{loandetails.status.value}}</span></span>
+            </h1>
+            <p class="ui-subtitle lv-meta">
+                <span ng-show="loandetails.clientName"><i class="fa fa-user"></i> <a ng-href="#/viewclient/{{loandetails.clientId}}">{{loandetails.clientName}}</a></span>
+                <span ng-show="loandetails.loanOfficerName"><i class="fa fa-user-o"></i> {{loandetails.loanOfficerName}}</span>
+                <span ng-hide="loandetails.loanOfficerName" class="lv-muted"><i class="fa fa-user-o"></i> {{'label.unassigned' | translate}}</span>
+                <span><i class="fa fa-money"></i> {{loandetails.currency.code}}</span>
+                <span ng-show="loandetails.timeline.actualDisbursementDate"><i class="fa fa-calendar"></i> {{'label.heading.disbursementdate' | translate}}: {{loandetails.timeline.actualDisbursementDate | DateFormat}}</span>
+            </p>
+        </div>
+        <div class="ui-head-actions" ng-hide="report">
+            <a href="#/creditBureauSummary/{{loandetails.id}}/{{productId}}" ng-show="cblpstatusactive" class="btn btn-default">
+                <i class="fa fa-search-plus"></i>&nbsp;{{'label.button.creditcheck' | translate}}
+            </a>
+            <button type="button" class="btn btn-default" ng-repeat="button in headActions.secondary" has-permission='{{button.taskPermissionName}}'
+                    ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
+                <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
+            </button>
+            <div uib-dropdown class="lv-more">
+                <button type="button" class="btn btn-default" uib-dropdown-toggle>
+                    {{'label.button.more' | translate}}&nbsp;<span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-right">
+                    <li ng-repeat="button in buttons.singlebuttons" ng-show="button.name" has-permission='{{button.taskPermissionName}}'>
+                        <a ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
+                            <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
                         </a>
                     </li>
-                    <li ng-show="loandetails.transactions" ng-class="{active: loanDetailUI.tab == 'transactions'}">
-                        <a ng-click="loanDetailUI.tab = 'transactions'; convertDateArrayToObject('date')">
-                            <i class="fa fa-exchange"></i>{{'label.heading.transactions' | translate}}
-                        </a>
-                    </li>
-                    <li ng-show="chargeTableShow" ng-class="{active: loanDetailUI.tab == 'charges'}">
-                        <a ng-click="loanDetailUI.tab = 'charges'">
-                            <i class="fa fa-money"></i>{{'label.heading.charges' | translate}}
-                        </a>
-                    </li>
-                    <li ng-class="{active: loanDetailUI.tab == 'accountdetail'}">
-                        <a ng-click="loanDetailUI.tab = 'accountdetail'">
-                            <i class="fa fa-info-circle"></i>{{'label.heading.accountdetail' | translate}}
-                        </a>
-                    </li>
-                    <li ng-show="loandetails.originalSchedule" ng-class="{active: loanDetailUI.tab == 'originalschedule'}">
-                        <a ng-click="loanDetailUI.tab = 'originalschedule'">
-                            <i class="fa fa-file-text-o"></i>{{'label.heading.originalschedule' | translate}}
-                        </a>
-                    </li>
-                    <li ng-show="loandetails.repaymentSchedule.futurePeriods" ng-class="{active: loanDetailUI.tab == 'futureschedule'}">
-                        <a ng-click="loanDetailUI.tab = 'futureschedule'">
-                            <i class="fa fa-clock-o"></i>{{'label.heading.futureschedule' | translate}}
-                        </a>
-                    </li>
-                    <li ng-show="loandetails.collateral" ng-class="{active: loanDetailUI.tab == 'collaterals'}">
-                        <a ng-click="loanDetailUI.tab = 'collaterals'">
-                            <i class="fa fa-lock"></i>{{'label.heading.loancollaterals' | translate}}
-                        </a>
-                    </li>
-                    <li ng-show="pawnItems.length > 0" ng-class="{active: loanDetailUI.tab == 'pawnitems'}">
-                        <a ng-click="loanDetailUI.tab = 'pawnitems'">
-                            <i class="fa fa-diamond"></i>{{'label.heading.onboarding.step.collateral' | translate}}
-                        </a>
-                    </li>
-                    <li ng-show="coBorrowers.length > 0" ng-class="{active: loanDetailUI.tab == 'coborrowers'}">
-                        <a ng-click="loanDetailUI.tab = 'coborrowers'">
-                            <i class="fa fa-handshake-o"></i>{{'label.heading.onboarding.coborrowers' | translate}}
-                        </a>
-                    </li>
-                    <li ng-show="loandetails.multiDisburseLoan" ng-class="{active: loanDetailUI.tab == 'tranchedetails'}">
-                        <a ng-click="loanDetailUI.tab = 'tranchedetails'">
-                            <i class="fa fa-code-fork"></i>{{'label.heading.tranchedetails' | translate}}
-                        </a>
-                    </li>
-                    <li ng-show="loandetails.overdueCharges.length > 0" ng-class="{active: loanDetailUI.tab == 'overduecharges'}">
-                        <a ng-click="loanDetailUI.tab = 'overduecharges'">
-                            <i class="fa fa-exclamation-triangle"></i>{{'label.heading.overduepenalitycharge' | translate}}
-                        </a>
-                    </li>
-                    <li ng-show="loandetails.isLoanProductLinkedToFloatingRate" ng-class="{active: loanDetailUI.tab == 'floatingrates'}">
-                        <a ng-click="loanDetailUI.tab = 'floatingrates'">
-                            <i class="fa fa-line-chart"></i>{{'label.heading.floatinginterestrates' | translate}}
-                        </a>
-                    </li>
-                    <li ng-class="{active: loanDetailUI.tab == 'loandocuments'}">
-                        <a ng-click="loanDetailUI.tab = 'loandocuments'; getLoanDocuments()">
-                            <i class="fa fa-folder-open-o"></i>{{'label.heading.loandocuments' | translate}}
-                        </a>
-                    </li>
-                    <li has-permission='READ_LOANNOTE' ng-class="{active: loanDetailUI.tab == 'notes'}">
-                        <a ng-click="loanDetailUI.tab = 'notes'">
-                            <i class="fa fa-pencil-square-o"></i>{{ 'label.heading.notes' | translate }}
-                        </a>
-                    </li>
-                    <li ng-show="instructions.currentPageItems.length > 0" ng-class="{active: loanDetailUI.tab == 'standinginstructions'}">
-                        <a ng-click="loanDetailUI.tab = 'standinginstructions'">
-                            <i class="fa fa-repeat"></i>{{'label.anchor.standinginstruction' | translate}}
-                        </a>
-                    </li>
-                    <li ng-repeat="loandatatable in loandatatables"
-                        has-permission='READ_{{loandatatable.registeredTableName}}'
-                        ng-class="{active: loanDetailUI.tab == 'dt_' + loandatatable.registeredTableName}">
-                        <a ng-click="loanDetailUI.tab = 'dt_' + loandatatable.registeredTableName; dataTableChange(loandatatable)">
-                            <i class="fa fa-table"></i>{{loandatatable.registeredTableName | prettifyDataTableColumn}}
+                    <li class="divider" ng-show="buttons.options && buttons.singlebuttons.length > 0"></li>
+                    <li ng-repeat="button in buttons.options" has-permission='{{button.taskPermissionName}}'>
+                        <a ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
+                            <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
                         </a>
                     </li>
                 </ul>
+            </div>
+            <button type="button" class="btn btn-primary" ng-repeat="button in headActions.primary" has-permission='{{button.taskPermissionName}}'
+                    ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
+                <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
+            </button>
+        </div>
+    </div>
 
-                <div class="lp-tab-body">
+    <!-- ══════════════════ REPORT (export) ══════════════════ -->
+    <div class="ui-card" ng-show="report">
+        <div class="ui-card-body" ng-show="viewLoanReport">
+            <div class="ui-grid">
+                <div class="ui-field">
+                    <label>{{'label.input.fromdate' | translate}}<span class="required">*</span></label>
+                    <input id="startDate" class="date-disable form-control" readonly type="text"
+                           datepicker-pop="{{df}}" ng-model="date.fromDate" is-open="opened" min="minDate"
+                           max="restrictDate"/>
+                </div>
+                <div class="ui-field">
+                    <label>{{'label.input.todate' | translate}}<span class="required">*</span></label>
+                    <input id="endDate" class="date-disable form-control" readonly type="text"
+                           datepicker-pop="{{df}}" ng-model="date.toDate" is-open="opened" min="minDate"
+                           max="restrictDate"/>
+                </div>
+            </div>
+        </div>
+        <div class="ui-form-foot" ng-show="viewLoanReport">
+            <button ng-click="viewLoanDetails()" class="btn btn-default">{{'label.button.back' | translate}}</button>
+            <button ng-click="viewprintdetails()" class="btn btn-primary">{{'label.button.viewprint' | translate}}</button>
+        </div>
+    </div>
+    <div ng-hide="hidePentahoReport" ng-show="report" class="ui-card lv-report">
+        <div class="ui-card-body">
+            <div class="lv-pane-actions">
+                <button ng-show="printbtn" ng-click="printReport()" class="btn btn-primary">{{'label.button.print' | translate}}</button>
+            </div>
+            <div id="printcontent">
+                <iframe id="rptLoadingFrame" ng-show="viewReport" ng-src="{{viewReportDetails}}" frameborder="0" width="100%" height="800px"></iframe>
+            </div>
+            <div class="lv-pane-actions" ng-show="viewTransactionReport">
+                <button ng-click="viewLoanDetails()" class="btn btn-default">{{'label.button.back' | translate}}</button>
+            </div>
+        </div>
+    </div>
 
-                    <!-- Repayment Schedule -->
-                    <div ng-show="loanDetailUI.tab == 'repaymentschedule'">
-                        <div class="lp-section-heading"><i class="fa fa-calendar-o"></i>{{'label.heading.repaymentschedule' | translate}}
-                            <button type="button" class="btn btn-primary btn-sm pull-right" ng-click="viewKhmerSchedule()">
+    <div ng-hide="report">
+
+        <!-- ══════════════════ KPI ROW ══════════════════ -->
+        <div class="ui-kpis" ng-show="loandetails.summary">
+            <div class="ui-kpi">
+                <span class="ui-kpi-label">{{'label.heading.outstanding' | translate}}</span>
+                <span class="ui-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOutstanding | number}}</span>
+                <span class="ui-kpi-note">{{'label.account.maturity.date' | translate}}: {{loandetails.timeline.expectedMaturityDate | DateFormat}}</span>
+            </div>
+            <div class="ui-kpi">
+                <span class="ui-kpi-label">{{'label.heading.overdue' | translate}}</span>
+                <span class="ui-kpi-value" ng-class="{'is-danger': loandetails.summary.totalOverdue > 0}">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOverdue | number}}</span>
+                <span class="ui-kpi-note" ng-show="loandetails.inArrears"><span class="ui-pill ui-pill--danger">{{'loanStatusType.witharrears' | translate}}</span></span>
+            </div>
+            <div class="ui-kpi">
+                <span class="ui-kpi-label">{{'label.heading.paid' | translate}}</span>
+                <span class="ui-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalRepayment | number}}</span>
+                <div class="progress lv-progress">
+                    <div class="progress-bar"
+                         ng-class="{'progress-bar-danger': loandetails.inArrears, 'progress-bar-success': !loandetails.inArrears}"
+                         role="progressbar"
+                         ng-style="{width: ((loandetails.summary.totalRepayment / loandetails.summary.totalExpectedRepayment) * 100) + '%'}">
+                    </div>
+                </div>
+                <span class="ui-kpi-note">{{'label.heading.total' | translate}}: {{loandetails.currency.displaySymbol}} {{loandetails.summary.totalExpectedRepayment | number}}</span>
+            </div>
+            <div class="ui-kpi" ng-show="nextDuePeriod">
+                <span class="ui-kpi-label">{{'label.nextrepaymentdate' | translate}}</span>
+                <span class="ui-kpi-value">{{nextDuePeriod.dueDate | DateFormat}}</span>
+                <span class="ui-kpi-note">{{'label.heading.amount' | translate}}: {{loandetails.currency.displaySymbol}} {{nextDuePeriod.totalOutstandingForPeriod | number}}</span>
+            </div>
+        </div>
+
+        <!-- ══════════════════ INFO + SUMMARY TABLE ══════════════════ -->
+        <div class="row lv-overview">
+            <div ng-class="{'col-sm-4': loandetails.summary, 'col-sm-12': !loandetails.summary}">
+                <div class="ui-card">
+                    <div class="ui-card-head">
+                        <h3 class="ui-card-title">{{'label.heading.loanaccount' | translate}}</h3>
+                    </div>
+                    <dl class="lv-info">
+                        <div class="lv-info-row">
+                            <dt>{{'label.heading.loanpurpose' | translate}}</dt>
+                            <dd>{{loandetails.loanPurposeName}}<span ng-hide="loandetails.loanPurposeName" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></dd>
+                        </div>
+                        <div class="lv-info-row">
+                            <dt>{{'label.heading.currency' | translate}}</dt>
+                            <dd>{{loandetails.currency.name}} ({{loandetails.currency.code}})</dd>
+                        </div>
+                        <div class="lv-info-row">
+                            <dt>{{'label.heading.loanofficer' | translate}}</dt>
+                            <dd>
+                                <span ng-hide="loandetails.loanOfficerName" class="lv-muted">{{'label.unassigned' | translate}}</span>
+                                {{loandetails.loanOfficerName}}
+                                <a ng-show="loandetails.loanOfficerName" ng-click="clickEvent('unassignloanofficer', loandetails.id)" has-permission='REMOVELOANOFFICER_LOAN' class="lv-unassign"><i class="fa fa-times"></i></a>
+                            </dd>
+                        </div>
+                        <div class="lv-info-row">
+                            <dt>{{'label.heading.externalid' | translate}}</dt>
+                            <dd>{{loandetails.externalId}}<span ng-hide="loandetails.externalId" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></dd>
+                        </div>
+                        <div class="lv-info-row">
+                            <dt>{{'label.heading.proposedamount' | translate}}</dt>
+                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.proposedPrincipal | number}}</dd>
+                        </div>
+                        <div class="lv-info-row" ng-show="showApprovedAmountBasedOnStatus()">
+                            <dt>{{'label.heading.approvedamount' | translate}}</dt>
+                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.approvedPrincipal | number}}</dd>
+                        </div>
+                        <div class="lv-info-row" ng-show="showDisbursedAmountBasedOnStatus()">
+                            <dt>{{'label.heading.disburseamount' | translate}}</dt>
+                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.principal | number}}</dd>
+                        </div>
+                        <div class="lv-info-row">
+                            <dt>{{'label.heading.disbursementdate' | translate}}</dt>
+                            <dd>{{loandetails.timeline.actualDisbursementDate | DateFormat}}<span ng-hide="loandetails.timeline.actualDisbursementDate" class="lv-muted">{{'label.heading.notavailable' | translate}}</span></dd>
+                        </div>
+                        <div class="lv-info-row">
+                            <dt>{{'label.account.maturity.date' | translate}}</dt>
+                            <dd>{{loandetails.timeline.expectedMaturityDate | DateFormat}}</dd>
+                        </div>
+                        <div class="lv-info-row" ng-show="loandetails.numberOfRepayments">
+                            <dt>{{'label.heading.numberOfRepayments' | translate}}</dt>
+                            <dd>{{loandetails.numberOfRepayments | number}}</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+            <div class="col-sm-8" ng-show="loandetails.summary">
+                <div class="ui-card">
+                    <div class="ui-card-head">
+                        <h3 class="ui-card-title">{{'label.heading.summary' | translate}}</h3>
+                    </div>
+                    <div class="ui-card-body ui-card-body--flush">
+                        <div class="ui-table-wrap">
+                            <table class="ui-table lv-summary">
+                                <thead>
+                                <tr>
+                                    <th></th>
+                                    <th class="num">{{'label.heading.original' | translate}}</th>
+                                    <th class="num">{{'label.heading.paid' | translate}}</th>
+                                    <th class="num">{{'label.heading.waived' | translate}}</th>
+                                    <th class="num">{{'label.heading.writtenoff' | translate}}</th>
+                                    <th class="num lv-strong">{{'label.heading.outstanding' | translate}}</th>
+                                    <th class="num">{{'label.heading.overdue' | translate}}</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <th>{{'label.heading.principal' | translate}}</th>
+                                    <td class="num">{{loandetails.summary.principalDisbursed | number}}</td>
+                                    <td class="num">{{loandetails.summary.principalPaid | number}}</td>
+                                    <td class="num">&nbsp;</td>
+                                    <td class="num">{{loandetails.summary.principalWrittenOff | number}}</td>
+                                    <td class="num lv-strong">{{loandetails.summary.principalOutstanding | number}}</td>
+                                    <td class="num">{{loandetails.summary.principalOverdue | number}}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{'label.heading.interest' | translate}}</th>
+                                    <td class="num">{{loandetails.summary.interestCharged | number}}</td>
+                                    <td class="num">{{loandetails.summary.interestPaid | number}}</td>
+                                    <td class="num">{{loandetails.summary.interestWaived | number}}</td>
+                                    <td class="num">{{loandetails.summary.interestWrittenOff | number}}</td>
+                                    <td class="num lv-strong">{{loandetails.summary.interestOutstanding | number}}</td>
+                                    <td class="num">{{loandetails.summary.interestOverdue | number}}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{'label.heading.fees' | translate}}</th>
+                                    <td class="num">{{loandetails.summary.feeChargesCharged | number}}</td>
+                                    <td class="num">{{loandetails.summary.feeChargesPaid | number}}</td>
+                                    <td class="num">{{loandetails.summary.feeChargesWaived | number}}</td>
+                                    <td class="num">{{loandetails.summary.feeChargesWrittenOff | number}}</td>
+                                    <td class="num lv-strong">{{loandetails.summary.feeChargesOutstanding | number}}</td>
+                                    <td class="num">{{loandetails.summary.feeChargesOverdue | number}}</td>
+                                </tr>
+                                <tr>
+                                    <th>{{'label.heading.penalties' | translate}}</th>
+                                    <td class="num">{{loandetails.summary.penaltyChargesCharged | number}}</td>
+                                    <td class="num">{{loandetails.summary.penaltyChargesPaid | number}}</td>
+                                    <td class="num">{{loandetails.summary.penaltyChargesWaived | number}}</td>
+                                    <td class="num">{{loandetails.summary.penaltyChargesWrittenOff | number}}</td>
+                                    <td class="num lv-strong">{{loandetails.summary.penaltyChargesOutstanding | number}}</td>
+                                    <td class="num">{{loandetails.summary.penaltyChargesOverdue | number}}</td>
+                                </tr>
+                                </tbody>
+                                <tfoot>
+                                <tr>
+                                    <th>{{'label.heading.total' | translate}}</th>
+                                    <th class="num">{{loandetails.summary.totalExpectedRepayment | number}}</th>
+                                    <th class="num">{{loandetails.summary.totalRepayment | number}}</th>
+                                    <th class="num">{{loandetails.summary.totalWaived | number}}</th>
+                                    <th class="num">{{loandetails.summary.totalWrittenOff | number}}</th>
+                                    <th class="num lv-strong">{{loandetails.summary.totalOutstanding | number}}</th>
+                                    <th class="num">{{loandetails.summary.totalOverdue | number}}</th>
+                                </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════ TAB NAV + CONTENT ══════════════════ -->
+        <div class="ui-card lv-tabs-card" ng-init="loanDetailUI = loanDetailUI || {}; loanDetailUI.tab = loanDetailUI.tab || 'repaymentschedule'">
+            <ul class="lv-tabs">
+                <li ng-class="{active: loanDetailUI.tab == 'repaymentschedule'}">
+                    <a ng-click="loanDetailUI.tab = 'repaymentschedule'">
+                        <i class="fa fa-calendar-o"></i>{{'label.heading.repaymentschedule' | translate}}
+                    </a>
+                </li>
+                <li ng-show="loandetails.transactions" ng-class="{active: loanDetailUI.tab == 'transactions'}">
+                    <a ng-click="loanDetailUI.tab = 'transactions'; convertDateArrayToObject('date')">
+                        <i class="fa fa-exchange"></i>{{'label.heading.transactions' | translate}}
+                    </a>
+                </li>
+                <li ng-show="chargeTableShow" ng-class="{active: loanDetailUI.tab == 'charges'}">
+                    <a ng-click="loanDetailUI.tab = 'charges'">
+                        <i class="fa fa-money"></i>{{'label.heading.charges' | translate}}
+                    </a>
+                </li>
+                <li ng-class="{active: loanDetailUI.tab == 'accountdetail'}">
+                    <a ng-click="loanDetailUI.tab = 'accountdetail'">
+                        <i class="fa fa-info-circle"></i>{{'label.heading.accountdetail' | translate}}
+                    </a>
+                </li>
+                <li ng-show="loandetails.originalSchedule" ng-class="{active: loanDetailUI.tab == 'originalschedule'}">
+                    <a ng-click="loanDetailUI.tab = 'originalschedule'">
+                        <i class="fa fa-file-text-o"></i>{{'label.heading.originalschedule' | translate}}
+                    </a>
+                </li>
+                <li ng-show="loandetails.repaymentSchedule.futurePeriods" ng-class="{active: loanDetailUI.tab == 'futureschedule'}">
+                    <a ng-click="loanDetailUI.tab = 'futureschedule'">
+                        <i class="fa fa-clock-o"></i>{{'label.heading.futureschedule' | translate}}
+                    </a>
+                </li>
+                <li ng-show="loandetails.collateral" ng-class="{active: loanDetailUI.tab == 'collaterals'}">
+                    <a ng-click="loanDetailUI.tab = 'collaterals'">
+                        <i class="fa fa-lock"></i>{{'label.heading.loancollaterals' | translate}}
+                    </a>
+                </li>
+                <li ng-show="pawnItems.length > 0" ng-class="{active: loanDetailUI.tab == 'pawnitems'}">
+                    <a ng-click="loanDetailUI.tab = 'pawnitems'">
+                        <i class="fa fa-diamond"></i>{{'label.heading.onboarding.step.collateral' | translate}}
+                    </a>
+                </li>
+                <li ng-show="coBorrowers.length > 0" ng-class="{active: loanDetailUI.tab == 'coborrowers'}">
+                    <a ng-click="loanDetailUI.tab = 'coborrowers'">
+                        <i class="fa fa-handshake-o"></i>{{'label.heading.onboarding.coborrowers' | translate}}
+                    </a>
+                </li>
+                <li ng-show="loandetails.multiDisburseLoan" ng-class="{active: loanDetailUI.tab == 'tranchedetails'}">
+                    <a ng-click="loanDetailUI.tab = 'tranchedetails'">
+                        <i class="fa fa-code-fork"></i>{{'label.heading.tranchedetails' | translate}}
+                    </a>
+                </li>
+                <li ng-show="loandetails.overdueCharges.length > 0" ng-class="{active: loanDetailUI.tab == 'overduecharges'}">
+                    <a ng-click="loanDetailUI.tab = 'overduecharges'">
+                        <i class="fa fa-exclamation-triangle"></i>{{'label.heading.overduepenalitycharge' | translate}}
+                    </a>
+                </li>
+                <li ng-show="loandetails.isLoanProductLinkedToFloatingRate" ng-class="{active: loanDetailUI.tab == 'floatingrates'}">
+                    <a ng-click="loanDetailUI.tab = 'floatingrates'">
+                        <i class="fa fa-line-chart"></i>{{'label.heading.floatinginterestrates' | translate}}
+                    </a>
+                </li>
+                <li ng-class="{active: loanDetailUI.tab == 'loandocuments'}">
+                    <a ng-click="loanDetailUI.tab = 'loandocuments'; getLoanDocuments()">
+                        <i class="fa fa-folder-open-o"></i>{{'label.heading.loandocuments' | translate}}
+                    </a>
+                </li>
+                <li has-permission='READ_LOANNOTE' ng-class="{active: loanDetailUI.tab == 'notes'}">
+                    <a ng-click="loanDetailUI.tab = 'notes'">
+                        <i class="fa fa-pencil-square-o"></i>{{ 'label.heading.notes' | translate }}
+                    </a>
+                </li>
+                <li ng-show="instructions.currentPageItems.length > 0" ng-class="{active: loanDetailUI.tab == 'standinginstructions'}">
+                    <a ng-click="loanDetailUI.tab = 'standinginstructions'">
+                        <i class="fa fa-repeat"></i>{{'label.anchor.standinginstruction' | translate}}
+                    </a>
+                </li>
+                <li ng-repeat="loandatatable in loandatatables"
+                    has-permission='READ_{{loandatatable.registeredTableName}}'
+                    ng-class="{active: loanDetailUI.tab == 'dt_' + loandatatable.registeredTableName}">
+                    <a ng-click="loanDetailUI.tab = 'dt_' + loandatatable.registeredTableName; dataTableChange(loandatatable)">
+                        <i class="fa fa-table"></i>{{loandatatable.registeredTableName | prettifyDataTableColumn}}
+                    </a>
+                </li>
+            </ul>
+
+            <div class="lv-tab-body">
+
+                <!-- Repayment Schedule -->
+                <div ng-show="loanDetailUI.tab == 'repaymentschedule'">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.repaymentschedule' | translate}}</h3>
+                        <div class="lv-pane-actions">
+                            <button type="button" class="btn btn-default btn-sm" ng-click="viewKhmerSchedule()">
                                 <i class="fa fa-print"></i>&nbsp;{{'label.button.printkhmerschedule' | translate}}
                             </button>
                         </div>
-                        <div ng-if="khmerScheduleParams" style="margin-bottom:15px;">
-                            <jasper-report-viewer report-name="Loan Repayment Schedule Khmer" params="khmerScheduleParams"></jasper-report-viewer>
-                        </div>
-                        <table class="table lv-table">
-                            <colgroup span="4"></colgroup>
+                    </div>
+                    <div ng-if="khmerScheduleParams" class="lv-viewer">
+                        <jasper-report-viewer report-name="Loan Repayment Schedule Khmer" params="khmerScheduleParams"></jasper-report-viewer>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table lv-schedule">
                             <thead>
-                            <tr>
+                            <tr class="lv-group-row">
                                 <th colspan="5" scope="colgroup"></th>
                                 <th colspan="2" scope="colgroup">{{'label.heading.loanamountandbalance' | translate}}</th>
                                 <th colspan="3" scope="colgroup">{{'label.heading.totalcostofloan' | translate}}</th>
@@ -713,85 +390,89 @@
                             </tr>
                             <tr>
                                 <th scope="col">#</th>
-                                <th scope="col">{{'label.heading.days' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.days' | translate}}</th>
                                 <th scope="col">{{'label.heading.date' | translate}}</th>
                                 <th scope="col">{{'label.heading.paiddate' | translate}}</th>
                                 <th scope="col">&nbsp;</th>
-                                <th scope="col">{{'label.heading.principaldue' | translate}}</th>
-                                <th scope="col">{{'label.heading.balanceofloan' | translate}}</th>
-                                <th scope="col">{{'label.heading.interest' | translate}}</th>
-                                <th scope="col">{{'label.heading.fees' | translate}}</th>
-                                <th scope="col">{{'label.heading.penalties' | translate}}</th>
-                                <th scope="col">{{'label.heading.due' | translate}}</th>
-                                <th scope="col">{{'label.heading.paid' | translate}}</th>
-                                <th scope="col">{{'label.heading.inadvance' | translate}}</th>
-                                <th scope="col">{{'label.heading.late' | translate}}</th>
-                                <th scope="col" data-ng-show="isWaived">{{'label.heading.waived' | translate}}</th>
-                                <th scope="col">{{'label.heading.outstanding' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.principaldue' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.balanceofloan' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.interest' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.fees' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.penalties' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.due' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.paid' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.inadvance' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.late' | translate}}</th>
+                                <th scope="col" class="num" data-ng-show="isWaived">{{'label.heading.waived' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.outstanding' | translate}}</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <tr ng-repeat="period in loandetails.repaymentSchedule.periods">
+                            <tr ng-repeat="period in loandetails.repaymentSchedule.periods" ng-class="{'is-overdue': period.uiOverdue, 'is-next': period.uiNext}">
                                 <td scope="row">{{period.period}}</td>
-                                <td>{{period.daysInPeriod}}</td>
+                                <td class="num">{{period.daysInPeriod}}</td>
                                 <td>{{period.dueDate | DateFormat}}</td>
                                 <td>{{period.obligationsMetOnDate | DateFormat}}</td>
                                 <td><div ng-show="period.obligationsMetOnDate"><i class="fa fa-check"></i></div></td>
-                                <td>{{period.principalDue | number}}</td>
-                                <td>{{period.principalLoanBalanceOutstanding | number}}</td>
-                                <td>{{period.interestOriginalDue | number}}</td>
-                                <td>{{period.feeChargesDue | number}}</td>
-                                <td>{{period.penaltyChargesDue | number}}</td>
-                                <td>{{period.totalDueForPeriod | number}}</td>
-                                <td>{{period.totalPaidForPeriod | number}}</td>
-                                <td>{{period.totalPaidInAdvanceForPeriod | number}}</td>
-                                <td>{{period.totalPaidLateForPeriod | number}}</td>
-                                <td data-ng-show="isWaived">{{period.totalWaivedForPeriod | number}}</td>
-                                <td>{{period.totalOutstandingForPeriod | number}}</td>
+                                <td class="num">{{period.principalDue | number}}</td>
+                                <td class="num">{{period.principalLoanBalanceOutstanding | number}}</td>
+                                <td class="num">{{period.interestOriginalDue | number}}</td>
+                                <td class="num">{{period.feeChargesDue | number}}</td>
+                                <td class="num">{{period.penaltyChargesDue | number}}</td>
+                                <td class="num">{{period.totalDueForPeriod | number}}</td>
+                                <td class="num">{{period.totalPaidForPeriod | number}}</td>
+                                <td class="num">{{period.totalPaidInAdvanceForPeriod | number}}</td>
+                                <td class="num">{{period.totalPaidLateForPeriod | number}}</td>
+                                <td class="num" data-ng-show="isWaived">{{period.totalWaivedForPeriod | number}}</td>
+                                <td class="num">{{period.totalOutstandingForPeriod | number}}</td>
                             </tr>
                             </tbody>
-                            <tfoot class="ui-widget-header">
+                            <tfoot>
                             <tr>
                                 <th>&nbsp;</th>
-                                <th>{{loandetails.repaymentSchedule.loanTermInDays}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.loanTermInDays}}</th>
                                 <th colspan="3">{{'label.heading.total' | translate}}</th>
-                                <th>{{loandetails.repaymentSchedule.totalPrincipalExpected | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalPrincipalExpected | number}}</th>
                                 <th>&nbsp;</th>
-                                <th>{{loandetails.repaymentSchedule.totalInterestCharged | number}}</th>
-                                <th>{{loandetails.repaymentSchedule.totalFeeChargesCharged | number}}</th>
-                                <th>{{loandetails.repaymentSchedule.totalPenaltyChargesCharged | number}}</th>
-                                <th>{{loandetails.repaymentSchedule.totalRepaymentExpected | number}}</th>
-                                <th>{{loandetails.repaymentSchedule.totalRepayment | number}}</th>
-                                <th>{{loandetails.repaymentSchedule.totalPaidInAdvance | number}}</th>
-                                <th>{{loandetails.repaymentSchedule.totalPaidLate | number}}</th>
-                                <th data-ng-show="isWaived">{{loandetails.repaymentSchedule.totalWaived | number}}</th>
-                                <th>{{loandetails.repaymentSchedule.totalOutstanding | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalInterestCharged | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalFeeChargesCharged | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalPenaltyChargesCharged | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalRepaymentExpected | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalRepayment | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalPaidInAdvance | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalPaidLate | number}}</th>
+                                <th class="num" data-ng-show="isWaived">{{loandetails.repaymentSchedule.totalWaived | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalOutstanding | number}}</th>
                             </tr>
                             </tfoot>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Transactions -->
-                    <div ng-show="loanDetailUI.tab == 'transactions' && loandetails.transactions">
-                        <div class="lp-section-heading"><i class="fa fa-exchange"></i>{{'label.heading.transactions' | translate}}</div>
-                        <button class="btn btn-primary pull-right" ng-show="checkStatus()" ng-click="export()">{{'label.button.export' | translate}}</button>
-                        <button class="btn btn-primary pull-right" ng-show="checkStatus()" ng-click="viewJournalEntries()" style="margin-right: 8px;">{{'label.button.viewjournalentries' | translate}}</button>
-                        <div class="pull-right">
-                            <input type="checkbox" data-ng-model="hideAccrualTransactions" ng-init="hideAccuralTransactions = true">&nbsp;
-                            <label class="control-label">{{ 'label.input.hide.accrual.transactions' | translate }}</label>&nbsp;&nbsp;
+                <!-- Transactions -->
+                <div ng-show="loanDetailUI.tab == 'transactions' && loandetails.transactions">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.transactions' | translate}}</h3>
+                        <div class="lv-pane-actions">
+                            <label class="ui-check">
+                                <input type="checkbox" data-ng-model="hideAccrualTransactions">
+                                {{ 'label.input.hide.accrual.transactions' | translate }}
+                            </label>
+                            <button class="btn btn-default btn-sm" ng-show="checkStatus()" ng-click="viewJournalEntries()">{{'label.button.viewjournalentries' | translate}}</button>
+                            <button class="btn btn-default btn-sm" ng-show="checkStatus()" ng-click="export()">{{'label.button.export' | translate}}</button>
                         </div>
-                        <br>
-                        <table class="table lv-table">
-                            <colgroup span="4"></colgroup>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table lv-trans">
                             <thead>
-                                <tr class="graybg">
+                                <tr class="lv-group-row">
                                     <th class="pointer" ng-click="changeTransactionSort('id')">{{'label.heading.id' | translate}}</th>
                                     <th class="pointer" ng-click="changeTransactionSort('officeName')">{{'label.heading.office' | translate}}</th>
                                     <th class="pointer" ng-click="changeTransactionSort('date')">{{'label.heading.transactiondate' | translate}}</th>
                                     <th class="pointer" ng-click="changeTransactionSort('type.value')">{{'label.heading.transactiontype' | translate}}</th>
-                                    <th class="pointer" ng-click="changeTransactionSort('amount')">{{'label.heading.amount' | translate}}</th>
+                                    <th class="pointer num" ng-click="changeTransactionSort('amount')">{{'label.heading.amount' | translate}}</th>
                                     <th class="pointer" colspan="4" scope="colgroup">{{'label.heading.breakdown' | translate}}</th>
-                                    <th class="pointer" scope="colgroup">{{'label.heading.loan.balance' | translate}}</th>
+                                    <th class="pointer num" scope="colgroup">{{'label.heading.loan.balance' | translate}}</th>
                                     <th></th>
                                     <th></th>
                                 </tr>
@@ -801,10 +482,13 @@
                                     <th scope="col">&nbsp;</th>
                                     <th scope="col">&nbsp;</th>
                                     <th scope="col">&nbsp;</th>
-                                    <th class="pointer" scope="col" ng-click="changeTransactionSort('principalPortion')">{{'label.heading.principal' | translate}}</th>
-                                    <th class="pointer" scope="col" ng-click="changeTransactionSort('interestPortion')">{{'label.heading.interest' | translate}}</th>
-                                    <th class="pointer" scope="col" ng-click="changeTransactionSort('feeChargesPortion')">{{'label.heading.fees' | translate}}</th>
-                                    <th class="pointer" scope="col" ng-click="changeTransactionSort('penaltyChargesPortion')">{{'label.heading.penalities' | translate}}</th>
+                                    <th class="pointer num" scope="col" ng-click="changeTransactionSort('principalPortion')">{{'label.heading.principal' | translate}}</th>
+                                    <th class="pointer num" scope="col" ng-click="changeTransactionSort('interestPortion')">{{'label.heading.interest' | translate}}</th>
+                                    <th class="pointer num" scope="col" ng-click="changeTransactionSort('feeChargesPortion')">{{'label.heading.fees' | translate}}</th>
+                                    <th class="pointer num" scope="col" ng-click="changeTransactionSort('penaltyChargesPortion')">{{'label.heading.penalities' | translate}}</th>
+                                    <th scope="col">&nbsp;</th>
+                                    <th scope="col">&nbsp;</th>
+                                    <th scope="col">&nbsp;</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -814,38 +498,45 @@
                                     <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.officeName}}</td>
                                     <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.date | DateFormat}}</td>
                                     <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.type.value}}</td>
-                                    <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.amount | number}}</td>
-                                    <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.principalPortion | number}}</td>
-                                    <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.interestPortion | number}}</td>
-                                    <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.feeChargesPortion | number}}</td>
-                                    <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.penaltyChargesPortion | number}}</td>
-                                    <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.outstandingLoanBalance | number}}</td>
-                                    <td><span uib-tooltip="{{'label.heading.viewreceipts' | translate }}" ng-if="transaction.manuallyReversed!=true" ng-click="viewloantransactionreceipts(transaction.id)"><i class="fa fa-file-text fa fa-large"></i></span></td>
-                                    <td><span uib-tooltip="{{'label.anchor.viewjournalentries' | translate}}" tooltip-placement="left" ng-click="viewloantransactionjournalentries(transaction.id)"><i class="fa fa-arrow-circle-right fa fa-large coll"></i></span></td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.amount | number}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.principalPortion | number}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.interestPortion | number}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.feeChargesPortion | number}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.penaltyChargesPortion | number}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.outstandingLoanBalance | number}}</td>
+                                    <td><span class="lv-icon-act" uib-tooltip="{{'label.heading.viewreceipts' | translate }}" ng-if="transaction.manuallyReversed!=true" ng-click="viewloantransactionreceipts(transaction.id)"><i class="fa fa-file-text"></i></span></td>
+                                    <td><span class="lv-icon-act" uib-tooltip="{{'label.anchor.viewjournalentries' | translate}}" tooltip-placement="left" ng-click="viewloantransactionjournalentries(transaction.id)"><i class="fa fa-arrow-circle-right"></i></span></td>
                                 </tr>
                             </tbody>
                         </table>
-                        <div ng-if="receiptParams" style="margin-top:15px;">
-                            <jasper-report-viewer report-name="Loan Transaction Receipt Khmer" params="receiptParams"></jasper-report-viewer>
-                        </div>
                     </div>
+                    <div ng-if="receiptParams" class="lv-viewer">
+                        <jasper-report-viewer report-name="Loan Transaction Receipt Khmer" params="receiptParams"></jasper-report-viewer>
+                    </div>
+                </div>
 
-                    <!-- Charges -->
-                    <div ng-show="loanDetailUI.tab == 'charges' && chargeTableShow">
-                        <div class="lp-section-heading"><i class="fa fa-money"></i>{{'label.heading.charges' | translate}}</div>
-                        <table class="table lv-table">
-                            <tr class="graybg">
+                <!-- Charges -->
+                <div ng-show="loanDetailUI.tab == 'charges' && chargeTableShow">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.charges' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
+                            <thead>
+                            <tr>
                                 <th>{{'label.heading.name' | translate}}</th>
                                 <th>{{'label.heading.feeorpenalty' | translate}}</th>
                                 <th>{{'label.heading.paymentdueat' | translate}}</th>
                                 <th>{{'label.heading.dueasof' | translate}}</th>
                                 <th>{{'label.heading.calculationtype' | translate}}</th>
-                                <th>{{'label.heading.due' | translate}}</th>
-                                <th>{{'label.heading.paid' | translate}}</th>
-                                <th>{{'label.heading.waived' | translate}}</th>
-                                <th>{{'label.heading.outstanding' | translate}}</th>
+                                <th class="num">{{'label.heading.due' | translate}}</th>
+                                <th class="num">{{'label.heading.paid' | translate}}</th>
+                                <th class="num">{{'label.heading.waived' | translate}}</th>
+                                <th class="num">{{'label.heading.outstanding' | translate}}</th>
                                 <th>{{'label.heading.actions' | translate}}</th>
                             </tr>
+                            </thead>
+                            <tbody>
                             <tr ng-repeat="charge in charges" class="pointer-main">
                                 <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.name}}</td>
                                 <td ng-show="charge.penalty" class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{"penalty"}}</td>
@@ -853,34 +544,33 @@
                                 <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.chargeTimeType.value}}</td>
                                 <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.dueDate | DateFormat}}</td>
                                 <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.chargeCalculationType.value}}</td>
-                                <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amount| number}}</td>
-                                <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amountPaid| number}}</td>
-                                <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amountWaived| number}}</td>
-                                <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amountOutstanding| number}}</td>
-                                <td>
-                                    <a title="{{'label.edit' | translate}}" class="btn btn-primary" data-ng-show="status=='Submitted and pending approval'"
+                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amount| number}}</td>
+                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amountPaid| number}}</td>
+                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amountWaived| number}}</td>
+                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amountOutstanding| number}}</td>
+                                <td class="lv-row-actions">
+                                    <a title="{{'label.edit' | translate}}" class="btn btn-default btn-xs" data-ng-show="status=='Submitted and pending approval'"
                                        href="#/loanaccountcharge/{{loandetails.id}}/editcharge/{{charge.id}}"><i class="fa fa-edit"></i></a>
-                                    <a title="{{'label.delete' | translate}}" class="btn btn-warning"
+                                    <a title="{{'label.delete' | translate}}" class="btn btn-danger-outline btn-xs"
                                        data-ng-show="status=='Submitted and pending approval'" data-ng-click="delCharge(charge.id)"><i class="fa fa-trash-o"></i></a>
-                                    <a class="btn-primary" data-ng-hide="charge.actionFlag"
+                                    <a title="{{'label.button.waivecharge' | translate}}" class="btn btn-default btn-xs" data-ng-hide="charge.actionFlag"
                                        href="#/loanaccountcharge/{{loandetails.id}}/waivecharge/{{charge.id}}"><i class="fa fa-flag"></i></a>
-                                    <a class="btn-success" data-ng-show="charge.chargePayable && status=='Active'"
+                                    <a class="btn btn-default btn-xs" data-ng-show="charge.chargePayable && status=='Active'"
                                        href="#/loanaccountcharge/{{loandetails.id}}/paycharge/{{charge.id}}">{{"label.button.pay" | translate}}</a>
                                 </td>
                             </tr>
+                            </tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Account Details -->
-                    <div ng-show="loanDetailUI.tab == 'accountdetail'">
-                        <div class="lp-section-heading"><i class="fa fa-info-circle"></i>{{'label.heading.accountdetail' | translate}}</div>
-                        <table class="table lv-table">
-                            <thead>
-                            <tr>
-                                <th class="empty"></th>
-                                <th class="empty"></th>
-                            </tr>
-                            </thead>
+                <!-- Account Details -->
+                <div ng-show="loanDetailUI.tab == 'accountdetail'">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.accountdetail' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table lv-kv">
                             <tbody>
                             <tr>
                                 <td>{{'label.heading.repaymentstrategy' | translate}}</td>
@@ -1000,19 +690,22 @@
                             </tr>
                             <tr data-ng-show="loandetails.isVariableInstallmentsAllowed">
                                 <td>{{'label.input.variable.installments.gap' | translate}}</td>
-                                <td colspan="3">(Min:{{loandetails.minimumGap}}&nbsp;{{'label.input.days' | translate}}&nbsp;, Max:{{loandetails.maximumGap}}&nbsp;{{'label.input.days' | translate}})</td>
+                                <td>(Min:{{loandetails.minimumGap}}&nbsp;{{'label.input.days' | translate}}&nbsp;, Max:{{loandetails.maximumGap}}&nbsp;{{'label.input.days' | translate}})</td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Original Schedule -->
-                    <div ng-show="loanDetailUI.tab == 'originalschedule' && loandetails.originalSchedule">
-                        <div class="lp-section-heading"><i class="fa fa-file-text-o"></i>{{'label.heading.originalschedule' | translate}}</div>
-                        <table class="table lv-table">
-                            <colgroup span="4"></colgroup>
+                <!-- Original Schedule -->
+                <div ng-show="loanDetailUI.tab == 'originalschedule' && loandetails.originalSchedule">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.originalschedule' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
                             <thead>
-                            <tr>
+                            <tr class="lv-group-row">
                                 <th colspan="1" scope="colgroup"></th>
                                 <th colspan="2" scope="colgroup">{{'label.heading.loanamountandbalance' | translate}}</th>
                                 <th colspan="3" scope="colgroup">{{'label.heading.totalcostofloan' | translate}}</th>
@@ -1020,46 +713,49 @@
                             </tr>
                             <tr>
                                 <th scope="col">{{'label.heading.date' | translate}}</th>
-                                <th scope="col">{{'label.heading.principaldue' | translate}}</th>
-                                <th scope="col">{{'label.heading.balanceofloan' | translate}}</th>
-                                <th scope="col">{{'label.heading.interest' | translate}}</th>
-                                <th scope="col">{{'label.heading.fees' | translate}}</th>
-                                <th scope="col">{{'label.heading.penalties' | translate}}</th>
-                                <th scope="col">{{'label.heading.outstanding' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.principaldue' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.balanceofloan' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.interest' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.fees' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.penalties' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.outstanding' | translate}}</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="period in loandetails.originalSchedule.periods">
                                 <td>{{period.dueDate | DateFormat}}</td>
-                                <td>{{period.principalDue | number}}</td>
-                                <td>{{period.principalLoanBalanceOutstanding | number}}</td>
-                                <td>{{period.interestOriginalDue | number}}</td>
-                                <td>{{period.feeChargesDue | number}}</td>
-                                <td>{{period.penaltyChargesDue | number}}</td>
-                                <td>{{period.totalOutstandingForPeriod | number}}</td>
+                                <td class="num">{{period.principalDue | number}}</td>
+                                <td class="num">{{period.principalLoanBalanceOutstanding | number}}</td>
+                                <td class="num">{{period.interestOriginalDue | number}}</td>
+                                <td class="num">{{period.feeChargesDue | number}}</td>
+                                <td class="num">{{period.penaltyChargesDue | number}}</td>
+                                <td class="num">{{period.totalOutstandingForPeriod | number}}</td>
                             </tr>
                             </tbody>
-                            <tfoot class="ui-widget-header">
+                            <tfoot>
                             <tr>
                                 <th>{{'label.heading.total' | translate}}</th>
-                                <th>{{loandetails.originalSchedule.totalPrincipalExpected | number}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalPrincipalExpected | number}}</th>
                                 <th>&nbsp;</th>
-                                <th>{{loandetails.originalSchedule.totalInterestCharged | number}}</th>
-                                <th>{{loandetails.originalSchedule.totalFeeChargesCharged | number}}</th>
-                                <th>{{loandetails.originalSchedule.totalPenaltyChargesCharged | number}}</th>
-                                <th>{{loandetails.originalSchedule.totalRepaymentExpected | number}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalInterestCharged | number}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalFeeChargesCharged | number}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalPenaltyChargesCharged | number}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalRepaymentExpected | number}}</th>
                             </tr>
                             </tfoot>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Future Schedule -->
-                    <div ng-show="loanDetailUI.tab == 'futureschedule' && loandetails.repaymentSchedule.futurePeriods">
-                        <div class="lp-section-heading"><i class="fa fa-clock-o"></i>{{'label.heading.futureschedule' | translate}}</div>
-                        <table class="table lv-table">
-                            <colgroup span="4"></colgroup>
+                <!-- Future Schedule -->
+                <div ng-show="loanDetailUI.tab == 'futureschedule' && loandetails.repaymentSchedule.futurePeriods">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.futureschedule' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
                             <thead>
-                            <tr>
+                            <tr class="lv-group-row">
                                 <th colspan="1" scope="colgroup"></th>
                                 <th colspan="2" scope="colgroup">{{'label.heading.loanamountandbalance' | translate}}</th>
                                 <th colspan="3" scope="colgroup">{{'label.heading.totalcostofloan' | translate}}</th>
@@ -1067,62 +763,74 @@
                             </tr>
                             <tr>
                                 <th scope="col">{{'label.heading.date' | translate}}</th>
-                                <th scope="col">{{'label.heading.principaldue' | translate}}</th>
-                                <th scope="col">{{'label.heading.balanceofloan' | translate}}</th>
-                                <th scope="col">{{'label.heading.interest' | translate}}</th>
-                                <th scope="col">{{'label.heading.fees' | translate}}</th>
-                                <th scope="col">{{'label.heading.penalties' | translate}}</th>
-                                <th scope="col">{{'label.heading.outstanding' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.principaldue' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.balanceofloan' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.interest' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.fees' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.penalties' | translate}}</th>
+                                <th scope="col" class="num">{{'label.heading.outstanding' | translate}}</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="period in loandetails.repaymentSchedule.futurePeriods">
                                 <td>{{period.dueDate | DateFormat}}</td>
-                                <td>{{period.principalDue | number}}</td>
-                                <td>{{period.principalLoanBalanceOutstanding | number}}</td>
-                                <td>{{period.interestOriginalDue | number}}</td>
-                                <td>{{period.feeChargesDue | number}}</td>
-                                <td>{{period.penaltyChargesDue | number}}</td>
-                                <td>{{period.totalOutstandingForPeriod | number}}</td>
+                                <td class="num">{{period.principalDue | number}}</td>
+                                <td class="num">{{period.principalLoanBalanceOutstanding | number}}</td>
+                                <td class="num">{{period.interestOriginalDue | number}}</td>
+                                <td class="num">{{period.feeChargesDue | number}}</td>
+                                <td class="num">{{period.penaltyChargesDue | number}}</td>
+                                <td class="num">{{period.totalOutstandingForPeriod | number}}</td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Collaterals -->
-                    <div ng-show="loanDetailUI.tab == 'collaterals' && loandetails.collateral">
-                        <div class="lp-section-heading"><i class="fa fa-lock"></i>{{'label.heading.loancollaterals' | translate}}</div>
-                        <table class="table lv-table">
+                <!-- Collaterals -->
+                <div ng-show="loanDetailUI.tab == 'collaterals' && loandetails.collateral">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.loancollaterals' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
                             <thead>
-                            <th>{{'label.heading.id' | translate}}</th>
-                            <th>{{'label.heading.quantity' | translate}}</th>
+                            <tr>
+                                <th>{{'label.heading.id' | translate}}</th>
+                                <th class="num">{{'label.heading.quantity' | translate}}</th>
+                            </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="collateral in loandetails.collateral" class="pointer-main">
                                 <td class="pointer" data-ng-click="viewLoanCollateral(collateral.id)">{{collateral.id}}</td>
-                                <td class="pointer" data-ng-click="viewLoanCollateral(collateral.id)">{{collateral.quantity | number}}</td>
+                                <td class="pointer num" data-ng-click="viewLoanCollateral(collateral.id)">{{collateral.quantity | number}}</td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Pawned items (per-loan collateral) -->
-                    <div ng-show="loanDetailUI.tab == 'pawnitems' && pawnItems.length > 0">
-                        <div class="lp-section-heading"><i class="fa fa-diamond"></i>{{'label.heading.onboarding.step.collateral' | translate}}</div>
-                        <table class="table lv-table">
+                <!-- Pawned items (per-loan collateral) -->
+                <div ng-show="loanDetailUI.tab == 'pawnitems' && pawnItems.length > 0">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.onboarding.step.collateral' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
                             <thead>
-                            <th>{{'label.input.collateraltype' | translate}}</th>
-                            <th class="text-right">{{'label.input.onboarding.bookingamount' | translate}}</th>
-                            <th class="text-right">{{'label.input.onboarding.evaluationamount' | translate}}</th>
-                            <th>{{'label.input.onboarding.issuedon' | translate}}</th>
-                            <th>{{'label.input.onboarding.expiredon' | translate}}</th>
-                            <th>{{'label.input.description' | translate}}</th>
+                            <tr>
+                                <th>{{'label.input.collateraltype' | translate}}</th>
+                                <th class="num">{{'label.input.onboarding.bookingamount' | translate}}</th>
+                                <th class="num">{{'label.input.onboarding.evaluationamount' | translate}}</th>
+                                <th>{{'label.input.onboarding.issuedon' | translate}}</th>
+                                <th>{{'label.input.onboarding.expiredon' | translate}}</th>
+                                <th>{{'label.input.description' | translate}}</th>
+                            </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="item in pawnItems">
                                 <td>{{item.type.name}}</td>
-                                <td class="text-right">{{item.bookingAmount | number:2}}</td>
-                                <td class="text-right">{{item.evaluationAmount | number:2}}</td>
+                                <td class="num">{{item.bookingAmount | number:2}}</td>
+                                <td class="num">{{item.evaluationAmount | number:2}}</td>
                                 <td>{{item.issuedOnDate | DateFormat}}</td>
                                 <td>{{item.expiredOnDate | DateFormat}}</td>
                                 <td>{{item.description}}</td>
@@ -1130,15 +838,21 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Co-borrowers -->
-                    <div ng-show="loanDetailUI.tab == 'coborrowers' && coBorrowers.length > 0">
-                        <div class="lp-section-heading"><i class="fa fa-handshake-o"></i>{{'label.heading.onboarding.coborrowers' | translate}}</div>
-                        <table class="table lv-table">
+                <!-- Co-borrowers -->
+                <div ng-show="loanDetailUI.tab == 'coborrowers' && coBorrowers.length > 0">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.onboarding.coborrowers' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
                             <thead>
-                            <th>{{'label.heading.name' | translate}}</th>
-                            <th>{{'label.heading.accnum' | translate}}</th>
-                            <th>{{'label.input.mobilenumber' | translate}}</th>
+                            <tr>
+                                <th>{{'label.heading.name' | translate}}</th>
+                                <th>{{'label.heading.accnum' | translate}}</th>
+                                <th>{{'label.input.mobilenumber' | translate}}</th>
+                            </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="cb in coBorrowers" class="pointer-main">
@@ -1149,162 +863,190 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Tranche Details -->
-                    <div ng-show="loanDetailUI.tab == 'tranchedetails' && loandetails.multiDisburseLoan">
-                        <div class="lp-section-heading"><i class="fa fa-code-fork"></i>{{'label.heading.tranchedetails' | translate}}</div>
-                        <table class="width100">
-                            <tr><td>{{'label.input.outstandingloanbalance' | translate}} : &nbsp;{{loandetails.maxOutstandingLoanBalance| number}}&nbsp;</td></tr>
-                            <tr>
-                                <td><b>{{'label.heading.tranchedetails' | translate}}</b></td>
-                                <td align="right">
-                                    <a type="button" ng-show="showAddDeleteTrancheButtons('adddisbursedetails')" class="btn btn-primary" align="right"
-                                       href="#/loandisbursedetail/{{loandetails.id}}/adddisbursedetails">
-                                        <i class="fa fa-plus"></i>{{ 'label.button.add' | translate }}
-                                    </a>
-                                    <a type="button" ng-show="showAddDeleteTrancheButtons('deletedisbursedetails')" class="btn btn-danger" align="right"
-                                       href="#/loandisbursedetail/{{loandetails.id}}/deletedisbursedetails">
-                                        <i class="fa fa-trash"></i>{{ 'label.button.delete' | translate }}
-                                    </a>
-                                </td>
+                <!-- Tranche Details -->
+                <div ng-show="loanDetailUI.tab == 'tranchedetails' && loandetails.multiDisburseLoan">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.tranchedetails' | translate}}</h3>
+                        <div class="lv-pane-actions">
+                            <a type="button" ng-show="showAddDeleteTrancheButtons('adddisbursedetails')" class="btn btn-default btn-sm"
+                               href="#/loandisbursedetail/{{loandetails.id}}/adddisbursedetails">
+                                <i class="fa fa-plus"></i>{{ 'label.button.add' | translate }}
+                            </a>
+                            <a type="button" ng-show="showAddDeleteTrancheButtons('deletedisbursedetails')" class="btn btn-danger-outline btn-sm"
+                               href="#/loandisbursedetail/{{loandetails.id}}/deletedisbursedetails">
+                                <i class="fa fa-trash"></i>{{ 'label.button.delete' | translate }}
+                            </a>
+                        </div>
+                    </div>
+                    <p class="lv-pane-note">{{'label.input.outstandingloanbalance' | translate}} : &nbsp;{{loandetails.maxOutstandingLoanBalance| number}}</p>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
+                            <thead>
+                            <tr ng-show="loandetails.disbursementDetails.length>0">
+                                <th>{{'label.input.expecteddisbursementon' | translate}}</th>
+                                <th>{{'label.input.disbursedon' | translate}}</th>
+                                <th class="num">{{'label.input.principal' | translate}}</th>
+                                <th>&nbsp;</th>
                             </tr>
-                        </table>
-                        <table class="width100">
-                            <tr class="graybg" ng-show="loandetails.disbursementDetails.length>0">
-                                <th align="left">{{'label.input.expecteddisbursementon' | translate}}</th>
-                                <th align="left">{{'label.input.disbursedon' | translate}}</th>
-                                <th align="left">{{'label.input.principal' | translate}}</th>
-                                <th align="left">&nbsp;</th>
-                            </tr>
+                            </thead>
+                            <tbody>
                             <tr ng-repeat="disbursementDetail in loandetails.disbursementDetails">
                                 <td>{{disbursementDetail.expectedDisbursementDate | DateFormat}}</td>
                                 <td>{{disbursementDetail.actualDisbursementDate | DateFormat}}</td>
-                                <td>{{disbursementDetail.principal | number}}</td>
+                                <td class="num">{{disbursementDetail.principal | number}}</td>
                                 <td>
                                     <div ng-show="disbursementDetail.actualDisbursementDate != null"><i class="fa fa-check"></i></div>
                                     <a title="{{'label.edit' | translate}}" data-ng-show="showEdit(disbursementDetail)"
                                        href="#/loandisbursedetail/{{loandetails.id}}/editdisbursedate/{{disbursementDetail.id}}"><i class="fa fa-pencil"></i></a>
                                 </td>
                             </tr>
-                        </table>
-                        <table class="width100">
-                            <tr><td>{{'label.input.fixedemiamountvariations' | translate}} : &nbsp;&nbsp;</td></tr>
-                        </table>
-                        <table class="width100 table">
-                            <tr class="graybg" ng-show="loandetails.emiAmountVariations.length>0">
-                                <th align="left">{{'label.input.emiamoutvariationfrom' | translate}}</th>
-                                <th align="left">{{'label.input.fixedemiamount' | translate}}</th>
-                            </tr>
-                            <tr ng-repeat="emiVariations in loandetails.emiAmountVariations">
-                                <td>{{emiVariations.termVariationApplicableFrom | DateFormat}}</td>
-                                <td>{{emiVariations.termValue}}</td>
-                            </tr>
+                            </tbody>
                         </table>
                     </div>
+                    <h4 class="ui-section-title lv-subhead">{{'label.input.fixedemiamountvariations' | translate}}</h4>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
+                            <thead>
+                            <tr ng-show="loandetails.emiAmountVariations.length>0">
+                                <th>{{'label.input.emiamoutvariationfrom' | translate}}</th>
+                                <th class="num">{{'label.input.fixedemiamount' | translate}}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="emiVariations in loandetails.emiAmountVariations">
+                                <td>{{emiVariations.termVariationApplicableFrom | DateFormat}}</td>
+                                <td class="num">{{emiVariations.termValue}}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
-                    <!-- Overdue Penalty Charges -->
-                    <div ng-show="loanDetailUI.tab == 'overduecharges' && loandetails.overdueCharges.length > 0">
-                        <div class="lp-section-heading"><i class="fa fa-exclamation-triangle"></i>{{'label.heading.overduepenalitycharge' | translate}}</div>
-                        <table class="table lv-table">
-                            <tr class="graybg">
+                <!-- Overdue Penalty Charges -->
+                <div ng-show="loanDetailUI.tab == 'overduecharges' && loandetails.overdueCharges.length > 0">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.overduepenalitycharge' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
+                            <thead>
+                            <tr>
                                 <th>{{'label.heading.name' | translate}}</th>
                                 <th>{{'label.heading.type' | translate}}</th>
-                                <th>{{'label.heading.amount' | translate}}</th>
+                                <th class="num">{{'label.heading.amount' | translate}}</th>
                                 <th>{{'label.heading.collectedon' | translate}}</th>
                             </tr>
+                            </thead>
+                            <tbody>
                             <tr ng-repeat="charge in loandetails.overdueCharges">
                                 <td>{{charge.name}},{{charge.currency.displaySymbol}}</td>
                                 <td>{{charge.chargeCalculationType.value}}</td>
-                                <td>{{charge.amount | number}}</td>
+                                <td class="num">{{charge.amount | number}}</td>
                                 <td>{{charge.chargeTimeType.value}}</td>
                             </tr>
+                            </tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Floating Interest Rates -->
-                    <div ng-show="loanDetailUI.tab == 'floatingrates' && loandetails.isLoanProductLinkedToFloatingRate">
-                        <div class="lp-section-heading"><i class="fa fa-line-chart"></i>{{'label.heading.floatinginterestrates' | translate}}</div>
-                        <table class="table lv-table">
-                            <tr class="graybg">
+                <!-- Floating Interest Rates -->
+                <div ng-show="loanDetailUI.tab == 'floatingrates' && loandetails.isLoanProductLinkedToFloatingRate">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.floatinginterestrates' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
+                            <thead>
+                            <tr>
                                 <th>{{'label.heading.fromdate' | translate}}</th>
-                                <th>{{'label.heading.interestrate' | translate}}</th>
+                                <th class="num">{{'label.heading.interestrate' | translate}}</th>
                             </tr>
+                            </thead>
+                            <tbody>
                             <tr ng-repeat="period in loandetails.interestRatesPeriods">
                                 <td>{{period.fromDate}}</td>
-                                <td>{{period.effectiveInterestRate}}</td>
+                                <td class="num">{{period.effectiveInterestRate}}</td>
                             </tr>
+                            </tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Loan Documents -->
-                    <div ng-show="loanDetailUI.tab == 'loandocuments'">
-                        <div class="lp-section-heading"><i class="fa fa-folder-open-o"></i>{{'label.heading.loandocuments' | translate}}</div>
-                        <div class="pull-right" data-ng-show="choice" style="margin-bottom:10px;">
-                            <a href="#/addloandocument/{{loandetails.id}}" class="btn btn-primary"><i class="fa fa-plus"></i>{{'label.button.upload' | translate}}</a>
+                <!-- Loan Documents -->
+                <div ng-show="loanDetailUI.tab == 'loandocuments'">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.loandocuments' | translate}}</h3>
+                        <div class="lv-pane-actions" data-ng-show="choice">
+                            <a href="#/addloandocument/{{loandetails.id}}" class="btn btn-default btn-sm"><i class="fa fa-plus"></i>{{'label.button.upload' | translate}}</a>
                         </div>
-                        <br>
-                        <table class="table lv-table" ng-show="loandocuments.length > 0">
+                    </div>
+                    <div class="ui-table-wrap" ng-show="loandocuments.length > 0">
+                        <table class="ui-table">
                             <thead>
-                            <th>{{'label.heading.name' | translate}}</th>
-                            <th>{{'label.heading.description' | translate}}</th>
-                            <th>{{'label.heading.filename' | translate}}</th>
-                            <th>{{'label.heading.actions' | translate}}</th>
+                            <tr>
+                                <th>{{'label.heading.name' | translate}}</th>
+                                <th>{{'label.heading.description' | translate}}</th>
+                                <th>{{'label.heading.filename' | translate}}</th>
+                                <th>{{'label.heading.actions' | translate}}</th>
+                            </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="document in loandocuments">
                                 <td>{{document.name}}</td>
                                 <td>{{document.description}}</td>
                                 <td>{{document.fileName}}</td>
-                                <td>
-                                    <a target="_blank" href="{{hostUrl}}{{document.docUrl}}"><i class="fa fa-cloud-download"></i></a>&nbsp;
+                                <td class="lv-row-actions">
+                                    <a target="_blank" href="{{hostUrl}}{{document.docUrl}}" title="{{'label.button.download' | translate}}"><i class="fa fa-cloud-download"></i></a>
                                     <a ng-show="document.fileIsImage" ng-click="previewDocument(document.docUrl,document.fileName)"><i class="fa fa-eye"></i></a>
-                                    <a ng-click="deleteDocument(document.id,$index)"><i class="fa fa-times"></i></a>
+                                    <a ng-click="deleteDocument(document.id,$index)" title="{{'label.delete' | translate}}"><i class="fa fa-times"></i></a>
                                 </td>
                             </tr>
                             </tbody>
                         </table>
-                        <div style="padding-left: 25%;">
-                            <object height="60%" width="70%" ng-show="preview" data="{{fileUrl}}" type="{{fileType}}"></object>
+                    </div>
+                    <div class="lv-doc-preview">
+                        <object height="60%" width="70%" ng-show="preview" data="{{fileUrl}}" type="{{fileType}}"></object>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div ng-show="loanDetailUI.tab == 'notes'" has-permission='READ_LOANNOTE'>
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{ 'label.heading.notes' | translate }}</h3>
+                    </div>
+                    <form class="lv-note-form">
+                        <div class="ui-field">
+                            <textarea rows="3" class="form-control" id="textarea"
+                                      placeholder="{{'label.input.enternote' | translate}}" ng-model="formData.note"></textarea>
+                        </div>
+                        <div class="lv-pane-actions">
+                            <button class="btn btn-primary" type="submit" ng-click="saveNote()"
+                                    has-permission='CREATE_LOANNOTE'>{{'label.button.add' | translate}}
+                            </button>
+                        </div>
+                    </form>
+                    <div class="lv-notes">
+                        <div ng-repeat="loanNote in loanNotes | orderBy:predicate:reverse">
+                            <blockquote>
+                                <p>{{loanNote.note}}</p>
+                                <small>{{'label.createdby' | translate}} :&nbsp;{{loanNote.createdByUsername}}</small>
+                                <small>{{'label.createdon' | translate}} :&nbsp;{{loanNote.createdOn | DateFormat}}</small>
+                            </blockquote>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Notes -->
-                    <div ng-show="loanDetailUI.tab == 'notes'" has-permission='READ_LOANNOTE'>
-                        <div class="lp-section-heading"><i class="fa fa-pencil-square-o"></i>{{ 'label.heading.notes' | translate }}</div>
-                        <form>
-                            <div class="form-group">
-                                <div class="col-sm-12 col-md-12">
-                                    <textarea rows="3" class="form-control marginbottom0px loan-notes-textarea" id="textarea"
-                                              placeholder="{{'label.input.enternote' | translate}}" ng-model="formData.note"></textarea>
-                                    <br>
-                                    <div class="notewrapper col-sm-12 col-md-12">
-                                        <span class="pull-right noteaddbuttonwrapper">
-                                            <button class="btn btn-primary" type="submit" ng-click="saveNote()"
-                                                    has-permission='CREATE_LOANNOTE'>{{'label.button.add' | translate}}
-                                            </button>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                        <div class="col-md-12">
-                            <br/>
-                            <div ng-repeat="loanNote in loanNotes | orderBy:predicate:reverse">
-                                <blockquote>
-                                    <p>{{loanNote.note}}</p>
-                                    <small>{{'label.createdby' | translate}} :&nbsp;{{loanNote.createdByUsername}}</small>
-                                    <small>{{'label.createdon' | translate}} :&nbsp;{{loanNote.createdOn | DateFormat}}</small>
-                                </blockquote>
-                            </div>
-                        </div>
+                <!-- Standing Instructions -->
+                <div ng-show="loanDetailUI.tab == 'standinginstructions' && instructions.currentPageItems.length > 0">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.anchor.standinginstruction' | translate}}</h3>
                     </div>
-
-                    <!-- Standing Instructions -->
-                    <div ng-show="loanDetailUI.tab == 'standinginstructions' && instructions.currentPageItems.length > 0">
-                        <div class="lp-section-heading"><i class="fa fa-repeat"></i>{{'label.anchor.standinginstruction' | translate}}</div>
-                        <table class="table lv-table">
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
                             <thead>
-                            <tr class="graybg">
+                            <tr>
                                 <th>{{'label.heading.client' | translate}}</th>
                                 <th>{{'label.heading.fromaccount' | translate}}</th>
                                 <th>{{'label.heading.toclient' | translate}}</th>
@@ -1325,60 +1067,63 @@
                                 <td>{{instruction.toAccount.accountNo}}({{instruction.toAccountType.value}})</td>
                                 <td>{{instruction.instructionType.value}}/{{instruction.amount | number}}</td>
                                 <td>{{instruction.validFrom | DateFormat}} to {{instruction.validTill | DateFormat}}</td>
-                                <td class="select-row:selection">
-                                    <a type="button" class="btn btn-primary" uib-tooltip="{{'label.tooltip.editInstruction' | translate}}" has-permission='UPDATE_STANDINGINSTRUCTION' data-ng-show="instruction.status.value!='Deleted'" href="#/editstandinginstruction/{{instruction.id}}/list"><i class="fa fa-edit"></i></a>
-                                    <a type="button" class="btn btn-danger" uib-tooltip="{{'label.tooltip.deleteInstruction' | translate}}" has-permission='DELETE_STANDINGINSTRUCTION' data-ng-show="instruction.status.value!='Deleted'" data-ng-click="deletestandinginstruction(instruction.id)"><i class="fa fa-times"></i></a>
-                                    <a type="button" class="btn btn-warning" uib-tooltip="{{'label.tooltip.viewInstruction' | translate}}" has-permission='READ_STANDINGINSTRUCTION' href="#/viewstandinginstruction/{{instruction.id}}"><i class="fa fa-eye-slash"></i></a>
+                                <td class="lv-row-actions">
+                                    <a type="button" class="btn btn-default btn-xs" uib-tooltip="{{'label.tooltip.editInstruction' | translate}}" has-permission='UPDATE_STANDINGINSTRUCTION' data-ng-show="instruction.status.value!='Deleted'" href="#/editstandinginstruction/{{instruction.id}}/list"><i class="fa fa-edit"></i></a>
+                                    <a type="button" class="btn btn-danger-outline btn-xs" uib-tooltip="{{'label.tooltip.deleteInstruction' | translate}}" has-permission='DELETE_STANDINGINSTRUCTION' data-ng-show="instruction.status.value!='Deleted'" data-ng-click="deletestandinginstruction(instruction.id)"><i class="fa fa-times"></i></a>
+                                    <a type="button" class="btn btn-default btn-xs" uib-tooltip="{{'label.tooltip.viewInstruction' | translate}}" has-permission='READ_STANDINGINSTRUCTION' href="#/viewstandinginstruction/{{instruction.id}}"><i class="fa fa-eye-slash"></i></a>
                                 </td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- Dynamic Datatable Panels -->
-                    <div ng-repeat="loandatatable in loandatatables"
-                         ng-show="loanDetailUI.tab == 'dt_' + loandatatable.registeredTableName"
-                         has-permission='READ_{{loandatatable.registeredTableName}}'>
-                        <div class="lp-section-heading"><i class="fa fa-table"></i>{{loandatatable.registeredTableName | prettifyDataTableColumn}}</div>
-                        <api-validate></api-validate>
-                        <div>
-                            <div data-ng-show="choice" class="btn-group pull-right">
-                                <a ng-show="datatabledetails.isData" class="btn btn-danger pull-right"
-                                   has-permission='DELETE_{{loandatatable.registeredTableName}}'
-                                   ng-click="deleteAll(loandatatable.registeredTableName, loandetails.id)"><i class="fa fa-trash"></i>{{'label.button.deleteall' | translate}}</a>
-                                <a data-ng-show="showDataTableAddButton"
-                                   href="#/makedatatableentry/{{loandatatable.registeredTableName}}/{{loandetails.id}}?fromEntity=loan"
-                                   has-permission='CREATE_{{loandatatable.registeredTableName}}' class="btn btn-primary"><i class="fa fa-plus"></i>{{'label.button.add' | translate}}</a>
-                                <a data-ng-show="showDataTableEditButton"
-                                   ng-href="#/viewsingledatatableentry/{{loandatatable.registeredTableName}}/{{loandetails.id}}?mode=edit"
-                                   class="btn btn-primary" has-permission='UPDATE_{{loandatatable.registeredTableName}}'><i class="fa fa-edit"></i>{{'label.button.edit' | translate}}</a>
-                            </div>
-                            <br><br>
-                            <div ng-show="datatabledetails.isData">
-                                <table data-ng-show="datatabledetails.isMultirow" class="table lv-table">
-                                    <thead>
-                                    <th ng-repeat="column in datatabledetails.columnHeaders">{{column.columnName | prettifyDataTableColumn}}</th>
-                                    </thead>
-                                    <tbody>
-                                    <tr class="pointer-main" ng-repeat="data in datatabledetails.data">
-                                        <td class="pointer" ng-repeat="row in data.row track by $index"
-                                            ng-click="viewDataTable(loandatatable.registeredTableName,data)">{{row}}</td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                                <table class="table lv-table" data-ng-show="!datatabledetails.isMultirow">
-                                    <tr ng-repeat="value in singleRow">
-                                        <td class="graybg" style="font-weight: bold">{{value.key | prettifyDataTableColumn}}</td>
-                                        <td><span class="padded-td">{{value.value}}</span></td>
-                                    </tr>
-                                </table>
-                            </div>
+                <!-- Dynamic Datatable Panels -->
+                <div ng-repeat="loandatatable in loandatatables"
+                     ng-show="loanDetailUI.tab == 'dt_' + loandatatable.registeredTableName"
+                     has-permission='READ_{{loandatatable.registeredTableName}}'>
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{loandatatable.registeredTableName | prettifyDataTableColumn}}</h3>
+                        <div data-ng-show="choice" class="lv-pane-actions">
+                            <a ng-show="datatabledetails.isData" class="btn btn-danger-outline btn-sm"
+                               has-permission='DELETE_{{loandatatable.registeredTableName}}'
+                               ng-click="deleteAll(loandatatable.registeredTableName, loandetails.id)"><i class="fa fa-trash"></i>{{'label.button.deleteall' | translate}}</a>
+                            <a data-ng-show="showDataTableAddButton"
+                               href="#/makedatatableentry/{{loandatatable.registeredTableName}}/{{loandetails.id}}?fromEntity=loan"
+                               has-permission='CREATE_{{loandatatable.registeredTableName}}' class="btn btn-default btn-sm"><i class="fa fa-plus"></i>{{'label.button.add' | translate}}</a>
+                            <a data-ng-show="showDataTableEditButton"
+                               ng-href="#/viewsingledatatableentry/{{loandatatable.registeredTableName}}/{{loandetails.id}}?mode=edit"
+                               class="btn btn-default btn-sm" has-permission='UPDATE_{{loandatatable.registeredTableName}}'><i class="fa fa-edit"></i>{{'label.button.edit' | translate}}</a>
                         </div>
                     </div>
+                    <api-validate></api-validate>
+                    <div ng-show="datatabledetails.isData" class="ui-table-wrap">
+                        <table data-ng-show="datatabledetails.isMultirow" class="ui-table">
+                            <thead>
+                            <tr>
+                                <th ng-repeat="column in datatabledetails.columnHeaders">{{column.columnName | prettifyDataTableColumn}}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="pointer-main" ng-repeat="data in datatabledetails.data">
+                                <td class="pointer" ng-repeat="row in data.row track by $index"
+                                    ng-click="viewDataTable(loandatatable.registeredTableName,data)">{{row}}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <table class="ui-table lv-kv" data-ng-show="!datatabledetails.isMultirow">
+                            <tbody>
+                            <tr ng-repeat="value in singleRow">
+                                <td>{{value.key | prettifyDataTableColumn}}</td>
+                                <td><span class="padded-td">{{value.value}}</span></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
-                </div><!-- end .lp-tab-body -->
-            </div><!-- end .lp-tab-wrap -->
-        </div>
+            </div><!-- end .lv-tab-body -->
+        </div><!-- end .lv-tabs-card -->
     </div>
 </div>
 <script type="text/ng-template" id="delInstruction.html">
@@ -1388,7 +1133,7 @@
     <div class="modal-body">
         <api-validate></api-validate>
         <br>
-        <button class="btn btn-warning" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
-        <button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
+        <button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+        <button class="btn btn-danger" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
     </div>
 </script>

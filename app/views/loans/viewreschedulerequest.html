@@ -1,140 +1,134 @@
-<div ng-controller="ViewRescheduleRequestController">
+<div class="content-container ui-v2" ng-controller="ViewRescheduleRequestController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.heading.viewreschedulerequest' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.viewreschedulerequest' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.viewreschedulerequest' | translate}}</h1>
+		</div>
+		<div class="ui-head-actions">
+			<button ng-click="reject()" type="button" class="btn btn-sm btn-danger-outline" has-permission="REJECTRESCHEDULE_LOAN">
+				<i class="fa fa-times"></i> {{'label.button.reject' | translate}}
+			</button>
+			<button id="approve" type="button" ng-click="approve()" class="btn btn-sm btn-success" has-permission="APPROVERESCHEDULE_LOAN">
+				<i class="fa fa-check"></i> {{ 'label.button.approve' | translate }}
+			</button>
 		</div>
 	</div>
 
-	<div class="ca-card">
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-calendar"></i> {{'label.heading.viewreschedulerequest' | translate}}
-			<div class="pull-right" style="margin-left:auto;">
-				<button ng-click="reject()" type="button" class="btn btn-sm btn-warning" has-permission="REJECTRESCHEDULE_LOAN">
-					<i class="fa fa-times"></i> {{'label.button.reject' | translate}}
-				</button>
-				<button id="approve" type="button" ng-click="approve()" class="btn btn-sm btn-success" has-permission="APPROVERESCHEDULE_LOAN">
-					<i class="fa fa-check"></i> {{ 'label.button.approve' | translate }}
-				</button>
-			</div>
-		</div>
+	<div class="ui-card">
+		<form name="viewloanrescheduleform" novalidate="" rc-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
 
-		<form name="viewloanrescheduleform" novalidate="" class="form-horizontal" rc-submit="submit()">
-			<api-validate></api-validate>
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.details' | translate}}</h4>
+					</div>
+					<div class="ui-table-wrap">
+						<table class="ui-table">
+							<tbody>
+							<tr>
+								<th scope="row" class="width30">{{'label.input.installmentOn' | translate}}</th>
+								<td class="ng-binding">{{rescheduleFromDate}}</td>
+							</tr>
+							<tr>
+								<th scope="row">{{'label.input.rescheduleReasonId' | translate}}</th>
+								<td>{{loanRescheduleDetails.rescheduleReasonCodeValue.name}}</td>
+							</tr>
+							<tr>
+								<th scope="row">{{'label.input.submittedOnDate' | translate}}</th>
+								<td>{{submittedOnDate}}</td>
+							</tr>
+							<tr>
+								<th scope="row">{{ 'label.input.comments' | translate }}</th>
+								<td style="white-space: pre-wrap;">{{loanRescheduleDetails.rescheduleReasonComment}}</td>
+							</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
 
-			<div class="row">
-				<div class="col-md-8">
-					<table class="table table-bordered">
-						<tr>
-							<td class="width30">
-								<label>{{'label.input.installmentOn' | translate}}<span class="required">*</span></label>
-							</td>
-							<td class="ng-binding">{{rescheduleFromDate}}</td>
-						</tr>
-						<tr>
-							<td class="width14">
-								<label>{{'label.input.rescheduleReasonId' | translate}}<span class="required">*</span></label>
-							</td>
-							<td>{{loanRescheduleDetails.rescheduleReasonCodeValue.name}}</td>
-						</tr>
-						<tr>
-							<td class="width20">
-								<label>{{'label.input.submittedOnDate' | translate}}<span class="required">*</span></label>
-							</td>
-							<td>{{submittedOnDate}}</td>
-						</tr>
-						<tr>
-							<td class="width14">
-								<label>{{ 'label.input.comments' | translate }}</label>
-							</td>
-							<td>
-								<textarea rows="2" style="width: 100%; height: 67px;" readonly>{{loanRescheduleDetails.rescheduleReasonComment}}</textarea>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<input type="checkbox" ng-disabled="true" ng-model="changeRepaymentDate">&nbsp;
-								<label>{{ 'label.input.changeRepaymentDate' | translate }}</label>
-							</td>
-							<td></td>
-						</tr>
-						<tr ng-show="changeRepaymentDate">
-							<td><label>{{ 'label.input.installemtrescheduledto' | translate }}</label></td>
-							<td>{{loanRescheduleDetails.adjustedDueDate | DateFormat}}</td>
-						</tr>
-						<tr>
-							<td>
-								<input type="checkbox" ng-disabled="true" ng-model="introduceGracePeriods">&nbsp;
-								<label>{{ 'label.input.introduceGracePeriods' | translate }}</label>
-							</td>
-							<td></td>
-						</tr>
-						<tr ng-show="introduceGracePeriods">
-							<td><label>{{ 'label.input.graceOnPrincipal' | translate }}</label></td>
-							<td>{{loanRescheduleDetails.graceOnPrincipal}}</td>
-						</tr>
-						<tr ng-show="introduceGracePeriods">
-							<td><label>{{ 'label.input.graceOnInterest' | translate }}</label></td>
-							<td>{{loanRescheduleDetails.graceOnInterest}}</td>
-						</tr>
-						<tr>
-							<td>
-								<input type="checkbox" ng-disabled="true" ng-model="extendRepaymentPeriod">&nbsp;
-								<label>{{ 'label.input.extendRepaymentPeriod' | translate }}</label>
-							</td>
-							<td></td>
-						</tr>
-						<tr ng-show="extendRepaymentPeriod">
-							<td><label>{{ 'label.input.noofnewrepayments' | translate }}</label></td>
-							<td>{{loanRescheduleDetails.extraTerms}}</td>
-						</tr>
-						<tr>
-							<td>
-								<input type="checkbox" ng-disabled="true" ng-model="adjustinterestrates">&nbsp;
-								<label>{{ 'label.input.adjustinterestrates' | translate }}</label>
-							</td>
-							<td></td>
-						</tr>
-						<tr ng-show="adjustinterestrates">
-							<td><label>{{ 'label.input.newinterestrate' | translate }}</label></td>
-							<td>{{loanRescheduleDetails.interestRate}}</td>
-						</tr>
-						<tr ng-repeat="emi in loanRescheduleDetails.emichange">
-							<td>
-								<input type="checkbox" ng-disabled="true" ng-model="changeEMI">&nbsp;
-								<label>{{ 'label.input.changeEMI' | translate }}</label>
-							</td>
-							<td>{{'label.input.installment.date' | translate}}: {{emi.instDate | DateFormat}},&nbsp;&nbsp;{{"label.input.new.emi" | translate}}: {{emi.emi}}</td>
-						</tr>
-						<tr>
-							<td>
-								<input type="checkbox" ng-disabled="true" ng-model="changeFixedPrincipalPercentagePerInstallment">&nbsp;
-								<label>{{ 'label.input.change.fixed.principal.percentage.per.installment' | translate }}</label>
-							</td>
-							<td></td>
-						</tr>
-						<tr ng-show="changeFixedPrincipalPercentagePerInstallment">
-							<td><label>{{ 'label.input.new.fixed.principal.percentage.per.installment' | translate }}</label></td>
-							<td>{{loanRescheduleDetails.newFixedPrincipalPercentagePerInstallment}}</td>
-						</tr>
-					</table>
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.rescheduleoptions' | translate}}</h4>
+					</div>
+					<div class="ui-table-wrap">
+						<table class="ui-table">
+							<tbody>
+							<tr>
+								<td colspan="2">
+									<label class="ui-check"><input type="checkbox" ng-disabled="true" ng-model="changeRepaymentDate"> {{ 'label.input.changeRepaymentDate' | translate }}</label>
+								</td>
+							</tr>
+							<tr ng-show="changeRepaymentDate">
+								<th scope="row" class="width30">{{ 'label.input.installemtrescheduledto' | translate }}</th>
+								<td>{{loanRescheduleDetails.adjustedDueDate | DateFormat}}</td>
+							</tr>
+							<tr>
+								<td colspan="2">
+									<label class="ui-check"><input type="checkbox" ng-disabled="true" ng-model="introduceGracePeriods"> {{ 'label.input.introduceGracePeriods' | translate }}</label>
+								</td>
+							</tr>
+							<tr ng-show="introduceGracePeriods">
+								<th scope="row" class="width30">{{ 'label.input.graceOnPrincipal' | translate }}</th>
+								<td><span class="ui-num">{{loanRescheduleDetails.graceOnPrincipal}}</span></td>
+							</tr>
+							<tr ng-show="introduceGracePeriods">
+								<th scope="row">{{ 'label.input.graceOnInterest' | translate }}</th>
+								<td><span class="ui-num">{{loanRescheduleDetails.graceOnInterest}}</span></td>
+							</tr>
+							<tr>
+								<td colspan="2">
+									<label class="ui-check"><input type="checkbox" ng-disabled="true" ng-model="extendRepaymentPeriod"> {{ 'label.input.extendRepaymentPeriod' | translate }}</label>
+								</td>
+							</tr>
+							<tr ng-show="extendRepaymentPeriod">
+								<th scope="row" class="width30">{{ 'label.input.noofnewrepayments' | translate }}</th>
+								<td><span class="ui-num">{{loanRescheduleDetails.extraTerms}}</span></td>
+							</tr>
+							<tr>
+								<td colspan="2">
+									<label class="ui-check"><input type="checkbox" ng-disabled="true" ng-model="adjustinterestrates"> {{ 'label.input.adjustinterestrates' | translate }}</label>
+								</td>
+							</tr>
+							<tr ng-show="adjustinterestrates">
+								<th scope="row" class="width30">{{ 'label.input.newinterestrate' | translate }}</th>
+								<td><span class="ui-num">{{loanRescheduleDetails.interestRate}}</span></td>
+							</tr>
+							<tr ng-repeat="emi in loanRescheduleDetails.emichange">
+								<th scope="row" class="width30">
+									<label class="ui-check"><input type="checkbox" ng-disabled="true" ng-model="changeEMI"> {{ 'label.input.changeEMI' | translate }}</label>
+								</th>
+								<td>{{'label.input.installment.date' | translate}}: {{emi.instDate | DateFormat}},&nbsp;&nbsp;{{"label.input.new.emi" | translate}}: <span class="ui-num">{{emi.emi}}</span></td>
+							</tr>
+							<tr>
+								<td colspan="2">
+									<label class="ui-check"><input type="checkbox" ng-disabled="true" ng-model="changeFixedPrincipalPercentagePerInstallment"> {{ 'label.input.change.fixed.principal.percentage.per.installment' | translate }}</label>
+								</td>
+							</tr>
+							<tr ng-show="changeFixedPrincipalPercentagePerInstallment">
+								<th scope="row" class="width30">{{ 'label.input.new.fixed.principal.percentage.per.installment' | translate }}</th>
+								<td><span class="ui-num">{{loanRescheduleDetails.newFixedPrincipalPercentagePerInstallment}}</span></td>
+							</tr>
+							</tbody>
+						</table>
+					</div>
 				</div>
 			</div>
 
-			<div class="ca-form-actions">
-				<button type="button" ng-click="cancel()" class="btn btn-default btn-sm">{{ 'label.button.cancel' | translate }}</button>
-				<button type="button" data-ng-click="submit()" class="btn btn-primary btn-sm">
+			<div class="ui-form-foot">
+				<button type="button" ng-click="cancel()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
+				<button type="button" data-ng-click="submit()" class="btn btn-primary">
 					{{'label.button.newrepaymentschedule' | translate}}
 				</button>
 			</div>
-
 		</form>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

@@ -1,14 +1,29 @@
-<div class="content-container" ng-controller="ViewLoanChargeController">
+<div class="content-container ui-v2" ng-controller="ViewLoanChargeController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.anchor.viewcharge' | translate}} — {{charge.name}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.anchor.viewcharge' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">
+				{{charge.name}}
+				<span class="ui-pill ui-pill--danger" ng-show="charge.penalty">{{'label.heading.penalty' | translate}}</span>
+				<span class="ui-pill ui-pill--info" ng-hide="charge.penalty">{{'label.heading.fees' | translate}}</span>
+			</h1>
+		</div>
+		<div class="ui-head-actions" ng-show="showEditButtons">
+			<a href="#/loan/{{loanId}}/editcharge/{{chargeId}}" class="btn btn-default btn-sm" has-permission='UPDATE_LOANCHARGE'>
+				<i class="fa fa-edit"></i> {{'label.button.edit' | translate}}
+			</a>
+			<button type="button" ng-click="deleteCharge()" class="btn btn-danger-outline btn-sm" has-permission='DELETE_LOANCHARGE'>
+				<i class="fa fa-trash"></i> {{'label.button.delete' | translate}}
+			</button>
 		</div>
 	</div>
+
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
 	<script type="text/ng-template" id="deletecharge.html">
 		<div class="modal-header silver">
@@ -17,71 +32,69 @@
 		<div class="modal-body ">
 			<api-validate></api-validate>
 			<br>
-			<button class="btn btn-warning" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
-			<button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
+			<button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+			<button class="btn btn-danger" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
 		</div>
 	</script>
 
-	<div class="ca-card">
+	<div class="ui-summary">
+		<div class="ui-summary-item">
+			<span class="ui-summary-label">{{'label.heading.due' | translate}}</span>
+			<span class="ui-summary-value ui-num">{{charge.currency.displaySymbol}}&nbsp;{{charge.amount}}</span>
+		</div>
+		<div class="ui-summary-item">
+			<span class="ui-summary-label">{{'label.heading.paid' | translate}}</span>
+			<span class="ui-summary-value ui-num">{{charge.currency.displaySymbol}}&nbsp;{{charge.amountPaid}}</span>
+		</div>
+		<div class="ui-summary-item">
+			<span class="ui-summary-label">{{'label.heading.waived' | translate}}</span>
+			<span class="ui-summary-value ui-num">{{charge.currency.displaySymbol}}&nbsp;{{charge.amountWaived}}</span>
+		</div>
+		<div class="ui-summary-item">
+			<span class="ui-summary-label">{{'label.heading.outstanding' | translate}}</span>
+			<span class="ui-summary-value ui-num" ng-class="{'is-danger': charge.amountOutstanding > 0}">{{charge.currency.displaySymbol}}&nbsp;{{charge.amountOutstanding}}</span>
+		</div>
+	</div>
 
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-info-circle"></i> {{'label.anchor.viewcharge' | translate}}
-			<div class="pull-right" style="margin-left:auto;" ng-show="showEditButtons">
-				<a href="#/loan/{{loanId}}/editcharge/{{chargeId}}" class="btn btn-primary btn-sm" has-permission='UPDATE_LOANCHARGE'>
-					<i class="fa fa-edit"></i> {{'label.button.edit' | translate}}
-				</a>
-				<button type="button" ng-click="deleteCharge()" class="btn btn-danger btn-sm" has-permission='DELETE_LOANCHARGE'>
-					<i class="fa fa-trash"></i> {{'label.button.delete' | translate}}
-				</button>
+	<div class="ui-card">
+		<div class="ui-card-head">
+			<h3 class="ui-card-title">{{'label.anchor.viewcharge' | translate}}</h3>
+		</div>
+		<div class="ui-card-body ui-card-body--flush">
+			<div class="ui-table-wrap">
+				<table class="ui-table">
+					<tbody>
+					<tr>
+						<th scope="row" class="width30">{{'label.heading.name' | translate}}</th>
+						<td>{{charge.name}}</td>
+					</tr>
+					<tr>
+						<th scope="row">{{'label.heading.chargetype' | translate}}</th>
+						<td>
+							<span ng-show="charge.penalty">{{'label.heading.penalty' | translate}}</span>
+							<span ng-hide="charge.penalty">{{'label.heading.fees' | translate}}</span>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">{{'label.heading.currency' | translate}}</th>
+						<td>{{charge.currency.name}}</td>
+					</tr>
+					<tr>
+						<th scope="row">{{'label.heading.paymentdueat' | translate}}</th>
+						<td>{{charge.chargeTimeType.value}}</td>
+					</tr>
+					<tr>
+						<th scope="row">{{'label.heading.paymentdueasof' | translate}}</th>
+						<td>{{charge.dueDate | DateFormat}}</td>
+					</tr>
+					<tr>
+						<th scope="row">{{'label.heading.calculationtype' | translate}}</th>
+						<td>{{charge.chargeCalculationType.value}}</td>
+					</tr>
+					</tbody>
+				</table>
 			</div>
 		</div>
-
-		<table class="table">
-			<tr>
-				<td class="width30">{{'label.heading.name' | translate}}</td>
-				<td>{{charge.name}}</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.chargetype' | translate}}</td>
-				<td>
-					<span ng-show="charge.penalty">{{'label.heading.penalty' | translate}}</span>
-					<span ng-hide="charge.penalty">{{'label.heading.fees' | translate}}</span>
-				</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.currency' | translate}}</td>
-				<td>{{charge.currency.name}}</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.paymentdueat' | translate}}</td>
-				<td>{{charge.chargeTimeType.value}}</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.paymentdueasof' | translate}}</td>
-				<td>{{charge.dueDate | DateFormat}}</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.calculationtype' | translate}}</td>
-				<td>{{charge.chargeCalculationType.value}}</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.due' | translate}}</td>
-				<td>{{charge.currency.displaySymbol}}&nbsp;{{charge.amount}}</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.paid' | translate}}</td>
-				<td>{{charge.currency.displaySymbol}}&nbsp;{{charge.amountPaid}}</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.waived' | translate}}</td>
-				<td>{{charge.currency.displaySymbol}}&nbsp;{{charge.amountWaived}}</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.outstanding' | translate}}</td>
-				<td>{{charge.currency.displaySymbol}}&nbsp;{{charge.amountOutstanding}}</td>
-			</tr>
-		</table>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

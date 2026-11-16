@@ -504,6 +504,10 @@
                     break;
             }
 
+            // irreversible actions get a filled danger submit button and a warning line in the view
+            scope.isDestructiveAction = _.contains(['reject', 'withdrawnByApplicant', 'undoapproval', 'undodisbursal', 'writeoff',
+                'close', 'close-rescheduled', 'deleteloancharge', 'deletedisbursedetails'], routeParams.action);
+
             scope.cancel = function () {
                 location.path('/viewloanaccount/' + routeParams.id);
             };

@@ -3,7 +3,7 @@
         ViewAllClientCollateralController: function (scope, resourceFactory, routeParams, location) {
             scope.clientId = routeParams.id;
             scope.routeTo = function (id) {
-                location.path('/clients/' + routeParams.id + '/viewclientcollateral/' + id);
+                location.path('/viewclient/' + routeParams.id + '/viewclientcollateral/' + id);
             };
 
             scope.CollateralPerPage = 15;

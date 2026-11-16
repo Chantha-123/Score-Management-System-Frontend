@@ -1,32 +1,35 @@
-<div class="content-container" ng-controller="ViewLoanCollateralDataController">
+<div class="content-container ui-v2" ng-controller="ViewLoanCollateralDataController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.heading.viewcollateral' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.viewcollateral' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.viewcollateral' | translate}}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-shield"></i> {{'label.heading.viewcollateral' | translate}}
+	<div class="ui-card">
+		<div class="ui-card-body ui-card-body--flush">
+			<div class="ui-table-wrap">
+				<table class="ui-table">
+					<tbody>
+					<tr>
+						<th scope="row" class="width30">{{'label.heading.id' | translate}}</th>
+						<td>{{collateral.collateralId}}</td>
+					</tr>
+					<tr>
+						<th scope="row">{{'label.heading.quantity' | translate}}</th>
+						<td><span class="ui-num">{{collateral.quantity}}</span></td>
+					</tr>
+					</tbody>
+				</table>
+			</div>
 		</div>
-
-		<table class="table">
-			<tr>
-				<td class="width30">{{'label.heading.id' | translate}}</td>
-				<td>{{collateral.collateralId}}</td>
-			</tr>
-			<tr>
-				<td>{{'label.heading.quantity' | translate}}</td>
-				<td>{{collateral.quantity}}</td>
-			</tr>
-		</table>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

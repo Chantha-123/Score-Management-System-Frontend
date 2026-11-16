@@ -1,32 +1,57 @@
-<div class="content-container" ng-controller="ViewClientChargeController">
-        <ul class="breadcrumb">
-            <li><a ng-href="#/viewclient/{{clientId}}">{{'label.anchor.viewclient' | translate}}</a></li>
-            <li class="active">{{ 'label.anchor.viewcharge' | translate }}</li>
-        </ul>
-    <div class="card well">
-        <h3 class="bolder"><i class="fa fa-stop  {{ (!(charge.isWaived || charge.isPaid)) |StatusLookup}}"></i>&nbsp;&nbsp;{{charge.name}}
-            <div class="btn-group pull-right">
-                <a uib-tooltip="{{'label.button.paycharge' | translate}}" ng-show="!charge.isPaid && !charge.isWaived"
-                   has-permission='PAY_CLIENTCHARGE' ng-href="#/viewclient/{{clientId}}/paycharge/{{charge.id}}"
-                   class="btn btn-primary">
-                    <i class="fa fa-dollar ">{{'label.button.pay' | translate}}</i>
-                </a> &nbsp;
-                <a uib-tooltip="{{'label.button.waivecharge' | translate}}" ng-show="!charge.isPaid && !charge.isWaived"
-                   has-permission='WAIVE_CLIENTCHARGE' ng-click="waiveCharge(charge.id)" class="btn btn-primary">
-                    <i class="fa fa-flag ">{{'label.button.waivecharge' | translate}}</i>
-                </a>
-                <button type="button" data-ng-click="deleteCharge()" ng-show="!charge.isPaid && !charge.isWaived"
-                        class="btn btn-primary" has-permission='DELETE_CLIENTCHARGE'><i
-                        class="fa fa-trash-o"></i>{{'label.button.delete' | translate}}
-                </button>
-            </div>
-        </h3>
-        <hr>
+<div class="content-container ui-v2" ng-controller="ViewClientChargeController">
 
-        <api-validate></api-validate>
-        <div class="row">
-            <div class="col-md-6">
-                <table class="table table-bordered table-striped">
+    <div class="ui-page-head">
+        <div class="ui-page-head-main">
+            <nav class="ui-crumb">
+                <a ng-href="#/viewclient/{{clientId}}">{{'label.anchor.viewclient' | translate}}</a>
+                <span class="ui-crumb-sep">/</span>
+                <span>{{ 'label.anchor.viewcharge' | translate }}</span>
+            </nav>
+            <h1 class="ui-title"><i class="fa fa-stop  {{ (!(charge.isWaived || charge.isPaid)) |StatusLookup}}"></i>&nbsp;{{charge.name}}</h1>
+        </div>
+        <div class="ui-head-actions">
+            <a uib-tooltip="{{'label.button.paycharge' | translate}}" ng-show="!charge.isPaid && !charge.isWaived"
+               has-permission='PAY_CLIENTCHARGE' ng-href="#/viewclient/{{clientId}}/paycharge/{{charge.id}}"
+               class="btn btn-primary">
+                <i class="fa fa-dollar"></i> {{'label.button.pay' | translate}}
+            </a>
+            <a uib-tooltip="{{'label.button.waivecharge' | translate}}" ng-show="!charge.isPaid && !charge.isWaived"
+               has-permission='WAIVE_CLIENTCHARGE' ng-click="waiveCharge(charge.id)" class="btn btn-default">
+                <i class="fa fa-flag"></i> {{'label.button.waivecharge' | translate}}
+            </a>
+            <button type="button" data-ng-click="deleteCharge()" ng-show="!charge.isPaid && !charge.isWaived"
+                    class="btn btn-danger-outline" has-permission='DELETE_CLIENTCHARGE'><i
+                    class="fa fa-trash-o"></i> {{'label.button.delete' | translate}}
+            </button>
+        </div>
+    </div>
+
+    <api-validate></api-validate>
+
+    <div class="ui-summary">
+        <div class="ui-summary-item">
+            <span class="ui-summary-label">{{'label.heading.due' | translate}}</span>
+            <span class="ui-summary-value">{{charge.amount|number}}</span>
+        </div>
+        <div class="ui-summary-item">
+            <span class="ui-summary-label">{{'label.heading.paid' | translate}}</span>
+            <span class="ui-summary-value">{{charge.amountPaid|number}}</span>
+        </div>
+        <div class="ui-summary-item">
+            <span class="ui-summary-label">{{'label.heading.waived' | translate}}</span>
+            <span class="ui-summary-value">{{charge.amountWaived|number}}</span>
+        </div>
+        <div class="ui-summary-item">
+            <span class="ui-summary-label">{{'label.heading.outstanding' | translate}}</span>
+            <span class="ui-summary-value">{{charge.amountOutstanding|number}}</span>
+        </div>
+    </div>
+
+    <div class="ui-card">
+        <div class="ui-card-body ui-card-body--flush">
+            <div class="ui-table-wrap">
+                <table class="ui-table">
+                    <tbody>
                     <tr>
                         <td>{{'label.heading.currency' | translate}}</td>
                         <td>{{charge.currency.name}}</td>
@@ -43,59 +68,55 @@
                         <td>{{'label.heading.dueasof' | translate}}</td>
                         <td>{{charge.dueDate|DateFormat}}</td>
                     </tr>
-                    <tr>
-                        <td>{{'label.heading.due' | translate}}</td>
-                        <td>{{charge.amount|number}}</td>
-                    </tr>
-                    <tr>
-                        <td>{{'label.heading.paid' | translate}}</td>
-                        <td>{{charge.amountPaid|number}}</td>
-                    </tr>
-                    <tr>
-                        <td>{{'label.heading.waived' | translate}}</td>
-                        <td>{{charge.amountWaived|number}}</td>
-                    </tr>
-                    <tr>
-                        <td>{{'label.heading.outstanding' | translate}}</td>
-                        <td>{{charge.amountOutstanding|number}}</td>
-                    </tr>
-
+                    </tbody>
                 </table>
             </div>
         </div>
-        <div class="row">
-            <h3>{{ 'label.heading.transactions' | translate}}</h3>
-            <table id="transactionsTable" data-ng-show="charge.clientTransactionDatas.length > 0"
-                   class="table table-condensed">
-                <tr class="graybg">
-                    <th>{{'label.heading.id' | translate}}</th>
-                    <th>{{'label.heading.officeName' | translate}}</th>
-                    <th>{{'label.heading.type' | translate}}</th>
-                    <th>{{'label.heading.transactiondate' | translate}}</th>
-                    <th>{{'label.heading.amount' | translate}}</th>
-                    <th>{{'label.heading.actions' | translate}}</th>
-                </tr>
-                <tr ng-class="pointer-main; {strikeoff : transaction.reversed}"
-                    ng-repeat="transaction in charge.clientTransactionDatas">
-                    <td class="pointer">{{transaction.id}}</td>
-                    <td class="pointer">{{transaction.officeName}}</td>
-                    <td class="pointer">{{transaction.type.value}}</td>
-                    <td class="pointer">{{transaction.date | DateFormat}}</td>
-                    <td class="pointer">{{transaction.amount | number}}</td>
-                    <td class="pointer">
-                        <a uib-tooltip="{{'label.button.delete' | translate}}" ng-if="!transaction.reversed"
-                           has-permission='UNDOTRANSACTION_CLIENT' ng-click="undoTransaction(transaction.id)"
-                           class="btn btn-xs btn-primary ng-binding">
-                            <i class="fa fa-trash-o"></i>
-                        </a>
-                    </td>
-                </tr>
-            </table>
+    </div>
+
+    <div class="ui-card">
+        <div class="ui-card-head">
+            <h3 class="ui-card-title">{{ 'label.heading.transactions' | translate}}</h3>
         </div>
-        <div class="col-md-offset-5">
+        <div class="ui-card-body ui-card-body--flush">
+            <div class="ui-table-wrap">
+                <table id="transactionsTable" data-ng-show="charge.clientTransactionDatas.length > 0"
+                       class="ui-table">
+                    <thead>
+                    <tr>
+                        <th>{{'label.heading.id' | translate}}</th>
+                        <th>{{'label.heading.officeName' | translate}}</th>
+                        <th>{{'label.heading.type' | translate}}</th>
+                        <th>{{'label.heading.transactiondate' | translate}}</th>
+                        <th class="num">{{'label.heading.amount' | translate}}</th>
+                        <th>{{'label.heading.actions' | translate}}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr ng-class="pointer-main; {strikeoff : transaction.reversed}"
+                        ng-repeat="transaction in charge.clientTransactionDatas">
+                        <td class="pointer">{{transaction.id}}</td>
+                        <td class="pointer">{{transaction.officeName}}</td>
+                        <td class="pointer">{{transaction.type.value}}</td>
+                        <td class="pointer">{{transaction.date | DateFormat}}</td>
+                        <td class="pointer num">{{transaction.amount | number}}</td>
+                        <td class="pointer">
+                            <a uib-tooltip="{{'label.button.delete' | translate}}" ng-if="!transaction.reversed"
+                               has-permission='UNDOTRANSACTION_CLIENT' ng-click="undoTransaction(transaction.id)"
+                               class="btn btn-xs btn-danger-outline">
+                                <i class="fa fa-trash-o"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ui-empty" ng-hide="charge.clientTransactionDatas.length > 0">{{'label.nodata' | translate}}</div>
+        </div>
+        <div class="ui-form-foot">
             <a id="cancel" href="#/viewclient/{{clientId}}" class="btn btn-default">{{'label.button.back' |
                 translate}}</a>
         </div>
     </div>
-</div>
 
+</div>

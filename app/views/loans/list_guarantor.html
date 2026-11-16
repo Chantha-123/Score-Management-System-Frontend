@@ -1,14 +1,17 @@
-<div class="content-container" ng-controller="ListGuarantorController">
+<div class="content-container ui-v2" ng-controller="ListGuarantorController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.anchor.guarantordetails' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loandetails.id}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.anchor.guarantordetails' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.anchor.guarantordetails' | translate}}</h1>
 		</div>
 	</div>
+
+	<loan-summary-strip loan-id="loandetails.id" loan="loandetails"></loan-summary-strip>
 
 	<script type="text/ng-template" id="viewguarantor.html">
 		<div class="modal-header silver">
@@ -83,7 +86,7 @@
 				</tr>
 			</table>
 			<br>
-			<button class="btn btn-warning" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+			<button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
 		</div>
 	</script>
 
@@ -94,150 +97,136 @@
 		<div class="modal-body ">
 			<api-validate></api-validate>
 			<br>
-			<button class="btn btn-warning" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
-			<button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
+			<button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+			<button class="btn btn-danger" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
 		</div>
 	</script>
 
-	<div class="ca-card">
-
-		<!-- Loan summary -->
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-file-text-o"></i>
-			<strong>{{loandetails.loanProductName}} (#{{loandetails.accountNo}})</strong>
+	<div class="ui-card">
+		<div class="ui-card-head">
+			<h3 class="ui-card-title">{{loandetails.loanProductName}} (#{{loandetails.accountNo}})</h3>
 		</div>
+		<div class="ui-card-body">
+			<div class="ui-summary">
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{'label.heading.disbursementdate' | translate}}</span>
+					<span class="ui-summary-value">{{loandetails.timeline.actualDisbursementDate | DateFormat}}
+						<span data-ng-hide="loandetails.timeline.actualDisbursementDate">{{'label.heading.notavailable' | translate}}</span>
+					</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{'label.heading.currency' | translate}}</span>
+					<span class="ui-summary-value">{{loandetails.currency.name}}</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{'label.heading.loanofficer' | translate}}</span>
+					<span class="ui-summary-value">
+						<span data-ng-hide="loandetails.loanOfficerName">{{'label.unassigned' | translate}}</span>
+						{{loandetails.loanOfficerName}}&nbsp;
+						<span ng-show="loandetails.loanOfficerName">
+							<a ng-click="clickEvent('unassignloanofficer', loandetails.id)"><i class="fa fa-times"></i></a>
+						</span>
+					</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{'label.heading.externalid' | translate}}</span>
+					<span class="ui-summary-value">{{loandetails.externalId}}</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{'label.heading.loanpurpose' | translate}}</span>
+					<span class="ui-summary-value">{{loandetails.loanPurposeName}}
+						<span data-ng-hide="loandetails.loanPurposeName">{{'label.heading.notprovided' | translate}}</span>
+					</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{'label.heading.approvedamount' | translate}}</span>
+					<span class="ui-summary-value ui-num">{{loandetails.approvedPrincipal | number}}</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{'label.heading.disburseamount' | translate}}</span>
+					<span class="ui-summary-value ui-num">{{loandetails.principal | number}}</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{'label.heading.arrearsby' | translate}}</span>
+					<span class="ui-summary-value ui-num" ng-class="{'is-danger': loandetails.summary.totalOverdue > 0}">{{loandetails.summary.totalOverdue | number}}
+						<span data-ng-hide="loandetails.summary.totalOverdue>=0">{{'label.heading.notprovided' | translate}}</span>
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
 
-		<div class="row" style="margin-bottom:20px;">
-			<div class="col-sm-6">
-				<table class="table table-striped table-bordered">
+	<div class="ui-card" ng-show="guarantorDetails">
+		<div class="ui-card-head">
+			<h3 class="ui-card-title">{{'label.anchor.guarantordetails' | translate}}</h3>
+			<label class="ui-check">
+				<input type="checkbox" data-ng-model="hideDeletedGuarantors" ng-true-value="true" ng-false-value="" ng-checked="isHideDeletedGuarantorsCheckboxChecked" ng-change="updateCheckBoxStatus()">
+				{{'label.input.hide.deleted.guarantor' | translate }}
+			</label>
+		</div>
+		<div class="ui-card-body ui-card-body--flush">
+			<div class="ui-table-wrap">
+				<table class="ui-table">
+					<thead>
 					<tr>
-						<th class="table-bold-loan">{{'label.heading.disbursementdate' | translate}}</th>
-						<td><span class="padded-td">{{loandetails.timeline.actualDisbursementDate | DateFormat}}
-							<span data-ng-hide="loandetails.timeline.actualDisbursementDate">{{'label.heading.notavailable' | translate}}</span>
-						</span></td>
+						<th>{{'label.heading.fullname' | translate}}</th>
+						<th>{{'label.heading.relationship' | translate}}</th>
+						<th>{{'label.heading.guarantortype' | translate}}</th>
+						<th>{{'label.heading.deposit.account' | translate}}</th>
+						<th class="num">{{'label.heading.guarantee.amount' | translate}}</th>
+						<th class="num">{{'label.heading.guarantee.amount.remaining' | translate}}</th>
+						<th>{{'label.heading.guarantee.status' | translate}}</th>
+						<th></th>
 					</tr>
-					<tr>
-						<th class="table-bold-loan">{{'label.heading.currency' | translate}}</th>
-						<td><span class="padded-td">{{loandetails.currency.name}}</span></td>
+					</thead>
+					<tbody data-ng-repeat="guarantor in guarantorDetails | filter:{status:hideDeletedGuarantors}">
+					<tr data-ng-show="guarantor.guarantorFundingDetails"
+						data-ng-repeat="guarantorfund in guarantor.guarantorFundingDetails">
+						<td>{{guarantor.firstname}} &nbsp; {{guarantor.lastname}}</td>
+						<td>
+							<div ng-hide="loandetails.clientId == guarantor.entityId">{{guarantor.clientRelationshipType.name}}</div>
+							<div ng-show="loandetails.clientId == guarantor.entityId">{{'label.heading.self' | translate}}</div>
+						</td>
+						<td>{{guarantor.guarantorType.code | translate}}</td>
+						<td>{{guarantorfund.savingsAccount.accountNo}}</td>
+						<td class="num">{{guarantorfund.amount | number}}</td>
+						<td class="num">{{guarantorfund.amountRemaining | number}}</td>
+						<td><span class="ui-pill" ng-class="guarantorfund.status.code == 'guarantorFundStatusType.active' ? 'ui-pill--success' : 'ui-pill--muted'">{{guarantorfund.status.code | translate}}</span></td>
+						<td class="text-right" style="white-space: nowrap;">
+							<button class="btn btn-ghost btn-xs" data-ng-click="showDetails($parent.$index,$index)" title="{{'label.button.view' | translate}}"><i class="fa fa-eye"></i></button>
+							<a has-permission='READ_SAVINGSACCOUNT' id="viewtransactions"
+							   href="#/viewguarantortransactions/{{guarantorfund.savingsAccount.id}}/{{guarantorfund.id}}/listguarantors/{{guarantor.loanId}}"
+							   class="btn btn-default btn-xs">{{ 'label.button.viewtransactions' | translate }}</a>
+							<button class="btn btn-danger-outline btn-xs"
+									data-ng-show="guarantorfund.status.code == 'guarantorFundStatusType.active'"
+									data-ng-click="deleteGuarantor(guarantor.id,guarantorfund.id)"
+									has-permission='DELETE_GUARANTOR'><i class="fa fa-trash-o"></i></button>
+						</td>
 					</tr>
-					<tr>
-						<th class="table-bold-loan">{{'label.heading.loanofficer' | translate}}</th>
-						<td><span class="padded-td">
-							<span data-ng-hide="loandetails.loanOfficerName">{{'label.unassigned' | translate}}</span>
-							{{loandetails.loanOfficerName}}&nbsp;
-							<span ng-show="loandetails.loanOfficerName">
-								<a ng-click="clickEvent('unassignloanofficer', loandetails.id)"><i class="fa fa-times"></i></a>
-							</span>
-						</span></td>
+					<tr data-ng-hide="guarantor.guarantorFundingDetails">
+						<td>{{guarantor.firstname}} &nbsp; {{guarantor.lastname}}</td>
+						<td>{{guarantor.clientRelationshipType.name}}</td>
+						<td>{{guarantor.guarantorType.code | translate}}</td>
+						<td>&nbsp;</td>
+						<td>&nbsp;</td>
+						<td>&nbsp;</td>
+						<td data-ng-show="guarantor.status"><span class="ui-pill ui-pill--success">{{'guarantorFundStatusType.active' | translate}}</span></td>
+						<td data-ng-hide="guarantor.status"><span class="ui-pill ui-pill--muted">{{'guarantorFundStatusType.deleted' | translate}}</span></td>
+						<td class="text-right" style="white-space: nowrap;">
+							<button class="btn btn-ghost btn-xs" data-ng-click="showDetails($index,null)" title="{{'label.button.view' | translate}}"><i class="fa fa-eye"></i></button>
+							<a data-ng-show="guarantor.status && guarantor.guarantorType.id == 3 && guarantor.id"
+							   href="#/editguarantor/{{guarantor.id}}/{{guarantor.loanId}}" class="btn btn-ghost btn-xs" title="{{'label.button.edit' | translate}}"><i class="fa fa-edit"></i></a>
+							<button class="btn btn-danger-outline btn-xs" data-ng-click="deleteGuarantor(guarantor.id,null)"
+									has-permission='DELETE_GUARANTOR' data-ng-show="guarantor.status"><i class="fa fa-trash-o"></i></button>
+						</td>
 					</tr>
-					<tr>
-						<th class="table-bold-loan">{{'label.heading.externalid' | translate}}</th>
-						<td><span class="padded-td">{{loandetails.externalId}}</span></td>
-					</tr>
+					</tbody>
 				</table>
 			</div>
-			<div class="col-sm-6">
-				<table class="table table-striped table-bordered">
-					<tr>
-						<th class="table-bold-loan">{{'label.heading.loanpurpose' | translate}}</th>
-						<td><span class="padded-td">{{loandetails.loanPurposeName}}
-							<span data-ng-hide="loandetails.loanPurposeName">{{'label.heading.notprovided' | translate}}</span>
-						</span></td>
-					</tr>
-					<tr>
-						<th class="table-bold-loan">{{'label.heading.approvedamount' | translate}}</th>
-						<td><span class="padded-td">{{loandetails.approvedPrincipal | number}}</span></td>
-					</tr>
-					<tr>
-						<th class="table-bold-loan">{{'label.heading.disburseamount' | translate}}</th>
-						<td><span class="padded-td">{{loandetails.principal | number}}</span></td>
-					</tr>
-					<tr>
-						<th class="table-bold-loan">{{'label.heading.arrearsby' | translate}}</th>
-						<td><span class="padded-td">{{loandetails.summary.totalOverdue | number}}
-							<span data-ng-hide="loandetails.summary.totalOverdue>=0">{{'label.heading.notprovided' | translate}}</span>
-						</span></td>
-					</tr>
-				</table>
-			</div>
 		</div>
-
-		<!-- Guarantors table -->
-		<div class="ca-section-heading">
-			<i class="fa fa-shield"></i> {{'label.anchor.guarantordetails' | translate}}
+		<div class="ui-form-foot">
+			<a id="cancel" href="#/viewloanaccount/{{loandetails.id}}" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
 		</div>
-
-		<div ng-show="guarantorDetails">
-			<table class="table">
-				<thead>
-				<tr>
-					<td colspan='8'>
-						<div class="pull-right">
-							<input type="checkbox" data-ng-model="hideDeletedGuarantors" ng-true-value="true" ng-false-value="" ng-checked="isHideDeletedGuarantorsCheckboxChecked" ng-change="updateCheckBoxStatus()">&nbsp;&nbsp;
-							<label class="control-label">{{'label.input.hide.deleted.guarantor' | translate }}</label>&nbsp;&nbsp;
-						</div>
-					</td>
-				</tr>
-				<tr class="graybg">
-					<th>{{'label.heading.fullname' | translate}}</th>
-					<th>{{'label.heading.relationship' | translate}}</th>
-					<th>{{'label.heading.guarantortype' | translate}}</th>
-					<th>{{'label.heading.deposit.account' | translate}}</th>
-					<th>{{'label.heading.guarantee.amount' | translate}}</th>
-					<th>{{'label.heading.guarantee.amount.remaining' | translate}}</th>
-					<th>{{'label.heading.guarantee.status' | translate}}</th>
-					<th></th>
-				</tr>
-				</thead>
-				<tbody data-ng-repeat="guarantor in guarantorDetails | filter:{status:hideDeletedGuarantors}">
-				<tr data-ng-show="guarantor.guarantorFundingDetails"
-					data-ng-repeat="guarantorfund in guarantor.guarantorFundingDetails">
-					<td>{{guarantor.firstname}} &nbsp; {{guarantor.lastname}}</td>
-					<td>
-						<div ng-hide="loandetails.clientId == guarantor.entityId">{{guarantor.clientRelationshipType.name}}</div>
-						<div ng-show="loandetails.clientId == guarantor.entityId">{{'label.heading.self' | translate}}</div>
-					</td>
-					<td>{{guarantor.guarantorType.code | translate}}</td>
-					<td>{{guarantorfund.savingsAccount.accountNo}}</td>
-					<td>{{guarantorfund.amount | number}}</td>
-					<td>{{guarantorfund.amountRemaining | number}}</td>
-					<td>{{guarantorfund.status.code | translate}}</td>
-					<td>
-						<button class="btn btn-info btn-sm" data-ng-click="showDetails($parent.$index,$index)"><i class="fa fa-eye"></i></button>
-						<a has-permission='READ_SAVINGSACCOUNT' id="viewtransactions"
-						   href="#/viewguarantortransactions/{{guarantorfund.savingsAccount.id}}/{{guarantorfund.id}}/listguarantors/{{guarantor.loanId}}"
-						   class="btn btn-default btn-sm">{{ 'label.button.viewtransactions' | translate }}</a>
-						<button class="btn btn-warning btn-sm"
-								data-ng-show="guarantorfund.status.code == 'guarantorFundStatusType.active'"
-								data-ng-click="deleteGuarantor(guarantor.id,guarantorfund.id)"
-								has-permission='DELETE_GUARANTOR'><i class="fa fa-trash-o"></i></button>
-					</td>
-				</tr>
-				<tr data-ng-hide="guarantor.guarantorFundingDetails">
-					<td>{{guarantor.firstname}} &nbsp; {{guarantor.lastname}}</td>
-					<td>{{guarantor.clientRelationshipType.name}}</td>
-					<td>{{guarantor.guarantorType.code | translate}}</td>
-					<td>&nbsp;</td>
-					<td>&nbsp;</td>
-					<td>&nbsp;</td>
-					<td data-ng-show="guarantor.status">{{'guarantorFundStatusType.active' | translate}}</td>
-					<td data-ng-hide="guarantor.status">{{'guarantorFundStatusType.deleted' | translate}}</td>
-					<td>
-						<button class="btn btn-info btn-sm" data-ng-click="showDetails($index,null)"><i class="fa fa-eye"></i></button>
-						<a data-ng-show="guarantor.status && guarantor.guarantorType.id == 3 && guarantor.id"
-						   href="#/editguarantor/{{guarantor.id}}/{{guarantor.loanId}}" class="btn btn-primary btn-sm"><i class="fa fa-edit"></i></a>
-						<button class="btn btn-warning btn-sm" data-ng-click="deleteGuarantor(guarantor.id,null)"
-								has-permission='DELETE_GUARANTOR' data-ng-show="guarantor.status"><i class="fa fa-trash-o"></i></button>
-					</td>
-				</tr>
-				</tbody>
-			</table>
-
-			<div class="ca-form-actions">
-				<a id="cancel" href="#/viewloanaccount/{{loandetails.id}}" class="btn btn-default btn-sm">{{ 'label.button.cancel' | translate }}</a>
-			</div>
-		</div>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

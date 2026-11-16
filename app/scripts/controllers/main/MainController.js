@@ -239,6 +239,8 @@
                 tmhDynamicLocale.set(scope.langs[0].code);
                 }
             translate.use(scope.optlang.code);
+            // Keep <html lang> in sync so locale-specific CSS (e.g. Khmer line height in theme.css) applies.
+            document.documentElement.setAttribute('lang', scope.optlang.code.split('_')[0]);
 
             scope.isActive = function (route) {
                 if (route == 'clients') {
@@ -341,6 +343,7 @@
             });
             scope.changeLang = function (lang, $event) {
                 translate.use(lang.code);
+                document.documentElement.setAttribute('lang', lang.code.split('_')[0]);
                 localStorageService.addToLocalStorage('Language', lang);
                 tmhDynamicLocale.set(lang.code);
                 scope.optlang = lang;

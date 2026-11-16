@@ -1,33 +1,44 @@
-<div class="content-container" ng-controller="ClientScreenReportController">
-        <ul class="breadcrumb">
-            <li><a href="#/clients">{{'label.anchor.clients' | translate}}</a></li>
-            <li><a href='#/viewclient/{{clientId}}'>{{'label.anchor.viewclient' | translate}}</a></li>
-            <li class="active">{{'label.anchor.clientscreenreport' | translate}}</li>
-        </ul>
-    <div class="card">
-        <div class="content">
-            <div class="toolbar">
-                <h4>{{'label.heading.clientscreenreport' | translate}}</h4>
+<div class="content-container ui-v2" ng-controller="ClientScreenReportController">
+
+    <div class="ui-page-head">
+        <div class="ui-page-head-main">
+            <nav class="ui-crumb">
+                <a href="#/clients">{{'label.anchor.clients' | translate}}</a>
+                <span class="ui-crumb-sep">/</span>
+                <a href='#/viewclient/{{clientId}}'>{{'label.anchor.viewclient' | translate}}</a>
+                <span class="ui-crumb-sep">/</span>
+                <span>{{'label.anchor.clientscreenreport' | translate}}</span>
+            </nav>
+            <h1 class="ui-title">{{'label.heading.clientscreenreport' | translate}}</h1>
+        </div>
+        <div class="ui-head-actions" ng-show="template">
+            <button type="button" data-ng-click="print(template)" class="btn btn-primary"><i class="fa fa-print"></i> {{'label.button.print'| translate}}</button>
+        </div>
+    </div>
+
+    <div class="ui-grid ui-grid-3">
+        <div class="ui-card">
+            <div class="ui-card-head">
+                <h3 class="ui-card-title">{{'label.heading.templates' | translate}}</h3>
             </div>
-            <br>
-            <div class="span"></div>
-            <div class="row">
-                <div class="col-sm-3 col-md-3" style="margin: 10px">
-                    <table class="table">
+            <div class="ui-card-body ui-card-body--flush">
+                <div class="ui-table-wrap">
+                    <table class="ui-table">
+                        <tbody>
                         <tr ng-repeat="templateData in clientTemplateData" ng-class="{graybg: templateData.id == selectedTemplate}">
                             <td>
                                 <a ng-click="getClientTemplate(templateData.id)">{{templateData.name}}</a>
                             </td>
                         </tr>
+                        </tbody>
                     </table>
                 </div>
-                <div class="col-sm-8 col-md-8" ng-show="template" style="margin: 10px">
-                    <span ng-bind-html="template"></span>
-                    <hr>
-                    <span class="">
-                        <button type="button" data-ng-click="print(template)" class="btn btn-primary"><i class="fa fa-print"></i>&nbsp;&nbsp;{{'label.button.print'| translate}}</button>
-                </span>
-                </div> 
+            </div>
+        </div>
+
+        <div class="ui-card ui-span-2" ng-show="template">
+            <div class="ui-card-body">
+                <span ng-bind-html="template"></span>
             </div>
         </div>
     </div>

@@ -1,47 +1,49 @@
-<div class="content-container" ng-controller="UploadClientIdentifierDocumentController">
-    <ul class="breadcrumb">
-        <li><a href="#/clients">{{'label.anchor.clients' | translate}}</a></li>
-        <li><a href="#/viewclient/{{clientId}}">{{'label.anchor.viewclient' | translate}}</a></li>
-        <li class="active">{{'label.anchor.uploaddocument' | translate}}</li>
-    </ul>
-    <form name="clientidentifierform" novalidate="" class="card form-horizontal well" ng-submit="submit()">
-        <api-validate></api-validate>
-        <fieldset>
-            <legend>{{'label.heading.uploadclientdocument' | translate}}</legend>
-            <div class="form-group">
-                <label class="control-label col-sm-2" for="name">{{'label.input.name' | translate}}<span
-                        class="required">*</span></label>
+<div class="content-container ui-v2" ng-controller="UploadClientIdentifierDocumentController">
 
-                <div class="col-sm-3">
-                    <input id="name" ng-autofocus="true" type="text" name="name" ng-model="formData.name" class="form-control" required
-                           late-Validate/>
-                </div>
-                <div class="col-sm-3">
-					<span ng-show="clientidentifierform.name.$invalid">
-	                    <small class="error" ng-show="clientidentifierform.name.$error.req">
-                            Required Field
-                        </small>
-	                </span>
+    <div class="ui-page-head">
+        <div class="ui-page-head-main">
+            <nav class="ui-crumb">
+                <a href="#/clients">{{'label.anchor.clients' | translate}}</a>
+                <span class="ui-crumb-sep">/</span>
+                <a href="#/viewclient/{{clientId}}">{{'label.anchor.viewclient' | translate}}</a>
+                <span class="ui-crumb-sep">/</span>
+                <span>{{'label.anchor.uploaddocument' | translate}}</span>
+            </nav>
+            <h1 class="ui-title">{{'label.heading.uploadclientdocument' | translate}}</h1>
+        </div>
+    </div>
+
+    <div class="ui-card">
+        <form name="clientidentifierform" novalidate="" ng-submit="submit()">
+            <div class="ui-card-body">
+                <api-validate></api-validate>
+
+                <div class="ui-grid-1">
+                    <div class="ui-field">
+                        <label for="name">{{'label.input.name' | translate}}<span class="required">*</span></label>
+                        <input id="name" ng-autofocus="true" type="text" name="name" ng-model="formData.name" class="form-control" required
+                               late-Validate/>
+                        <span ng-show="clientidentifierform.name.$invalid">
+                            <small class="error" ng-show="clientidentifierform.name.$error.req">
+                                Required Field
+                            </small>
+                        </span>
+                    </div>
+
+                    <div class="ui-field">
+                        <label for="file">{{'label.input.selectfile' | translate}}<span class="required">*</span></label>
+                        <input type="file" ng-model="picFile" id="file" ngf-select>
+                    </div>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label class="control-label col-sm-2" for="file">{{'label.input.selectfile' | translate}}<span
-                        class="required">*</span></label>
-
-                <div class="col-sm-3">
-                    <input type="file" ng-model="picFile" id="file" ngf-select>
-                </div>
-            </div>
-
-            <div class="col-md-offset-3">
-                <a id="cancel" href="#/viewclient/{{clientId}}">
-                    <button type="reset" class="btn btn-default">{{'label.button.cancel' | translate}}</button>
-                </a>
+            <div class="ui-form-foot">
+                <a id="cancel" href="#/viewclient/{{clientId}}" class="btn btn-default">{{'label.button.cancel' | translate}}</a>
                 <button id="save" type="submit" ng-click="uploadPic(picFile)" ng-disabled="!clientidentifierform.$valid" class="btn btn-primary" has-permission='CREATE_CLIENTIDENTIFIER'>
                     {{'label.button.save' | translate}}
                 </button>
             </div>
-        </fieldset>
-    </form>
+        </form>
+    </div>
+
 </div>

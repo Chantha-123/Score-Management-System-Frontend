@@ -9,6 +9,7 @@
             scope.formData={};
             scope.date = {};
             clientId=routeParams.clientId;
+            scope.clientId = clientId;
             familyMemberId=routeParams.familyMemberId;
 
             resourceFactory.familyMemberTemplate.get({clientId:clientId},function(data)

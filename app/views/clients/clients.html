@@ -1,55 +1,45 @@
-<div class="content-container clients-page" ng-controller="ClientController">
-    <ul class="breadcrumb">
-        <li class="active">{{'label.anchor.clients' | translate}}</li>
-    </ul>
+<div class="content-container ui-v2 clients-page" ng-controller="ClientController">
     <api-validate></api-validate>
 
     <!-- ── Page Header ─────────────────────────────────────────── -->
-    <div class="cp-header">
-        <div class="cp-header-left">
-            <h2 class="cp-title"><i class="fa fa-users"></i> Clients</h2>
-            <span class="cp-subtitle">{{totalClients}} records found</span>
+    <div class="ui-page-head">
+        <div class="ui-page-head-main">
+            <h1 class="ui-title">{{'label.anchor.clients' | translate}}</h1>
+            <p class="ui-subtitle">{{totalClients}} {{'label.heading.recordsfound' | translate}}</p>
         </div>
-        <div class="cp-header-actions">
-            <!-- <a href="#/bulkimportclients" class="btn cp-btn-outline" has-permission='CREATE_CLIENT'>
-                <i class="fa fa-upload"></i>&nbsp; {{'label.button.importclients' | translate}}
+        <div class="ui-head-actions">
+            <!-- <a href="#/bulkimportclients" class="btn btn-default" has-permission='CREATE_CLIENT'>
+                <i class="fa fa-upload"></i> {{'label.button.importclients' | translate}}
             </a> -->
-            <a href="#/onboarding" class="btn cp-btn-outline" has-permission='CREATE_LOAN'>
-                <i class="fa fa-magic"></i>&nbsp; {{'label.button.onboarding' | translate}}
+            <a href="#/onboarding" class="btn btn-default" has-permission='CREATE_LOAN'>
+                <i class="fa fa-magic"></i> {{'label.button.onboarding' | translate}}
             </a>
-            <a href="#/createclient" class="btn cp-btn-primary" has-permission='CREATE_CLIENT'>
-                <i class="fa fa-plus"></i>&nbsp; {{'label.button.createclient' | translate}}
+            <a href="#/createclient" class="btn btn-primary" has-permission='CREATE_CLIENT'>
+                <i class="fa fa-plus"></i> {{'label.button.createclient' | translate}}
             </a>
         </div>
     </div>
 
-    <!-- ── Stat Chips ──────────────────────────────────────────── -->
-    <div class="cp-stats">
-        <div class="cp-stat-card cp-stat-total">
-            <div class="cp-stat-icon"><i class="fa fa-id-card-o"></i></div>
-            <div class="cp-stat-body">
-                <div class="cp-stat-value">{{totalClients}}</div>
-                <div class="cp-stat-label">Total Clients</div>
-            </div>
+    <!-- ── KPIs ────────────────────────────────────────────────── -->
+    <div class="ui-kpis">
+        <div class="ui-kpi">
+            <span class="ui-kpi-label">{{'label.heading.totalclients' | translate}}</span>
+            <span class="ui-kpi-value">{{totalClients}}</span>
         </div>
-        <div class="cp-stat-card cp-stat-active">
-            <div class="cp-stat-icon"><i class="fa fa-check-circle"></i></div>
-            <div class="cp-stat-body">
-                <div class="cp-stat-value">{{countByStatus('clientStatusType.active')}}</div>
-                <div class="cp-stat-label">Active (this page)</div>
-            </div>
+        <div class="ui-kpi">
+            <span class="ui-kpi-label">{{'label.heading.active' | translate}}</span>
+            <span class="ui-kpi-value">{{countByStatus('clientStatusType.active')}}</span>
+            <span class="ui-kpi-note">{{'label.heading.thispage' | translate}}</span>
         </div>
-        <div class="cp-stat-card cp-stat-pending">
-            <div class="cp-stat-icon"><i class="fa fa-hourglass-half"></i></div>
-            <div class="cp-stat-body">
-                <div class="cp-stat-value">{{countByStatus('clientStatusType.submitted.and.pending.approval') + countByStatus('clientStatusType.pending')}}</div>
-                <div class="cp-stat-label">Pending (this page)</div>
-            </div>
+        <div class="ui-kpi">
+            <span class="ui-kpi-label">{{'label.heading.pending' | translate}}</span>
+            <span class="ui-kpi-value">{{countByStatus('clientStatusType.submitted.and.pending.approval') + countByStatus('clientStatusType.pending')}}</span>
+            <span class="ui-kpi-note">{{'label.heading.thispage' | translate}}</span>
         </div>
     </div>
 
     <!-- ── Main Card ───────────────────────────────────────────── -->
-    <div class="card cp-card">
+    <div class="ui-card">
 
         <!-- Search & Filter Bar -->
         <div class="cp-search-bar">
@@ -76,8 +66,8 @@
         </div>
 
         <!-- Data Table -->
-        <div class="cp-table-wrap">
-            <table class="cp-table">
+        <div class="ui-table-wrap">
+            <table class="ui-table">
                 <thead>
                 <tr>
                     <th>{{'label.heading.name' | translate}}</th>

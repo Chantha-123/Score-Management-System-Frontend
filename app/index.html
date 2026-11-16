@@ -9,8 +9,9 @@
     <link href="styles/styles.css" rel="stylesheet"/>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/v4-shims.min.css">
 </head>
 <body class="preview whitebg" id="top" data-spy="scroll" data-target=".subnav" data-offset="80"
       data-ng-controller="MainController">
@@ -29,19 +30,21 @@
 
 <div data-ng-hide="!domReady" data-ng-cloak>
     <!-- Login Form  -->
-    <div class="login-page" data-ng-hide="currentSession.user != null" data-ng-controller="LoginFormController">
+    <div class="login-page ui-v2" data-ng-hide="currentSession.user != null" data-ng-controller="LoginFormController">
 
         <div class="login-wrapper">
 
             <!-- Language selector -->
             <div class="login-lang-row">
-                <span>{{ 'label.input.changelanguage' | translate }}</span>
+                <span class="login-lang-label" id="login-lang-label">{{ 'label.input.language' | translate }}</span>
                 <div class="btn-group" uib-dropdown>
-                    <button type="button" class="btn btn-default btn-xs" uib-dropdown-toggle ng-disabled="disabled">
-                        {{optlang.name}} <span class="caret"></span>
+                    <button type="button" class="btn btn-default btn-sm login-lang-toggle" uib-dropdown-toggle ng-disabled="disabled"
+                            aria-labelledby="login-lang-label login-lang-current">
+                        <i class="fa fa-globe" aria-hidden="true"></i>
+                        <span id="login-lang-current">{{optlang.name}}</span> <span class="caret"></span>
                     </button>
-                    <ul class="lang-dropdown" uib-dropdown-menu>
-                        <li ng-repeat="lang in langs">
+                    <ul class="lang-dropdown dropdown-menu-right" uib-dropdown-menu role="menu" aria-labelledby="login-lang-label">
+                        <li ng-repeat="lang in langs" role="menuitem">
                             <a href ng-click="changeLang(lang, $event)">{{lang.name}}</a>
                         </li>
                     </ul>
@@ -49,21 +52,25 @@
             </div>
 
             <!-- Reset password banner -->
-            <div ng-show="resetPassword" class="login-reset-banner">
-                <form class="form-inline" role="form">
-                    <label><strong>{{ 'label.message.password.expired' | translate }}</strong></label>
-                    <div class="form-group">
+            <div ng-show="resetPassword" class="login-reset-banner" role="region" aria-labelledby="login-reset-title">
+                <div class="login-reset-head">
+                    <i class="fa fa-key" aria-hidden="true"></i>
+                    <strong id="login-reset-title">{{ 'label.message.password.expired' | translate }}</strong>
+                </div>
+                <form class="login-reset-form" role="form">
+                    <div class="ui-field">
+                        <label for="password">{{ 'label.input.password' | translate }}</label>
                         <input type="password" data-ng-model="passwordDetails.password"
-                               placeholder="{{ 'label.input.password' | translate }}" class="input-sm form-control"
+                               class="form-control" autocomplete="new-password"
                                required id="password">
                     </div>
-                    <div class="form-group">
+                    <div class="ui-field">
+                        <label for="repeatPassword">{{ 'label.input.repeatpassword' | translate }}</label>
                         <input type="password" data-ng-model="passwordDetails.repeatPassword"
-                               placeholder="{{ 'label.input.repeatpassword' | translate }}"
-                               class="input-sm form-control"
+                               class="form-control" autocomplete="new-password"
                                required id="repeatPassword">
                     </div>
-                    <button class="btn btn-success" type="submit" data-ng-click="updatePassword()"
+                    <button class="btn btn-primary login-reset-submit" type="submit" data-ng-click="updatePassword()"
                             id="updatepassword-button">{{ 'label.button.resetPassword' | translate }}
                     </button>
                 </form>
@@ -89,40 +96,54 @@
                         <p class="panel-title">Welcome back.</p>
                         <p class="panel-sub">Sign in to your account to continue.</p>
 
-                        <div class="alert-danger" ng-show="authenticationFailed">
-                            {{ authenticationErrorMessage | translate }}
+                        <div class="alert-danger login-alert" role="alert" ng-show="authenticationFailed">
+                            <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+                            <span>{{ authenticationErrorMessage | translate }}</span>
                         </div>
 
-                        <form class="form">
+                        <form class="form login-fields">
 
-                            <div class="form-group">
-                                <label for="uid">{{ 'label.input.username' | translate | uppercase }}</label>
+                            <div class="ui-field">
+                                <label for="uid">{{ 'label.input.username' | translate }}</label>
                                 <input
                                     type="text"
                                     name="username"
                                     id="uid"
                                     class="form-control"
                                     ng-model="loginCredentials.username"
-                                    placeholder="{{ 'label.input.username' | translate | lowercase }}"
+                                    autocomplete="username"
                                     required
                                 />
                             </div>
 
-                            <div class="form-group">
-                                <label for="pwd">{{ 'label.input.password' | translate | uppercase }}</label>
-                                <input
-                                    type="password"
-                                    name="password"
-                                    id="pwd"
-                                    class="form-control"
-                                    ng-model="loginCredentials.password"
-                                    autocomplete="new-password"
-                                    placeholder="{{ 'label.input.password' | translate | lowercase }}"
-                                    required
-                                />
+                            <div class="ui-field">
+                                <label for="pwd">{{ 'label.input.password' | translate }}</label>
+                                <div class="login-pwd-wrap">
+                                    <input
+                                        type="password"
+                                        ng-attr-type="{{ loginShowPassword ? 'text' : 'password' }}"
+                                        name="password"
+                                        id="pwd"
+                                        class="form-control"
+                                        ng-model="loginCredentials.password"
+                                        autocomplete="new-password"
+                                        required
+                                    />
+                                    <button
+                                        type="button"
+                                        class="login-pwd-toggle"
+                                        ng-click="loginShowPassword = !loginShowPassword"
+                                        aria-controls="pwd"
+                                        aria-pressed="{{ loginShowPassword ? 'true' : 'false' }}"
+                                        aria-label="{{ (loginShowPassword ? 'label.button.hide.password' : 'label.button.show.password') | translate }}"
+                                        title="{{ (loginShowPassword ? 'label.button.hide.password' : 'label.button.show.password') | translate }}"
+                                    >
+                                        <i class="fa" ng-class="loginShowPassword ? 'fa-eye-slash' : 'fa-eye'" aria-hidden="true"></i>
+                                    </button>
+                                </div>
                             </div>
 
-                            <div class="form-group">
+                            <div class="login-actions">
                                 <button
                                     class="btn-loginprimary"
                                     type="submit"
@@ -147,10 +168,10 @@
                         <p class="panel-title">Two-factor auth.</p>
                         <p class="panel-sub">{{ 'label.otp.delivery.info' | translate }}</p>
 
-                        <form class="form">
+                        <form class="form login-fields">
 
                             <div class="form-group">
-                                <div class="radio-group">
+                                <div class="radio-group" role="radiogroup">
                                     <div
                                         ng-repeat="deliveryMethod in twoFactorDeliveryMethods"
                                         class="radio"
@@ -181,7 +202,7 @@
                                 </div>
                             </div>
 
-                            <div class="form-group">
+                            <div class="login-actions">
                                 <button
                                     class="btn-loginprimary"
                                     type="submit"
@@ -206,19 +227,20 @@
                         <p class="panel-title">Enter code.</p>
                         <p class="panel-sub">{{ 'label.otp.verify.info' | translate }}</p>
 
-                        <div class="alert-danger" ng-show="otpTokenError">
-                            {{ otpErrorMessage | translate }}
+                        <div class="alert-danger login-alert" role="alert" ng-show="otpTokenError">
+                            <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+                            <span>{{ otpErrorMessage | translate }}</span>
                         </div>
 
-                        <form class="form">
+                        <form class="form login-fields">
 
-                            <div class="form-group">
+                            <div class="ui-field">
                                 <label for="otpToken">{{ 'label.otp.token' | translate }}</label>
                                 <input
                                     type="text"
                                     id="otpToken"
                                     name="otpDeliveryMethods"
-                                    class="form-control"
+                                    class="form-control login-otp-input"
                                     ng-model="otpToken"
                                     inputmode="numeric"
                                     maxlength="8"
@@ -226,7 +248,7 @@
                                 />
                             </div>
 
-                            <div class="form-group">
+                            <div class="login-actions">
                                 <button
                                     class="btn-loginprimary"
                                     type="submit"
@@ -292,7 +314,7 @@
         <div id="mifos-reskin-ui-container">
             <div id="mifos-reskin-header-nav" ng-include="'views/_topnavbar.html'"></div>
 
-            <div id="mifos-reskin-body-container" style="background-color: #ebeff1">
+            <div id="mifos-reskin-body-container">
                 <!-- <nav id="mifos-reskin-side-nav"  ng-scrollbar>
                     <div class="left-nav">
                         <ul>

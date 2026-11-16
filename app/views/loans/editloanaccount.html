@@ -1,661 +1,734 @@
-<div class="content-container" ng-controller="EditLoanAccAppController">
+<div class="content-container ui-v2 nl-page" ng-controller="EditLoanAccAppController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.anchor.modifyloanapplication' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip" ng-show="groupName"><i class="fa fa-users"></i>
-				<a href="#/viewgroup/{{groupId}}">{{groupName}}</a>
-			</span>
-			<span class="ca-hero-chip" ng-show="clientName"><i class="fa fa-user"></i>
-				<a href="#/viewclient/{{clientId}}">{{clientName}}</a>
-			</span>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<!-- Page header -->
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<div class="ui-crumb">
+				<a href="#/groups" ng-show="groupName">{{'label.anchor.groups' | translate}}</a>
+				<span class="ui-crumb-sep" ng-show="groupName">/</span>
+				<a href="#/viewgroup/{{groupId}}" ng-show="groupName">{{groupName}}</a>
+				<span class="ui-crumb-sep" ng-show="groupName">/</span>
+				<a href="#/clients" ng-show="clientName && !groupName">{{'label.anchor.clients' | translate}}</a>
+				<span class="ui-crumb-sep" ng-show="clientName && !groupName">/</span>
+				<a href="#/viewclient/{{clientId}}" ng-show="clientName">{{clientName}}</a>
+				<span class="ui-crumb-sep" ng-show="clientName">/</span>
 				<a href="#/viewloanaccount/{{loanaccountinfo.id}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.anchor.modifyloanapplication' | translate}}</span>
+			</div>
+			<h1 class="ui-title">{{'label.anchor.modifyloanapplication' | translate}}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
+    <form name="editloanaccountform" novalidate="" rc-submit="submit()">
+        <div class="ui-card">
+        <fieldset>
+            <api-validate></api-validate>
+            <div class="ui-card-body">
 
-<form name="editloanaccountform" novalidate="" class="form-inline" rc-submit="submit()">
-<api-validate></api-validate>
-<fieldset>
-<table class="width100">
-    <tr>
-        <td class="width14">
-            <label>{{ 'label.input.product' | translate }}<span class="required">*</span>:&nbsp;</label>
-        </td>
-        <td class="width36 paddedbottom10">
-            <select id="productId" ng-model="formData.productId" class="form-control width170px"
-                    ng-options="product.id as product.name for product in loanaccountinfo.productOptions"
-                    value="{{product.id}}" ng-change="loanProductChange(formData.productId)"/>
-            <option style="display:none" value="">{{'label.selectloanproduct' | translate}}</option>
-            </select>
-        </td>
-        <td class="width14">
-            <label ng-show="formData.productId">{{ 'label.input.loanofficer' | translate }}:&nbsp;</label>
-        </td>
-        <td class="width36 paddedbottom10">
-            <select ng-show="formData.productId" id="loanOfficerId" ng-model="formData.loanOfficerId" class="form-control width170px"
-                    ng-options="loanOfficer.id as loanOfficer.displayName for loanOfficer in loanaccountinfo.loanOfficerOptions | orderBy:'displayName':reverse"
-                    value="{{loanOfficer.id}}">
-                <option value="">{{'label.selectloanofficer' | translate}}</option>
-            </select>
-        </td>
-    </tr>
-    <tr ng-show="formData.productId">
-        <td>
-            <label>{{ 'label.input.loanpurpose' | translate }}:&nbsp;</label>
-        </td>
-        <td class="paddedbottom10">
-            <select chosen="loanaccountinfo.loanPurposeOptions" id="loanPurposeId" ng-model="formData.loanPurposeId" class="form-control width170px"
-                    ng-options="loanPurpose.id as loanPurpose.name for loanPurpose in loanaccountinfo.loanPurposeOptions | orderBy:'name':reverse"
-                    value="{{loanPurpose.id}}">
-                <option value="">{{'label.selectpurpose' | translate}}</option>
-            </select>
-        </td>
-        <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.fundId == true"><label>{{ 'label.input.fund' | translate }}:&nbsp;</label></td>
-        <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.fundId == true">
-            <select id="fundId" ng-model="formData.fundId" class="form-control width170px"
-                    ng-options="fund.id as fund.name for fund in loanaccountinfo.fundOptions" value="{{fund.id}}">
-                <option value="">{{'label.selectfund' | translate}}</option>
-            </select>
-        </td>
-    </tr>
-    <tr ng-show="formData.productId">
-        <td>
-            <label>{{ 'label.input.submittedon' | translate }}<span class="required">*</span>:&nbsp;</label>
-        </td>
-        <td class="paddedbottom10">
-            <input id="submittedOnDate" sort type="text" datepicker-pop="dd MMMM yyyy" class="form-control"
-                   ng-model="formData.submittedOnDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
-        </td>
-        <td>
-            <label title="{{ 'label.input.expecteddisbursementon' | translate }}">{{ 'label.input.disbursementon' |
-                translate }}<span class="required">*</span>:&nbsp;</label>
-        </td>
-        <td class="paddedbottom10">
-            <input id="expectedDisbursementDate" type="text" datepicker-pop="dd MMMM yyyy" class="form-control"
-                   ng-model="formData.expectedDisbursementDate" is-open="opened1" min="minDate" 
-                   date-disabled="disabled(date, mode)" late-Validate/>
-        </td>
-    </tr>
-    <tr ng-show="formData.productId">
-        <td><label>{{ 'label.input.externalid' | translate }}</label></td>
-        <td class="paddedbottom10">
-            <input type="text" id="externalId" name="externalId" ng-model="formData.externalId" class="form-control"/>
-        </td>
-        <td></td>
-        <td></td>
-    </tr>
-</table>
-<div ng-hide="previewRepayment">
-    <div ng-show="loanaccountinfo">
-        <div ng-hide="loanaccountinfo.meeting == undefined">
-            <hr/>
-        </div>
-        <label ng-show="loanaccountinfo.calendarOptions"><i class="fa fa-calendar "></i>&nbsp;<strong>{{
-            'label.heading.meetingdetails' | translate }}</strong></label>
-        <table ng-show="loanaccountinfo.calendarOptions" class="width100">
-            <tr ng-repeat="calendar in loanaccountinfo.calendarOptions">
-                <td class="width14"><label>{{ 'label.heading.startdate' | translate }}:</label></td>
-                <td class="width36">{{calendar.startDate | DateFormat}}</td>
-                <td class="width14"><label>{{ 'label.heading.repeatson' | translate }}:</label></td>
-                <td class="width36">{{calendar.humanReadable}}</td>
-            </tr>
-            <tr ng-repeat="calendar in loanaccountinfo.calendarOptions">
-                <td align="center"><input type="checkbox" ng-model="formData.syncRepaymentsWithMeeting"
-                                          ng-change="syncRepaymentsWithMeetingchange()"></td>
-                <td><label>{{ 'label.input.syncrepaymentswithmeeting' | translate }}</label></td>
-                <td align="center"><input type="checkbox" ng-model="formData.syncDisbursementWithMeeting"
-                                          ng-change="syncDisbursementWithMeetingchange()"></td>
-                <td><label>{{ 'label.input.syncdisbursementdatewithmeeting' | translate }}</label></td>
-            </tr>
-        </table>
-        <div ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.linkAccountId == true">
-            <hr/>
-        </div>
-        <div ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.linkAccountId == true && response.uiDisplayConfigurations.loanAccount.isHiddenField.createStandingInstruction == true">
-        <label ng-show="loanaccountinfo"><strong>{{ 'label.heading.savingsLinkage' | translate }}</strong></label>
-        </div>
-        <table ng-show="loanaccountinfo" ng-hide="previewRepayment" class="width100">
-            <tr>
-                <td class="width19" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.linkAccountId == true">
-                    <label>{{ 'label.input.linksavings' | translate }}:</label>
-                </td>
-                <td class="width31 paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.linkAccountId == true">
-                    <select id="linkAccountId" ng-model="formData.linkAccountId"
-                            ng-options="savingaccount.id as savingaccount.productName for savingaccount in loanaccountinfo.accountLinkingOptions" class="form-control width170px"
-                            value="{{savingaccount.id}}">
-                        <option value="">{{'label.menu.selectone' | translate}}</option>
-                    </select>
-                </td>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.createStandingInstruction == true">
-                    <label>{{ 'label.input.createStandingInstruction' | translate }}:</label>
-                </td>
-                    <td class="width31" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.createStandingInstruction == true">
-                    <input id="createStandingInstruction" class="input-mini-small" type="checkbox"
-                           ng-model="formData.createStandingInstructionAtDisbursement"></label>
-                </td>
-            </tr>
-        </table>
-        <hr ng-show="loanaccountinfo"/>
-        <label><strong>{{ 'label.heading.terms' | translate }}</strong></label>
-        <table class="width100">
-            <tr>
-                <td class="width19"><label>{{ 'label.input.principal' | translate }}&nbsp;<span
-                        class="required">*</span>:</label></td>
-                <td class="width31 paddedbottom10">
-                    <input type="text" class="form-control" id="principal" name="principal" ng-model="formData.principal"
-                           number-format required late-Validate/>&nbsp;{{loanaccountinfo.currency.displaySymbol}}
-                    <form-validate valattributeform="editloanaccountform" valattribute="principal"/>
-                </td>
-                <td class="width14"><label>{{ 'label.input.loanterm' | translate }}&nbsp;<span class="required">*</span>:</label>
-                </td>
-                <td class="width36 paddedbottom10">
-                    <input id="loanTermFrequency" class="form-control" name="loanterm" type="text"
-                           ng-model="formData.loanTermFrequency" required late-Validate/>
-                    <select ng-disabled="response.uiDisplayConfigurations.loanAccount.isReadOnlyField.loanTermFrequencyType == true" id="loanTermFrequencyType" class="form-control" ng-model="formData.loanTermFrequencyType"
-                            ng-options="termFrequencyType.id as termFrequencyType.value for termFrequencyType in loanaccountinfo.termFrequencyTypeOptions"
-                            value="{{termFrequencyType.id}}"/>
-                    <form-validate valattributeform="editloanaccountform" valattribute="loanterm"/>
-                </td>
-            </tr>
-            <tr>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.numberOfRepayments == true"><label>{{ 'label.input.numofrepayments' | translate }}&nbsp;<span class="required">*</span></label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.numberOfRepayments == true">
-                    <input id="numberOfRepayments" class="form-control" name="numofrepayments" type="text"
-                           ng-model="formData.numberOfRepayments" required late-Validate/>&nbsp;
-                    <form-validate valattributeform="editloanaccountform" valattribute="numofrepayments"/>
-                </td>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.repaymentEvery == true"><label>{{ 'label.input.repaidevery' | translate }}&nbsp;<span class="required">*</span></label></td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.repaymentEvery == true">
-                    <input id="repaymentEvery" class="form-control" type="text" name="repaidevery"
-                           ng-model="formData.repaymentEvery" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.repaymentEvery" required late-Validate/>
-                    <select id="repaymentFrequencyType" class="form-control" ng-model="formData.repaymentFrequencyType"
-                            ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.repaymentEvery"
-                            ng-options="repaymentFrequencyType.id as repaymentFrequencyType.value for repaymentFrequencyType in loanaccountinfo.termFrequencyTypeOptions"
-                            value="{{repaymentFrequencyType.id}}"/>&nbsp;
-                    <select id="repaymentFrequencyNthDayType" class="form-control" ng-model="formData.repaymentFrequencyNthDayType" ng-options="repaymentFrequencyNthDayType.id as repaymentFrequencyNthDayType.value for repaymentFrequencyNthDayType in loanaccountinfo.repaymentFrequencyNthDayTypeOptions" ng-show="formData.repaymentFrequencyType == 2" value="{{repaymentFrequencyNthDayType.id}}">
-                    <option value="">{{'label.selecton' | translate}}</option>
-                    </select>&nbsp;
-                    <select id="repaymentFrequencyDayOfWeekType" class="form-control" ng-model="formData.repaymentFrequencyDayOfWeekType"
-                    ng-options="repaymentFrequencyDayOfWeekType.id as repaymentFrequencyDayOfWeekType.value for  repaymentFrequencyDayOfWeekType in loanaccountinfo.repaymentFrequencyDaysOfWeekTypeOptions" ng-show="formData.repaymentFrequencyType == 2" value="{{repaymentFrequencyDayOfWeekType.id}}">
-                    <option value="">{{'label.selectday' | translate}}</option>
-                    </select>&nbsp;
-                    <form-validate valattributeform="editloanaccountform" valattribute="repaidevery"/>
-                </td>
-            </tr>
-            <tr>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.repaymentsStartingFromDate == true"><label>{{ 'label.input.firstrepaymenton' | translate }}</label></td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.repaymentsStartingFromDate == true">
-                    <input id="repaymentsStartingFromDate" type="text" datepicker-pop="dd MMMM yyyy" class="form-control"
-                           ng-model="formData.repaymentsStartingFromDate" is-open="opened3" min="minDate"
-                           />
-                </td>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestChargedFromDate == true"><label class="control-label">{{ 'label.input.interestchargedfrom' | translate }}:</label></td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestChargedFromDate == true">
-                    <input id="interestChargedFromDate" type="text" datepicker-pop="dd MMMM yyyy" class="form-control"
-                           ng-model="formData.interestChargedFromDate" is-open="opened2" min="minDate"
-                           />
-                </td>
-            </tr>
+                <!-- Product, loan officer, purpose, fund, dates -->
+                <div class="ui-section">
+                    <div class="ui-grid">
+                        <div class="ui-field">
+                            <label for="productId">{{ 'label.input.product' | translate }}<span class="required">*</span></label>
+                            <select id="productId" ng-model="formData.productId" class="form-control"
+                                    ng-options="product.id as product.name for product in loanaccountinfo.productOptions"
+                                    value="{{product.id}}" ng-change="loanProductChange(formData.productId)">
+                                <option style="display:none" value="">{{'label.selectloanproduct' | translate}}</option>
+                            </select>
+                        </div>
+                        <div class="ui-field" ng-show="formData.productId">
+                            <label for="loanOfficerId">{{ 'label.input.loanofficer' | translate }}</label>
+                            <select ng-show="formData.productId" id="loanOfficerId" ng-model="formData.loanOfficerId" class="form-control"
+                                    ng-options="loanOfficer.id as loanOfficer.displayName for loanOfficer in loanaccountinfo.loanOfficerOptions | orderBy:'displayName':reverse"
+                                    value="{{loanOfficer.id}}">
+                                <option value="">{{'label.selectloanofficer' | translate}}</option>
+                            </select>
+                        </div>
+                    </div>
 
-            <tr ng-show="!loanaccountinfo.isLoanProductLinkedToFloatingRate">
-                <td><label>{{ 'label.input.nominalinterestrate' | translate }}&nbsp;<span
-                        class="required">*</span></label></td>
-                <td class="paddedbottom10">
-                    <input id="interestRatePerPeriod" class="form-control" type="text" name="nominalinterestrate"
-                           ng-model="formData.interestRatePerPeriod" ng-disabled="rateFlag"/>&nbsp;&nbsp;{{loanaccountinfo.interestRateFrequencyType.value}}
-                </td>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true"><label>{{ 'label.input.interestmethod' | translate }}</label></td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true">
-                     <select ng-change="formValue(formData.interestType)" id="interestType" ng-model="formData.interestType" class="form-control width170px"
-                            ng-options="interestType.id as interestType.value for interestType in loanaccountinfo.interestTypeOptions"
-                            value="{{interestType.id}}" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestType"/>
+                    <div class="ui-grid" ng-show="formData.productId">
+                        <div class="ui-field">
+                            <label for="loanPurposeId">{{ 'label.input.loanpurpose' | translate }}</label>
+                            <select chosen="loanaccountinfo.loanPurposeOptions" id="loanPurposeId" ng-model="formData.loanPurposeId" class="form-control"
+                                    ng-options="loanPurpose.id as loanPurpose.name for loanPurpose in loanaccountinfo.loanPurposeOptions | orderBy:'name':reverse"
+                                    value="{{loanPurpose.id}}">
+                                <option value="">{{'label.selectpurpose' | translate}}</option>
+                            </select>
+                        </div>
+                        <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.fundId == true">
+                            <label for="fundId">{{ 'label.input.fund' | translate }}</label>
+                            <select id="fundId" ng-model="formData.fundId" class="form-control"
+                                    ng-options="fund.id as fund.name for fund in loanaccountinfo.fundOptions" value="{{fund.id}}">
+                                <option value="">{{'label.selectfund' | translate}}</option>
+                            </select>
+                        </div>
+                    </div>
 
-                             <input data-ng-show="formData.interestType == 4" placeholder="Pay perinstallment" id="balloonpayment" class="form-control" type="text" name="balloonpayment" ng-model="formData.balloonPayment"/>
-                </td>
-                
-            </tr>
-            <tr ng-show="loanaccountinfo.isLoanProductLinkedToFloatingRate">
-                <td><label>{{ 'label.heading.floatinginterestratedifferential' | translate }}&nbsp;<span
-                        class="required">*</span></label></td>
-                <td class="paddedbottom10">
-                    <input id="interestratedifferential" class="form-control" type="text" name="interestratedifferential"
-                           ng-model="formData.interestRateDifferential" />
-                </td>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true"><label>{{ 'label.input.interestmethod' | translate }}</label></td>
-                <td class="width36 paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true">
-                    <select id="interestType" ng-model="formData.interestType"
-                            ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestType"
-                            ng-options="interestType.id as interestType.value for interestType in loanaccountinfo.interestTypeOptions" class="form-control width170px"
-                            value="{{interestType.id}}"/>
-                    <label>{{ 'label.input.isfloatingrate' | translate}}</label>
-                    <input id="isfloatingrate" class="input-mini-small" type="checkbox"
-                           ng-model="formData.isFloatingInterestRate"/>
-                </td>
-            </tr>
+                    <div class="ui-grid ui-grid-3" ng-show="formData.productId">
+                        <div class="ui-field">
+                            <label for="submittedOnDate">{{ 'label.input.submittedon' | translate }}<span class="required">*</span></label>
+                            <input id="submittedOnDate" sort type="text" datepicker-pop="dd MMMM yyyy" class="form-control"
+                                   ng-model="formData.submittedOnDate" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
+                        </div>
+                        <div class="ui-field">
+                            <label for="expectedDisbursementDate" title="{{ 'label.input.expecteddisbursementon' | translate }}">{{ 'label.input.disbursementon' |
+                                translate }}<span class="required">*</span></label>
+                            <input id="expectedDisbursementDate" type="text" datepicker-pop="dd MMMM yyyy" class="form-control"
+                                   ng-model="formData.expectedDisbursementDate" is-open="opened1" min="minDate"
+                                   date-disabled="disabled(date, mode)" late-Validate/>
+                        </div>
+                        <div class="ui-field" ng-show="formData.productId">
+                            <label for="externalId">{{ 'label.input.externalid' | translate }}</label>
+                            <input type="text" id="externalId" name="externalId" ng-model="formData.externalId" class="form-control"/>
+                        </div>
+                    </div>
+                </div>
 
-            <tr>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.amortizationType == true"><label>{{ 'label.input.amortization' | translate }}&nbsp;<span class="required">*</span>:</label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.amortizationType == true">
-                    <select id="amortizationType" ng-model="formData.amortizationType" class="form-control width170px"
-                            ng-options="amortizationType.id as amortizationType.value for amortizationType in loanaccountinfo.amortizationTypeOptions"
-                            value="{{amortizationType.id}}" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.amortizationType"/>
-                </td>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true"><label>{{ 'label.input.isequalamortization' | translate }}</label></td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true"> <input type="checkbox" ng-model="formData.isEqualAmortization" ng-true-value="true" ng-false-value="false">
-                </td>
-            </tr>
-            <tr ng-show="formData.amortizationType == 0">
-                <td class="form-group"  >
-                    <label class="control-label">{{ 'label.input.fixed.pricipal.percentage.per.installment' | translate }}
-                        <i class="fa fa-question-circle" uib-tooltip="{{'label.tooltip.fixed.pricipal.percentage.per.installment' | translate}}"
-                        tooltip-append-to-body="true"></i>
-                    </label>
-                </td>
-                <td>
-                    <input id="fixedPrincipalPercentagePerInstallment" type="text" name="fixedPrincipalPercentagePerInstallment" class="form-control"
-                            ng-model="formData.fixedPrincipalPercentagePerInstallment" late-validate number>
-                </td>
-            </tr>
-            <tr>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestCalculationPeriodType == true"><label>{{ 'label.input.interestcalculationperiod' | translate }}&nbsp;<span
-                        class="required">*</span></label></td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestCalculationPeriodType == true">
-                    <select id="interestCalculationPeriodType" ng-model="formData.interestCalculationPeriodType"
-                            ng-options="interestCalculationPeriodType.id as interestCalculationPeriodType.value for interestCalculationPeriodType in loanaccountinfo.interestCalculationPeriodTypeOptions" class="form-control width170px"
-                            value="{{interestCalculationPeriodType.id}}" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestCalculationPeriodType"/>
-                </td>
-                <td colspan="2" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestCalculationPeriodType == true || formData.interestCalculationPeriodType == 0"><label>{{ 'label.input.allowpartialperiodinterestcalcualtion' | translate }}&nbsp;</label>
-                    <label class="checkbox control-label">
-                        <input id="allowPartialPeriodInterestCalcualtion" type="checkbox"
-                               ng-model="formData.allowPartialPeriodInterestCalcualtion" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestCalculationPeriodType">
-                    </label>
-                </td>
-            </tr>
-            <tr>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.inArrearsTolerance == true"><label>{{ 'label.input.arearstolerance' | translate }}</label></td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.inArrearsTolerance == true">
-                    <input id="inArrearsTolerance" type="text" class="form-control"
-                           ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.inArrearsTolerance"
-                           ng-model="formData.inArrearsTolerance" number-format>&nbsp;{{loanaccountinfo.currency.displaySymbol}}
-                </td>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.graceOnInterestCharged == true"><label>{{ 'label.input.interestfreeperiod' | translate }}</label></td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.graceOnInterestCharged == true">
-                    <input id="graceOnInterestCharged" type="text" class="form-control" ng-model="formData.graceOnInterestCharged">
-                </td>
-            </tr>
-            <tr>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.transactionProcessingStrategyId == true"><label>{{ 'label.input.repaymentstrategy' | translate }}&nbsp;<span
-                        class="required">*</span></label></td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.transactionProcessingStrategyId == true">
-                    <select id="transactionProcessingStrategyId" ng-model="formData.transactionProcessingStrategyId" class="form-control width170px"
-                            ng-options="transactionProcessingStrategy.id as transactionProcessingStrategy.name for transactionProcessingStrategy in loanaccountinfo.transactionProcessingStrategyOptions"
-                            value="{{transactionProcessingStrategy.id}}" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.transactionProcessingStrategyId"/>
-                </td>
-                <td colspan=2 class="paddedbottom10">
-                    <label>{{ 'label.input.grace' | translate }}&nbsp;{{'label.input.onprincipalpayment' | translate}}</label>&nbsp;<input
-                            id="graceOnPrincipalPayment" class="input-mini-small" type="text"
-                            ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.graceOnPrincipalAndInterestPayment"
-                            ng-model="formData.graceOnPrincipalPayment">&nbsp;<label ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.graceOnInterestPayment == true">{{'label.input.oninterestpayment' |
-                        translate}}</label>&nbsp;<input ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.graceOnInterestPayment == true" id="graceOnInterestPayment" type="text" class="input-mini-small"
-                                                        ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.graceOnPrincipalAndInterestPayment"
-                                                        ng-model="formData.graceOnInterestPayment"></label>
-                </td>
-            </tr>
-            <tr>
-                <td colspan=2 class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.graceOnArrearsAgeing == true">
-                    <label>{{ 'label.input.grace' | translate }}&nbsp;{{'label.input.onduedate' | translate}}&nbsp;
-                        <input
-                            id="graceOnArrearsAgeing" class="input-mini-small" type="text"
-                            ng-model="formData.graceOnArrearsAgeing" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.graceOnArrearsAgeing"></label>
-                </td>
-            </tr>
-            <tr data-ng-show="loanaccountinfo.canDefineInstallmentAmount">
-                <td colspan=2>
-                    <label>{{ 'label.input.fixedemiamount' | translate }}:</label>&nbsp;
-                    <input id="fixedEmiAmount" type="text" ng-model="formData.fixedEmiAmount" class="form-control" number-format/>&nbsp;
-                </td>
-            </tr>
-            <tr ng-show="loanaccountinfo.canUseForTopup">
-                <td><label>{{ 'label.heading.isTopup' | translate }}</label></td>
-                <td class="paddedbottom10">
-                    <input type="checkbox" name="isTopup" ng-model="formData.isTopup"/>
-                </td>
-                <td ng-show="formData.isTopup == true"><label>{{ 'label.input.loanIdToClose' | translate }}</label></td>
-                <td class="width36 paddedbottom10" ng-show="formData.isTopup == true">
-                    <select id="loanIdToClose" ng-model="formData.loanIdToClose"
-                            ng-options="loanSummary.id as loanSummary.accountNo for loanSummary in loanaccountinfo.clientActiveLoanOptions" class="form-control width170px"
-                            value="{{loanSummary.id}}"/>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="4" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true"><hr></td>
-            </tr>
-            <tr ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                <td>
-                    <label class="control-label">{{ 'label.input.recalculateinterest' | translate }}</label>
-                </td>
-                <td class="paddedbottom10">
-                    <label class="control-label">{{ loanaccountinfo.isInterestRecalculationEnabled | YesOrNo }}</label>
-                </td>
-                <td data-ng-show="loanaccountinfo.isInterestRecalculationEnabled">
-                    <label>{{ 'label.input.daysinyears' | translate }}</label>
-                </td>
-                <td class="paddedbottom10">
-                    <label>{{ loanaccountinfo.daysInYearType.value}}</label>
-                </td>
-            </tr>
-            <tr data-ng-show="loanaccountinfo.isInterestRecalculationEnabled">
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label>{{ 'label.input.interest.recalculation.reschdule.strategy' | translate }}</label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label>{{ loanaccountinfo.interestRecalculationData.rescheduleStrategyType.value}}</label>
-                </td>
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label>{{ 'label.input.daysinmonth' | translate }}</label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label>{{ loanaccountinfo.daysInMonthType.value }}</label>
-                </td>
-            </tr>
-            <tr data-ng-show="loanaccountinfo.isInterestRecalculationEnabled">
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label class="control-label">{{ 'label.input.interest.recalculation.compounding.method' | translate }}</label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label>{{ loanaccountinfo.interestRecalculationData.interestRecalculationCompoundingType.value}}</label>
-                </td>
+                <div class="ui-section" ng-hide="previewRepayment">
+                    <div class="nl-stack" ng-show="loanaccountinfo">
 
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label class="control-label">{{ 'label.input.frequency.for.recalculte.outstanding.principal' |
-                        translate }}<span class="required">*</span></label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label>{{ loanaccountinfo.interestRecalculationData.recalculationRestFrequencyType.value}}</label>
-                </td>
-            </tr>
-            <tr data-ng-show="loanaccountinfo.isInterestRecalculationEnabled && loanaccountinfo.interestRecalculationData.recalculationRestFrequencyType.id != 1">
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label class="control-label">{{ 'label.input.frequenc.interval.for.recalculte.outstanding.principal' | translate }}</label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label>{{ loanaccountinfo.interestRecalculationData.recalculationRestFrequencyInterval}}</label>
-                </td>
+                        <!-- Meeting Details -->
+                        <div class="ui-section" ng-show="loanaccountinfo.calendarOptions">
+                            <div class="ui-section-head">
+                                <h4 class="ui-section-title"><i class="fa fa-calendar"></i> {{ 'label.heading.meetingdetails' | translate }}</h4>
+                            </div>
+                            <div class="ui-grid" ng-repeat="calendar in loanaccountinfo.calendarOptions">
+                                <div class="ui-field">
+                                    <label>{{ 'label.heading.startdate' | translate }}</label>
+                                    <p class="nl-static">{{calendar.startDate | DateFormat}}</p>
+                                </div>
+                                <div class="ui-field">
+                                    <label>{{ 'label.heading.repeatson' | translate }}</label>
+                                    <p class="nl-static">{{calendar.humanReadable}}</p>
+                                </div>
+                            </div>
+                            <div class="ui-grid" ng-repeat="calendar in loanaccountinfo.calendarOptions">
+                                <label class="ui-check">
+                                    <input type="checkbox" ng-model="formData.syncRepaymentsWithMeeting"
+                                           ng-change="syncRepaymentsWithMeetingchange()">
+                                    {{ 'label.input.syncrepaymentswithmeeting' | translate }}
+                                </label>
+                                <label class="ui-check">
+                                    <input type="checkbox" ng-model="formData.syncDisbursementWithMeeting"
+                                           ng-change="syncDisbursementWithMeetingchange()">
+                                    {{ 'label.input.syncdisbursementdatewithmeeting' | translate }}
+                                </label>
+                            </div>
+                        </div>
 
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label class="control-label">{{ 'label.input.frequenc.date.for.recalculte.outstanding.principal' |
-                        translate }}<span class="required">*</span></label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <input type="text" id="recalculationRestFrequencyDate" name="recalculationRestFrequencyDate" datepicker-pop="dd MMMM yyyy"
-                           ng-model="date.recalculationRestFrequencyDate" is-open="opened" min="'2000-01-01'" max="restrictDate" class="form-control"/>
-                </td>
-            </tr>
-            <tr data-ng-show="loanaccountinfo.isInterestRecalculationEnabled  && loanaccountinfo.interestRecalculationData.interestRecalculationCompoundingType.id != 0">
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label class="control-label">{{ 'label.input.frequency.for.compounding' |
-                        translate }}<span class="required">*</span></label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label>{{ loanaccountinfo.interestRecalculationData.recalculationCompoundingFrequencyType.value}}</label>
-                </td>
-            </tr>
-            <tr data-ng-show="loanaccountinfo.isInterestRecalculationEnabled && loanaccountinfo.interestRecalculationData.interestRecalculationCompoundingType.id != 0 && loanaccountinfo.interestRecalculationData.recalculationCompoundingFrequencyType.id != 1">
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label class="control-label">{{ 'label.input.frequenc.interval.for.compounding' | translate }}</label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label>{{ loanaccountinfo.interestRecalculationData.recalculationCompoundingFrequencyInterval}}</label>
-                </td>
+                        <!-- Savings Linkage -->
+                        <div class="ui-section" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.linkAccountId == true && response.uiDisplayConfigurations.loanAccount.isHiddenField.createStandingInstruction == true">
+                            <div class="ui-section-head" ng-show="loanaccountinfo">
+                                <h4 class="ui-section-title">{{ 'label.heading.savingsLinkage' | translate }}</h4>
+                            </div>
+                            <div class="ui-grid" ng-show="loanaccountinfo" ng-hide="previewRepayment">
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.linkAccountId == true">
+                                    <label for="linkAccountId">{{ 'label.input.linksavings' | translate }}</label>
+                                    <select id="linkAccountId" ng-model="formData.linkAccountId"
+                                            ng-options="savingaccount.id as savingaccount.productName for savingaccount in loanaccountinfo.accountLinkingOptions" class="form-control"
+                                            value="{{savingaccount.id}}">
+                                        <option value="">{{'label.menu.selectone' | translate}}</option>
+                                    </select>
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.createStandingInstruction == true">
+                                    <label>&nbsp;</label>
+                                    <label class="ui-check">
+                                        <input id="createStandingInstruction" type="checkbox"
+                                               ng-model="formData.createStandingInstructionAtDisbursement">
+                                        {{ 'label.input.createStandingInstruction' | translate }}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
 
-                <td ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <label class="control-label">{{ 'label.input.frequenc.date.for.compounding' |
-                        translate }}<span class="required">*</span></label>
-                </td>
-                <td class="paddedbottom10" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
-                    <input type="text" id="recalculationCompoundingFrequencyDate" name="recalculationCompoundingFrequencyDate" datepicker-pop="dd MMMM yyyy"
-                           ng-model="date.recalculationCompoundingFrequencyDate" is-open="opened" min="'2000-01-01'" max="restrictDate" class="form-control"/>
-                </td>
-            </tr>
-        </table>
-        <div ng-show="multiDisburseLoan">
-            <hr/>
-            <label><strong>{{ 'label.heading.tranchedetails' | translate }}</strong></label>
-            <table class="width100">
-                <tr>
-                    <td class="width14"><label>{{'label.input.outstandingloanbalance' | translate}}:</label></td>
-                    <td class="width36 paddedbottom10">
-                        <input id="maxOutstandingLoanBalance" type="text" class="form-control" ng-model="formData.maxOutstandingLoanBalance" number-format>&nbsp;
-                        <a title="{{ 'label.button.addtranch' | translate }}" ng-click="addTranches()"><i
-                                class="fa fa-plus "></i></a>
-                    </td>
-                </tr>
-            </table>
-            <table class="table width100" ng-show="formData.disbursementData.length>0">
-                <thead>
-                <tr class="graybg">
-                    <th>{{'label.input.expecteddisbursementon' | translate}}</th>
-                    <th>{{'label.input.principal' | translate}}</th>
-                    <th>&nbsp;</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr ng-repeat="disbursementDetail in formData.disbursementData">
-                    <td>
-                        <input id="disbursementDetail[{{$index}}].expectedDisbursementDate" type="text"
-                               datepicker-pop="dd MMMM yyyy" class="form-control"
-                               placeholder="{{'label.input.expecteddisbursementon' | translate}}"
-                               ng-model="disbursementDetail.expectedDisbursementDate" is-open="'openedtranche'+$index"
-                               min="minDate" />
-                    </td>
-                    <td>
-                        <input id="{{disbursementDetail[$index].principal}}" class="form-control" number-format type="text"
-                               ng-model="disbursementDetail.principal"
-                               placeholder="{{'label.input.principal' | translate}}">
-                    </td>
-                    <td><a ng-click="deleteTranches($index)"><i class="fa fa-times-circle fa-2x"></i></a></td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-        <hr/>
-        <!--Rate Module-->
-        <div ng-show="ratesEnabled">
-        <h3>{{ 'label.heading.rates' | translate }}</h3>
-        <hr>
-        <div class="form-group">
-            <div class="col-md-12">
-                <select id="currentRate" ng-model="currentRate" class="form-control"
-                        ng-options="rate as rate.name for rate in rateOptions"
-                        value="{{rate}}">
-                    <option class="displaynone" value="">{{'label.selectrate' | translate}}</option>
-                </select>
+                        <!-- Terms -->
+                        <div class="ui-section">
+                            <div class="ui-section-head">
+                                <h4 class="ui-section-title">{{ 'label.heading.terms' | translate }}</h4>
+                            </div>
+                            <div class="ui-grid ui-grid-3">
+                                <div class="ui-field">
+                                    <label for="principal">{{ 'label.input.principal' | translate }}<span class="required">*</span></label>
+                                    <div class="ui-affix">
+                                        <span class="ui-affix-prefix">{{loanaccountinfo.currency.displaySymbol}}</span>
+                                        <input type="text" class="form-control" id="principal" name="principal" ng-model="formData.principal"
+                                               number-format required late-Validate/>
+                                    </div>
+                                    <form-validate valattributeform="editloanaccountform" valattribute="principal"/>
+                                </div>
+                                <div class="ui-field">
+                                    <label for="loanTermFrequency">{{ 'label.input.loanterm' | translate }}<span class="required">*</span></label>
+                                    <div class="ui-input-group">
+                                        <input id="loanTermFrequency" class="form-control" name="loanterm" type="text"
+                                               ng-model="formData.loanTermFrequency" required late-Validate/>
+                                        <select ng-disabled="response.uiDisplayConfigurations.loanAccount.isReadOnlyField.loanTermFrequencyType == true" id="loanTermFrequencyType" class="form-control" ng-model="formData.loanTermFrequencyType"
+                                                ng-options="termFrequencyType.id as termFrequencyType.value for termFrequencyType in loanaccountinfo.termFrequencyTypeOptions"
+                                                value="{{termFrequencyType.id}}"></select>
+                                    </div>
+                                    <form-validate valattributeform="editloanaccountform" valattribute="loanterm"/>
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.numberOfRepayments == true">
+                                    <label for="numberOfRepayments">{{ 'label.input.numofrepayments' | translate }}<span class="required">*</span></label>
+                                    <input id="numberOfRepayments" class="form-control" name="numofrepayments" type="text"
+                                           ng-model="formData.numberOfRepayments" required late-Validate/>
+                                    <form-validate valattributeform="editloanaccountform" valattribute="numofrepayments"/>
+                                </div>
+                                <div class="ui-field ui-span-2" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.repaymentEvery == true">
+                                    <label for="repaymentEvery">{{ 'label.input.repaidevery' | translate }}<span class="required">*</span></label>
+                                    <div class="ui-input-group nl-wrap">
+                                        <input id="repaymentEvery" class="form-control nl-w-num" type="text" name="repaidevery"
+                                               ng-model="formData.repaymentEvery" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.repaymentEvery" required late-Validate/>
+                                        <select id="repaymentFrequencyType" class="form-control" ng-model="formData.repaymentFrequencyType"
+                                                ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.repaymentEvery"
+                                                ng-options="repaymentFrequencyType.id as repaymentFrequencyType.value for repaymentFrequencyType in loanaccountinfo.termFrequencyTypeOptions"
+                                                value="{{repaymentFrequencyType.id}}"></select>
+                                        <select id="repaymentFrequencyNthDayType" class="form-control" ng-model="formData.repaymentFrequencyNthDayType" ng-options="repaymentFrequencyNthDayType.id as repaymentFrequencyNthDayType.value for repaymentFrequencyNthDayType in loanaccountinfo.repaymentFrequencyNthDayTypeOptions" ng-show="formData.repaymentFrequencyType == 2" value="{{repaymentFrequencyNthDayType.id}}">
+                                            <option value="">{{'label.selecton' | translate}}</option>
+                                        </select>
+                                        <select id="repaymentFrequencyDayOfWeekType" class="form-control" ng-model="formData.repaymentFrequencyDayOfWeekType"
+                                                ng-options="repaymentFrequencyDayOfWeekType.id as repaymentFrequencyDayOfWeekType.value for  repaymentFrequencyDayOfWeekType in loanaccountinfo.repaymentFrequencyDaysOfWeekTypeOptions" ng-show="formData.repaymentFrequencyType == 2" value="{{repaymentFrequencyDayOfWeekType.id}}">
+                                            <option value="">{{'label.selectday' | translate}}</option>
+                                        </select>
+                                    </div>
+                                    <form-validate valattributeform="editloanaccountform" valattribute="repaidevery"/>
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.transactionProcessingStrategyId == true">
+                                    <label for="transactionProcessingStrategyId">{{ 'label.input.repaymentstrategy' | translate }}<span class="required">*</span></label>
+                                    <select id="transactionProcessingStrategyId" ng-model="formData.transactionProcessingStrategyId" class="form-control"
+                                            ng-options="transactionProcessingStrategy.id as transactionProcessingStrategy.name for transactionProcessingStrategy in loanaccountinfo.transactionProcessingStrategyOptions"
+                                            value="{{transactionProcessingStrategy.id}}" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.transactionProcessingStrategyId"></select>
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.repaymentsStartingFromDate == true">
+                                    <label for="repaymentsStartingFromDate">{{ 'label.input.firstrepaymenton' | translate }}</label>
+                                    <input id="repaymentsStartingFromDate" type="text" datepicker-pop="dd MMMM yyyy" class="form-control"
+                                           ng-model="formData.repaymentsStartingFromDate" is-open="opened3" min="minDate"
+                                           />
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestChargedFromDate == true">
+                                    <label for="interestChargedFromDate">{{ 'label.input.interestchargedfrom' | translate }}</label>
+                                    <input id="interestChargedFromDate" type="text" datepicker-pop="dd MMMM yyyy" class="form-control"
+                                           ng-model="formData.interestChargedFromDate" is-open="opened2" min="minDate"
+                                           />
+                                </div>
+                            </div>
+                        </div>
 
-                <button type="button" class="btn btn-primary"
-                        ng-click="rateSelected(currentRate)">{{ 'label.button.add' | translate }}
+                        <!-- Tranche Details -->
+                        <div class="ui-section" ng-show="multiDisburseLoan">
+                            <div class="ui-section-head">
+                                <h4 class="ui-section-title">{{ 'label.heading.tranchedetails' | translate }}</h4>
+                            </div>
+                            <div class="ui-grid">
+                                <div class="ui-field">
+                                    <label for="maxOutstandingLoanBalance">{{'label.input.outstandingloanbalance' | translate}}</label>
+                                    <div class="ui-input-group">
+                                        <div class="ui-affix">
+                                            <span class="ui-affix-prefix">{{loanaccountinfo.currency.displaySymbol}}</span>
+                                            <input id="maxOutstandingLoanBalance" type="text" class="form-control" ng-model="formData.maxOutstandingLoanBalance" number-format>
+                                        </div>
+                                        <a title="{{ 'label.button.addtranch' | translate }}" ng-click="addTranches()" class="btn btn-default">
+                                            <i class="fa fa-plus"></i>{{'label.button.addtranch' | translate}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="nl-rows" ng-show="formData.disbursementData.length>0">
+                                <div class="nl-row" ng-repeat="disbursementDetail in formData.disbursementData">
+                                    <div class="ui-field">
+                                        <label>{{'label.input.expecteddisbursementon' | translate}}</label>
+                                        <input id="disbursementDetail[{{$index}}].expectedDisbursementDate" type="text"
+                                               datepicker-pop="dd MMMM yyyy" class="form-control"
+                                               placeholder="{{'label.input.expecteddisbursementon' | translate}}"
+                                               ng-model="disbursementDetail.expectedDisbursementDate" is-open="'openedtranche'+$index"
+                                               min="minDate" />
+                                    </div>
+                                    <div class="ui-field">
+                                        <label>{{'label.input.principal' | translate}}</label>
+                                        <div class="ui-affix">
+                                            <span class="ui-affix-prefix">{{loanaccountinfo.currency.displaySymbol}}</span>
+                                            <input id="{{disbursementDetail[$index].principal}}" class="form-control" number-format type="text"
+                                                   ng-model="disbursementDetail.principal"
+                                                   placeholder="{{'label.input.principal' | translate}}">
+                                        </div>
+                                    </div>
+                                    <a ng-click="deleteTranches($index)" class="btn btn-ghost btn-icon nl-del"
+                                       title="{{'label.button.delete' | translate}}" aria-label="{{'label.button.delete' | translate}}">
+                                        <i class="fa fa-times-circle"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rates Module -->
+                        <div class="ui-section" ng-show="ratesEnabled">
+                            <div class="ui-section-head">
+                                <h4 class="ui-section-title">{{ 'label.heading.rates' | translate }}</h4>
+                            </div>
+                            <div class="ui-grid">
+                                <div class="ui-field">
+                                    <label for="currentRate">{{'label.selectrate' | translate}}</label>
+                                    <div class="ui-input-group">
+                                        <select id="currentRate" ng-model="currentRate" class="form-control"
+                                                ng-options="rate as rate.name for rate in rateOptions"
+                                                value="{{rate}}">
+                                            <option class="displaynone" value="">{{'label.selectrate' | translate}}</option>
+                                        </select>
+                                        <button type="button" class="btn btn-default"
+                                                ng-click="rateSelected(currentRate)">{{ 'label.button.add' | translate }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ui-table-wrap" ng-show="formData.rates.length > 0">
+                                <table class="table ui-table">
+                                    <thead>
+                                        <tr>
+                                            <th>{{'label.heading.name' | translate}}</th>
+                                            <th class="num">{{'label.heading.percentage' | translate}}</th>
+                                            <th class="nl-col-act">{{'label.heading.actions' | translate}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="rate in formData.rates">
+                                            <td>{{rate.name}}</td>
+                                            <td class="num">{{rate.percentage| number}}</td>
+                                            <td class="nl-col-act">
+                                                <a ng-click="deleteRate($index)" class="btn btn-ghost btn-icon btn-xs nl-del"
+                                                   title="{{'label.button.delete' | translate}}" aria-label="{{'label.button.delete' | translate}}"><i class="fa fa-times"></i></a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Options -->
+                        <div ng-init="showAdvanced=false" class="ui-section">
+                            <div class="nl-toggle-bar">
+                                <a ng-click="showAdvanced=!showAdvanced" class="btn btn-ghost btn-sm">
+                                    <i class="fa" ng-class="showAdvanced ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+                                    {{'label.heading.advancedoptions' | translate}}
+                                </a>
+                                <span class="ui-hint" ng-hide="showAdvanced">{{'label.hint.advancedoptions' | translate}}</span>
+                            </div>
+                            <div ng-show="showAdvanced" class="nl-stack">
+
+                                <!-- Grace Periods -->
+                                <div class="ui-section-head">
+                                    <h4 class="ui-section-title">{{ 'label.input.grace' | translate }}</h4>
+                                </div>
+                                <div class="ui-grid ui-grid-3">
+                                    <div class="ui-field">
+                                        <label for="graceOnPrincipalPayment">{{'label.input.onprincipalpayment' | translate}}</label>
+                                        <input id="graceOnPrincipalPayment" class="form-control" type="text"
+                                               ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.graceOnPrincipalAndInterestPayment"
+                                               ng-model="formData.graceOnPrincipalPayment">
+                                    </div>
+                                    <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.graceOnInterestPayment == true">
+                                        <label for="graceOnInterestPayment">{{'label.input.oninterestpayment' | translate}}</label>
+                                        <input ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.graceOnInterestPayment == true" id="graceOnInterestPayment" type="text" class="form-control"
+                                               ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.graceOnPrincipalAndInterestPayment"
+                                               ng-model="formData.graceOnInterestPayment">
+                                    </div>
+                                    <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.graceOnArrearsAgeing == true">
+                                        <label for="graceOnArrearsAgeing">{{'label.input.onduedate' | translate}}</label>
+                                        <input id="graceOnArrearsAgeing" class="form-control" type="text"
+                                               ng-model="formData.graceOnArrearsAgeing" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.graceOnArrearsAgeing">
+                                    </div>
+                                    <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.graceOnInterestCharged == true">
+                                        <label for="graceOnInterestCharged">{{ 'label.input.interestfreeperiod' | translate }}</label>
+                                        <input id="graceOnInterestCharged" type="text" class="form-control" ng-model="formData.graceOnInterestCharged">
+                                    </div>
+                                    <!-- Fixed EMI -->
+                                    <div class="ui-field" data-ng-show="loanaccountinfo.canDefineInstallmentAmount">
+                                        <label for="fixedEmiAmount">{{ 'label.input.fixedemiamount' | translate }}</label>
+                                        <div class="ui-affix">
+                                            <span class="ui-affix-prefix">{{loanaccountinfo.currency.displaySymbol}}</span>
+                                            <input id="fixedEmiAmount" type="text" ng-model="formData.fixedEmiAmount" class="form-control" number-format/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Top-up -->
+                                <div class="ui-grid" ng-show="loanaccountinfo.canUseForTopup">
+                                    <div class="ui-field">
+                                        <label>&nbsp;</label>
+                                        <label class="ui-check">
+                                            <input type="checkbox" name="isTopup" ng-model="formData.isTopup"/>
+                                            {{ 'label.heading.isTopup' | translate }}
+                                        </label>
+                                    </div>
+                                    <div class="ui-field" ng-show="formData.isTopup == true">
+                                        <label for="loanIdToClose">{{ 'label.input.loanIdToClose' | translate }}</label>
+                                        <select id="loanIdToClose" ng-model="formData.loanIdToClose"
+                                                ng-options="loanSummary.id as loanSummary.accountNo for loanSummary in loanaccountinfo.clientActiveLoanOptions" class="form-control"
+                                                value="{{loanSummary.id}}"></select>
+                                    </div>
+                                </div>
+
+                            </div><!-- /ng-show showAdvanced -->
+                        </div><!-- /advanced -->
+
+                        <!-- Interest -->
+                        <div class="ui-section">
+                            <div class="ui-section-head">
+                                <h4 class="ui-section-title">{{'label.heading.interest' | translate}}</h4>
+                            </div>
+
+                            <!-- Fixed rate -->
+                            <div class="ui-grid ui-grid-3" ng-show="!loanaccountinfo.isLoanProductLinkedToFloatingRate">
+                                <div class="ui-field">
+                                    <label for="interestRatePerPeriod">{{ 'label.input.nominalinterestrate' | translate }}<span class="required">*</span></label>
+                                    <div class="ui-input-group">
+                                        <input id="interestRatePerPeriod" class="form-control" type="text" name="nominalinterestrate"
+                                               ng-model="formData.interestRatePerPeriod" ng-disabled="rateFlag"/>
+                                        <span class="nl-unit">{{loanaccountinfo.interestRateFrequencyType.value}}</span>
+                                    </div>
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true">
+                                    <label for="interestType">{{ 'label.input.interestmethod' | translate }}</label>
+                                    <select ng-change="formValue(formData.interestType)" id="interestType" ng-model="formData.interestType" class="form-control"
+                                            ng-options="interestType.id as interestType.value for interestType in loanaccountinfo.interestTypeOptions"
+                                            value="{{interestType.id}}" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestType"></select>
+                                    <input data-ng-show="formData.interestType == 4" placeholder="Pay per installment" id="balloonpayment" class="form-control" type="text" name="balloonpayment" ng-model="formData.balloonPayment"/>
+                                </div>
+                            </div>
+
+                            <!-- Floating rate -->
+                            <div class="ui-grid ui-grid-3" ng-show="loanaccountinfo.isLoanProductLinkedToFloatingRate">
+                                <div class="ui-field">
+                                    <label for="interestratedifferential">{{ 'label.heading.floatinginterestratedifferential' | translate }}<span class="required">*</span></label>
+                                    <input id="interestratedifferential" class="form-control" type="text" name="interestratedifferential"
+                                           ng-model="formData.interestRateDifferential" />
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true">
+                                    <label>{{ 'label.input.interestmethod' | translate }}</label>
+                                    <select id="interestType" ng-model="formData.interestType"
+                                            ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestType"
+                                            ng-options="interestType.id as interestType.value for interestType in loanaccountinfo.interestTypeOptions" class="form-control"
+                                            value="{{interestType.id}}"></select>
+                                    <label class="ui-check">
+                                        <input id="isfloatingrate" type="checkbox"
+                                               ng-model="formData.isFloatingInterestRate"/>
+                                        {{ 'label.input.isfloatingrate' | translate}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Amortization -->
+                        <div class="ui-section">
+                            <div class="ui-section-head">
+                                <h4 class="ui-section-title">{{'label.heading.amortization' | translate}}</h4>
+                            </div>
+                            <div class="ui-grid ui-grid-3">
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.amortizationType == true">
+                                    <label for="amortizationType">{{ 'label.input.amortization' | translate }}<span class="required">*</span></label>
+                                    <select id="amortizationType" ng-model="formData.amortizationType" class="form-control"
+                                            ng-options="amortizationType.id as amortizationType.value for amortizationType in loanaccountinfo.amortizationTypeOptions"
+                                            value="{{amortizationType.id}}" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.amortizationType"></select>
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true">
+                                    <label>&nbsp;</label>
+                                    <label class="ui-check">
+                                        <input type="checkbox" ng-model="formData.isEqualAmortization" ng-true-value="true" ng-false-value="false">
+                                        {{ 'label.input.isequalamortization' | translate }}
+                                    </label>
+                                </div>
+                                <div class="ui-field" ng-show="formData.amortizationType == 0">
+                                    <label for="fixedPrincipalPercentagePerInstallment">{{ 'label.input.fixed.pricipal.percentage.per.installment' | translate }}
+                                        <i class="fa fa-question-circle" uib-tooltip="{{'label.tooltip.fixed.pricipal.percentage.per.installment' | translate}}"
+                                           tooltip-append-to-body="true"></i>
+                                    </label>
+                                    <input id="fixedPrincipalPercentagePerInstallment" type="text" name="fixedPrincipalPercentagePerInstallment" class="form-control"
+                                           ng-model="formData.fixedPrincipalPercentagePerInstallment" late-validate number>
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestCalculationPeriodType == true">
+                                    <label for="interestCalculationPeriodType">{{ 'label.input.interestcalculationperiod' | translate }}<span class="required">*</span></label>
+                                    <select id="interestCalculationPeriodType" ng-model="formData.interestCalculationPeriodType"
+                                            ng-options="interestCalculationPeriodType.id as interestCalculationPeriodType.value for interestCalculationPeriodType in loanaccountinfo.interestCalculationPeriodTypeOptions" class="form-control"
+                                            value="{{interestCalculationPeriodType.id}}" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestCalculationPeriodType"></select>
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestCalculationPeriodType == true || formData.interestCalculationPeriodType == 0">
+                                    <label>&nbsp;</label>
+                                    <label class="ui-check">
+                                        <input id="allowPartialPeriodInterestCalcualtion" type="checkbox"
+                                               ng-model="formData.allowPartialPeriodInterestCalcualtion" ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestCalculationPeriodType">
+                                        {{ 'label.input.allowpartialperiodinterestcalcualtion' | translate }}
+                                    </label>
+                                </div>
+                                <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.inArrearsTolerance == true">
+                                    <label for="inArrearsTolerance">{{ 'label.input.arearstolerance' | translate }}</label>
+                                    <div class="ui-affix">
+                                        <span class="ui-affix-prefix">{{loanaccountinfo.currency.displaySymbol}}</span>
+                                        <input id="inArrearsTolerance" type="text" class="form-control"
+                                               ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.inArrearsTolerance"
+                                               ng-model="formData.inArrearsTolerance" number-format>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interest Recalculation -->
+                        <div class="ui-section" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
+                            <div class="ui-section-head">
+                                <h4 class="ui-section-title">
+                                    {{ 'label.input.recalculateinterest' | translate }}
+                                    <span class="ui-pill ui-pill--info">{{ loanaccountinfo.isInterestRecalculationEnabled | YesOrNo }}</span>
+                                </h4>
+                            </div>
+                            <div class="ui-grid ui-grid-3">
+                                <div class="ui-field">
+                                    <label data-ng-show="loanaccountinfo.isInterestRecalculationEnabled">{{ 'label.input.daysinyears' | translate }}</label>
+                                    <p class="nl-static">{{ loanaccountinfo.daysInYearType.value}}</p>
+                                </div>
+                                <div class="ui-field" data-ng-show="loanaccountinfo.isInterestRecalculationEnabled">
+                                    <label>{{ 'label.input.interest.recalculation.reschdule.strategy' | translate }}</label>
+                                    <p class="nl-static">{{ loanaccountinfo.interestRecalculationData.rescheduleStrategyType.value}}</p>
+                                </div>
+                                <div class="ui-field" data-ng-show="loanaccountinfo.isInterestRecalculationEnabled">
+                                    <label>{{ 'label.input.daysinmonth' | translate }}</label>
+                                    <p class="nl-static">{{ loanaccountinfo.daysInMonthType.value }}</p>
+                                </div>
+                                <div class="ui-field" data-ng-show="loanaccountinfo.isInterestRecalculationEnabled">
+                                    <label>{{ 'label.input.interest.recalculation.compounding.method' | translate }}</label>
+                                    <p class="nl-static">{{ loanaccountinfo.interestRecalculationData.interestRecalculationCompoundingType.value}}</p>
+                                </div>
+                                <div class="ui-field" data-ng-show="loanaccountinfo.isInterestRecalculationEnabled">
+                                    <label>{{ 'label.input.frequency.for.recalculte.outstanding.principal' |
+                                        translate }}<span class="required">*</span></label>
+                                    <p class="nl-static">{{ loanaccountinfo.interestRecalculationData.recalculationRestFrequencyType.value}}</p>
+                                </div>
+                                <div class="ui-field" data-ng-show="loanaccountinfo.isInterestRecalculationEnabled && loanaccountinfo.interestRecalculationData.recalculationRestFrequencyType.id != 1">
+                                    <label>{{ 'label.input.frequenc.interval.for.recalculte.outstanding.principal' | translate }}</label>
+                                    <p class="nl-static">{{ loanaccountinfo.interestRecalculationData.recalculationRestFrequencyInterval}}</p>
+                                </div>
+                                <div class="ui-field" data-ng-show="loanaccountinfo.isInterestRecalculationEnabled && loanaccountinfo.interestRecalculationData.recalculationRestFrequencyType.id != 1">
+                                    <label for="recalculationRestFrequencyDate">{{ 'label.input.frequenc.date.for.recalculte.outstanding.principal' |
+                                        translate }}<span class="required">*</span></label>
+                                    <input type="text" id="recalculationRestFrequencyDate" name="recalculationRestFrequencyDate" datepicker-pop="dd MMMM yyyy"
+                                           ng-model="date.recalculationRestFrequencyDate" is-open="opened" min="'2000-01-01'" max="restrictDate" class="form-control"/>
+                                </div>
+                                <div class="ui-field" data-ng-show="loanaccountinfo.isInterestRecalculationEnabled  && loanaccountinfo.interestRecalculationData.interestRecalculationCompoundingType.id != 0">
+                                    <label>{{ 'label.input.frequency.for.compounding' |
+                                        translate }}<span class="required">*</span></label>
+                                    <p class="nl-static">{{ loanaccountinfo.interestRecalculationData.recalculationCompoundingFrequencyType.value}}</p>
+                                </div>
+                                <div class="ui-field" data-ng-show="loanaccountinfo.isInterestRecalculationEnabled && loanaccountinfo.interestRecalculationData.interestRecalculationCompoundingType.id != 0 && loanaccountinfo.interestRecalculationData.recalculationCompoundingFrequencyType.id != 1">
+                                    <label>{{ 'label.input.frequenc.interval.for.compounding' | translate }}</label>
+                                    <p class="nl-static">{{ loanaccountinfo.interestRecalculationData.recalculationCompoundingFrequencyInterval}}</p>
+                                </div>
+                                <div class="ui-field" data-ng-show="loanaccountinfo.isInterestRecalculationEnabled && loanaccountinfo.interestRecalculationData.interestRecalculationCompoundingType.id != 0 && loanaccountinfo.interestRecalculationData.recalculationCompoundingFrequencyType.id != 1">
+                                    <label for="recalculationCompoundingFrequencyDate">{{ 'label.input.frequenc.date.for.compounding' |
+                                        translate }}<span class="required">*</span></label>
+                                    <input type="text" id="recalculationCompoundingFrequencyDate" name="recalculationCompoundingFrequencyDate" datepicker-pop="dd MMMM yyyy"
+                                           ng-model="date.recalculationCompoundingFrequencyDate" is-open="opened" min="'2000-01-01'" max="restrictDate" class="form-control"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charges -->
+                        <div class="ui-section">
+                            <div class="ui-section-head">
+                                <h4 class="ui-section-title">{{ 'label.heading.charges' | translate }}</h4>
+                            </div>
+                            <div class="ui-grid">
+                                <div class="ui-field">
+                                    <label>{{'label.selectcharge' | translate}}</label>
+                                    <div class="ui-input-group">
+                                        <select ng-model="chargeFormData.chargeId" class="form-control"
+                                                ng-options="charge.id as (charge.name + ',' + charge.currency.displaySymbol) for charge in loanaccountinfo.chargeOptions|filter:loanaccountinfo.currency.code:strict"
+                                                value="{{charge.id}}">
+                                            <option value="">{{'label.selectcharge' | translate}}</option>
+                                        </select>
+                                        <a class="btn btn-default" ng-click="addCharge()">
+                                            <i class="fa fa-plus"></i>{{'label.button.add' | translate}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ui-table-wrap" ng-show="charges.length>0">
+                                <table class="table ui-table nl-input-table">
+                                    <thead>
+                                        <tr>
+                                            <th>{{'label.heading.name' | translate}}</th>
+                                            <th>{{'label.heading.type' | translate}}</th>
+                                            <th class="num">{{'label.heading.amount' | translate}}</th>
+                                            <th>{{'label.heading.collectedon' | translate}}</th>
+                                            <th>{{'label.heading.date' | translate}}</th>
+                                            <th class="nl-col-act">{{'label.heading.actions' | translate}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="charge in charges">
+                                            <td>{{charge.name}},{{charge.currency.displaySymbol}}</td>
+                                            <td>{{charge.chargeCalculationType.value}}</td>
+                                            <td class="num">
+                                                <input id="{{charges[$index].amount}}" class="form-control input-sm ui-num" number-format type="text" ng-model="charge.amountOrPercentage"
+                                                       placeholder="{{'label.input.amount' | translate}}">
+                                            </td>
+                                            <td>{{charge.chargeTimeType.value}}</td>
+                                            <td>
+                                                <input id="charges[{{$index}}].duedate" type="text" datepicker-pop="dd MMMM yyyy" class="form-control input-sm"
+                                                       placeholder="{{'label.input.duedate' | translate}}" ng-model="charge.dueDate"
+                                                       is-open="'openedch'+$index" min="minDate" />
+                                            </td>
+                                            <td class="nl-col-act">
+                                                <a ng-click="deleteCharge($index)" class="btn btn-ghost btn-icon btn-xs nl-del"
+                                                   title="{{'label.button.delete' | translate}}" aria-label="{{'label.button.delete' | translate}}">
+                                                    <i class="fa fa-times-circle"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Overdue Penalty Charges (info banner) -->
+                            <div class="ca-overdue-banner" ng-show="loanaccountinfo.overdueCharges.length>0">
+                                <div class="ca-overdue-banner-title">
+                                    <i class="fa fa-exclamation-triangle"></i> {{ 'label.heading.overduepenalitycharge' | translate }}
+                                </div>
+                                <div ng-repeat="charge in loanaccountinfo.overdueCharges" class="ca-overdue-item">
+                                    <span>{{charge.name}} ({{charge.currency.displaySymbol}})</span>
+                                    <span class="ca-overdue-meta">{{charge.chargeCalculationType.value}} &middot; {{charge.amount| number}} &middot; {{charge.chargeTimeType.value}}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Collaterals -->
+                        <div class="ui-section" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.collateralSection == true">
+                            <div class="ui-section-head">
+                                <h4 class="ui-section-title">{{ 'label.heading.collaterals' | translate }}</h4>
+                            </div>
+                            <div class="ui-grid ui-grid-3">
+                                <div class="ui-field">
+                                    <label>{{'label.heading.collaterals' | translate}}</label>
+                                    <select ng-model="collateralFormData.collateralId" ng-options="collateral.collateralId as collateral.name for collateral in collateralsData"
+                                            value="{{collateral.collateralId}}" class="form-control">
+                                    </select>
+                                </div>
+                                <div class="ui-field">
+                                    <label>{{'label.input.quantity' | translate}}</label>
+                                    <div class="ui-input-group">
+                                        <input class="form-control" type="text" ng-model="collateralFormData.quantity" placeholder="{{'label.input.quantity' | translate}}"
+                                               number-format ng-change="updateValues()">
+                                        <a class="btn btn-default" ng-click="addCollateral()">
+                                            <i class="fa fa-plus"></i>{{'label.button.add' | translate}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ui-table-wrap" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.collateralSection == true">
+                                <table class="table ui-table nl-input-table" ng-show="collaterals.length>0">
+                                    <thead>
+                                        <tr>
+                                            <th>{{'label.heading.id' | translate}}</th>
+                                            <th class="num">{{'label.heading.quantity' | translate}}</th>
+                                            <th class="nl-col-act"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr ng-repeat="collateral in collaterals">
+                                            <td>
+                                                <input type="text" class="form-control input-sm ui-readonly" ng-model="collateral.collateralId" readonly>
+                                            </td>
+                                            <td class="num">
+                                                <input id="{{collaterals[$index].quantity}}" type="text" class="form-control input-sm ui-readonly ui-num" ng-model="collateral.quantity" readonly>
+                                            </td>
+                                            <td class="nl-col-act">
+                                                <a ng-click="deleteCollateral($index)" class="btn btn-ghost btn-icon btn-xs nl-del"
+                                                   title="{{'label.button.delete' | translate}}" aria-label="{{'label.button.delete' | translate}}">
+                                                    <i class="fa fa-times-circle"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div><!-- /ng-show loanaccountinfo -->
+                </div><!-- /ng-hide previewRepayment -->
+
+                <!-- Repayment Schedule Preview -->
+                <div class="ui-section">
+                    <div class="nl-toggle-bar" ng-show="loanaccountinfo">
+                        <a ng-hide="previewRepayment" ng-click="previewRepayments()" class="btn btn-ghost btn-sm">
+                            <i class="fa fa-calendar-o"></i>{{'label.anchor.repaymentinfo' | translate}}
+                            <i class="fa fa-chevron-down"></i>
+                        </a>
+                        <a ng-show="previewRepayment" ng-click="previewRepayment=!previewRepayment" class="btn btn-ghost btn-sm">
+                            <i class="fa fa-chevron-up"></i>{{'label.anchor.backtoloaninfo' | translate}}
+                        </a>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="table ui-table" ng-show="previewRepayment">
+                            <thead>
+                                <tr>
+                                    <th colspan="3"></th>
+                                    <th colspan="3" class="nl-th-group">{{'label.heading.loanamountandbalance' | translate}}</th>
+                                    <th colspan="2" class="nl-th-group">{{'label.heading.totalcostofloan' | translate}}</th>
+                                    <th colspan="2"></th>
+                                </tr>
+                                <tr>
+                                    <th class="num">#</th>
+                                    <th>{{'label.heading.date' | translate}}</th>
+                                    <th class="num">{{'label.heading.days' | translate}}</th>
+                                    <th class="num">{{'label.heading.disbursement' | translate}}</th>
+                                    <th class="num">{{'label.heading.principaldue' | translate}}</th>
+                                    <th class="num">{{'label.heading.principalbalance' | translate}}</th>
+                                    <th class="num">{{'label.heading.interestdue' | translate}}</th>
+                                    <th class="num">{{'label.heading.fees' | translate}}</th>
+                                    <th class="num">{{'label.heading.penalty' | translate}}</th>
+                                    <th class="num">{{'label.heading.due' | translate}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="period in repaymentscheduleinfo.periods">
+                                    <td class="num">{{period.period}}</td>
+                                    <td>{{period.dueDate | DateFormat}}</td>
+                                    <td class="num">{{period.daysInPeriod}}</td>
+                                    <td class="num">{{period.principalDisbursed| number}}</td>
+                                    <td class="num">{{period.principalDue| number}}</td>
+                                    <td class="num">{{period.principalLoanBalanceOutstanding| number}}</td>
+                                    <td class="num">{{period.interestDue| number}}</td>
+                                    <td class="num">{{period.feeChargesDue| number}}</td>
+                                    <td class="num">{{period.penaltyChargesDue| number}}</td>
+                                    <td class="num">{{period.totalDueForPeriod| number}}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2">{{'label.heading.total' | translate}}</td>
+                                    <td class="num">{{repaymentscheduleinfo.loanTermInDays}}</td>
+                                    <td class="num">{{repaymentscheduleinfo.totalPrincipalDisbursed| number}}</td>
+                                    <td class="num">{{repaymentscheduleinfo.totalPrincipalExpected| number}}</td>
+                                    <td></td>
+                                    <td class="num">{{repaymentscheduleinfo.totalInterestCharged| number}}</td>
+                                    <td class="num">{{repaymentscheduleinfo.totalFeeChargesCharged| number}}</td>
+                                    <td class="num">{{repaymentscheduleinfo.totalPenaltyChargesCharged| number}}</td>
+                                    <td class="num">{{repaymentscheduleinfo.totalRepaymentExpected| number}}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+            </div><!-- /.ui-card-body -->
+
+            <!-- Actions -->
+            <div class="ui-form-foot ui-form-foot--sticky">
+                <button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+                <button id="save" type="submit" class="btn btn-primary" has-permission='UPDATE_LOAN' ng-show="loanaccountinfo">{{'label.button.save' |
+                    translate}}
                 </button>
             </div>
+        </fieldset>
         </div>
-        <div class="form-group col-md-12">
-            <table class="table width100">
-                <tr class="graybg">
-                    <th>{{'label.heading.name' | translate}}</th>
-                    <th>{{'label.heading.percentage' | translate}}</th>
-                    <th></th>
-                    <th>{{'label.heading.actions' | translate}}</th>
-
-                </tr>
-                <tr ng-repeat="rate in formData.rates">
-                    <td>{{rate.name}}</td>
-                    <td>{{rate.percentage| number}}</td>
-                    <td></td>
-                    <td><a ng-click="deleteRate($index)"><i class="fa fa-times icon-white"></i></a></td>
-                </tr>
-            </table>
-        </div>
-        <!-- End -->
-        </div>
-        <div class="col-md-12">
-        <label><strong>{{ 'label.heading.charges' | translate }}</strong></label>
-        <select ng-model="chargeFormData.chargeId" class="form-control width170px"
-                ng-options="charge.id as (charge.name + ',' + charge.currency.displaySymbol) for charge in loanaccountinfo.chargeOptions|filter:loanaccountinfo.currency.code:strict"
-                value="{{charge.id}}">
-            <option value="">{{'label.selectcharge' | translate}}</option>
-        </select>
-        <a ng-click="addCharge()"><i class="fa fa-plus "></i></a>
-        </div>
-        <table class="table" class="width100" ng-show="charges.length>0">
-            <tr class="graybg">
-                <th>{{'label.heading.name' | translate}}</th>
-                <th>{{'label.heading.type' | translate}}</th>
-                <th>{{'label.heading.amount' | translate}}</th>
-                <th>{{'label.heading.collectedon' | translate}}</th>
-                <th>{{'label.heading.date' | translate}}</th>
-                <th>{{'label.heading.actions' | translate}}</th>
-            </tr>
-            <tr ng-repeat="charge in charges">
-                <td>{{charge.name}},{{charge.currency.displaySymbol}}</td>
-                <td>{{charge.chargeCalculationType.value}}</td>
-                <td><input id="{{charges[$index].amount}}" class="form-control" number-format type="text" ng-model="charge.amountOrPercentage"
-                           placeholder="{{'label.input.amount' | translate}}"></td>
-                <td>{{charge.chargeTimeType.value}}</td>
-                <td>
-                    <input id="charges[{{$index}}].duedate" type="text" datepicker-pop="dd MMMM yyyy" class="form-control"
-                           placeholder="{{'label.input.duedate' | translate}}" ng-model="charge.dueDate"
-                           is-open="'openedch'+$index" min="minDate" />
-                </td>
-                <td><a ng-click="deleteCharge($index)"><i class="fa fa-times-circle fa-2x"></i></a></td>
-            </tr>
-        </table>
-        <div ng-show="loanaccountinfo.overdueCharges.length>0">
-            <label><strong>{{ 'label.heading.overduepenalitycharge' | translate }}</strong></label>
-            <table class="table" class="width100">
-                <tr class="graybg">
-                    <th>{{'label.heading.name' | translate}}</th>
-                    <th>{{'label.heading.type' | translate}}</th>
-                    <th>{{'label.heading.amount' | translate}}</th>
-                    <th>{{'label.heading.collectedon' | translate}}</th>
-                </tr>
-                <tr ng-repeat="charge in loanaccountinfo.overdueCharges">
-                    <td>{{charge.name}},{{charge.currency.displaySymbol}}</td>
-                    <td>{{charge.chargeCalculationType.value}}</td>
-                    <td>{{charge.amount| number}}</td>
-                    <td>{{charge.chargeTimeType.value}}</td>
-                </tr>
-            </table>
-        </div>
-        <div class="col-md-12 paddedtop" ng-hide = "response.uiDisplayConfigurations.loanAccount.isHiddenSection.collateralSection == true">
-            <label class="control-label col-sm-1">
-                <strong>{{ 'label.heading.collaterals' | translate }}</strong>
-            </label>
-            <select ng-model="collateralFormData.collateralId" ng-options="collateral.collateralId as collateral.name for collateral in collateralsData"
-                value="{{collateral.collateralId}}" class="form-control width170px col-sm-2">
-            </select>&nbsp;&nbsp;
-            <div class="col-sm-2">
-                <input class="form-control" type="text" ng-model="collateralFormData.quantity" placeholder="{{'label.input.quantity' | translate}}"
-                    number-format ng-change="updateValues()">
-            </div>
-            <div class="col-sm-1">
-                <a class="btn btn-primary" ng-click="addCollateral()" class="col-sm-1">&nbsp;
-                    <i class="fa fa-plus "></i>&nbsp;Add</a>
-            </div>
-        </div>
-        <div ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.collateralSection == true">
-            <table class="" class="width100" ng-show="collaterals.length>0">
-                <tr class="graybg">
-                    <th>{{'label.heading.id' | translate}}</th>
-                    <th>{{'label.heading.quantity' | translate}}</th>
-                </tr>
-                <tr ng-repeat="collateral in collaterals">
-                    <td>
-                        <input type="text" class="input-sm form-control" ng-model="collateral.collateralId" readonly>
-                    </td>
-                    <td>
-                        <input id="{{collaterals[$index].quantity}}" type="text" class="form-control" ng-model="collateral.quantity" readonly>
-                    </td>
-                    <td>
-                        <a ng-click="deleteCollateral($index)">
-                            <i class="fa fa-times-circle fa-2x"></i>
-                        </a>
-                    </td>
-                </tr>
-            </table>
-        </div>
-    </div>
-</div>
-<br>
-
-<div ng-show="loanaccountinfo">
-    <span><a ng-hide="previewRepayment" ng-click="previewRepayments()">{{'label.anchor.repaymentinfo' | translate}}<i
-            class="fa fa-circle-arrow-right"></i></a></span>
-    <span><a ng-show="previewRepayment" ng-click="previewRepayment=!previewRepayment"><i class="fa fa-circle-arrow-left">{{'label.anchor.backtoloaninfo'
-        | translate}}</i></a><br><br></span>
-</div>
-<div>
-    <table class="table width100" ng-show="previewRepayment">
-        <thead>
-        <th colspan="3" scope="col"></th>
-        <th colspan="3" scope="col">{{'label.heading.loanamountandbalance' | translate}}</th>
-        <th colspan="2" scope="col">{{'label.heading.totalcostofloan' | translate}}</th>
-        <th></th>
-        </thead>
-        <tbody>
-        <tr>
-            <td>#</td>
-            <td>{{'label.heading.date' | translate}}</td>
-            <td>{{'label.heading.days' | translate}}</td>
-            <td>{{'label.heading.disbursement' | translate}}</td>
-            <td>{{'label.heading.principaldue' | translate}}</td>
-            <td>{{'label.heading.principalbalance' | translate}}</td>
-            <td>{{'label.heading.interestdue' | translate}}</td>
-            <td>{{'label.heading.fees' | translate}}</td>
-            <td>{{'label.heading.penalty' | translate}}</td>
-            <td>{{'label.heading.due' | translate}}</td>
-        </tr>
-        <tr ng-repeat="period in repaymentscheduleinfo.periods">
-            <td>{{period.period}}</td>
-            <td>{{period.dueDate | DateFormat}}</td>
-            <td>{{period.daysInPeriod}}</td>
-            <td>{{period.principalDisbursed| number}}</td>
-            <td>{{period.principalDue| number}}</td>
-            <td>{{period.principalLoanBalanceOutstanding| number}}</td>
-            <td>{{period.interestDue| number}}</td>
-            <td>{{period.feeChargesDue| number}}</td>
-            <td>{{period.penaltyChargesDue| number}}</td>
-            <td>{{period.totalDueForPeriod| number}}</td>
-        </tr>
-        </tbody>
-        <tfoot class="ui-widget-header">
-        <tr>
-            <td colspan="2">{{'label.heading.total' | translate}}</td>
-            <td>{{repaymentscheduleinfo.loanTermInDays}}</td>
-            <td>{{repaymentscheduleinfo.totalPrincipalDisbursed| number}}</td>
-            <td>{{repaymentscheduleinfo.totalPrincipalExpected| number}}</td>
-            <td></td>
-            <td>{{repaymentscheduleinfo.totalInterestCharged| number}}</td>
-            <td>{{repaymentscheduleinfo.totalFeeChargesCharged| number}}</td>
-            <td>{{repaymentscheduleinfo.totalPenaltyChargesCharged| number}}</td>
-            <td>{{repaymentscheduleinfo.totalRepaymentExpected| number}}</td>
-        </tr>
-        </tfoot>
-    </table>
-</div>
-<div class="col-md-offset-6">
-    <button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
-    <button id="save" type="submit" class="btn btn-primary" has-permission='UPDATE_LOAN' ng-show="loanaccountinfo">{{'label.button.save' |
-        translate}}
-    </button>
-</div>
-</fieldset>
-</form>
-
-	</div><!-- /.ca-card -->
+    </form>
 
 </div>

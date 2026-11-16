@@ -1,194 +1,172 @@
-<div class="content-container">
+<div class="content-container ui-v2 lf-page" ng-controller="GuarantorController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.heading.createguarantor' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-file-text-o"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.createguarantor' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.createguarantor' | translate}}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
-		<form class="form-horizontal" name="guaratorform" novalidate="" ng-controller="GuarantorController" rc-submit="submit()">
-			<api-validate></api-validate>
+	<div class="ui-card">
+		<form name="guaratorform" novalidate="" rc-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
 
-			<div class="ca-section-heading" style="margin-top:0;">
-				<i class="fa fa-building-o"></i> {{ 'label.heading.assignment' | translate }}
-			</div>
-
-			<div class="form-group">
-				<label class="control-label col-sm-3">{{ 'label.input.existingclient' | translate }}</label>
-				<div class="col-sm-4" style="padding-top:7px;">
-					<input type="checkbox" data-ng-model="temp" data-ng-change="checkClient()">
-				</div>
-			</div>
-
-			<div class="form-group">
-				<label class="control-label col-sm-3">
-					{{'label.input.office' | translate}} <span ng-show="forceOffice == null" class="required">*</span>
-				</label>
-				<div class="col-sm-4">
-					<div ng-show="forceOffice == null">
-						<select id="officeId" ng-model="formData.officeId" class="form-control"
-								ng-options="office.id as office.name for office in offices" value="{{office.id}}"
-								ng-change="changeOffice(formData.officeId)"></select>
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{ 'label.heading.assignment' | translate }}</h4>
 					</div>
-					<div ng-show="forceOffice != null">
-						<p class="form-control-static">{{forceOffice.name}}</p>
-					</div>
-				</div>
-			</div>
-
-			<!-- Existing client branch -->
-			<div data-ng-switch on="temp">
-				<div data-ng-switch-when="true">
-					<div class="ca-section-heading">
-						<i class="fa fa-user"></i> {{ 'label.input.name' | translate }}
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.name' | translate }}<span class="required">*</span></label>
-						<div class="col-sm-4">
-							<input type="text" ng-model="clientData.available" class="form-control"
-								typeahead-editable="false"
-								uib-typeahead="client as ( client.id + ' '+ client.displayName ) for client in clientOptions($viewValue)"
-								typeahead-on-select="viewClient(clientData.available)"/>
-							<form-validate valattributeform="guaratorform" valattribute="clientname"/>
+					<div class="ui-grid">
+						<div class="ui-field ui-span-all">
+							<label class="ui-check"><input type="checkbox" data-ng-model="temp" data-ng-change="checkClient()"> {{ 'label.input.existingclient' | translate }}</label>
+						</div>
+						<div class="ui-field">
+							<label for="officeId">{{'label.input.office' | translate}} <span ng-show="forceOffice == null" class="required">*</span></label>
+							<div ng-show="forceOffice == null">
+								<select id="officeId" ng-model="formData.officeId" class="form-control"
+										ng-options="office.id as office.name for office in offices" value="{{office.id}}"
+										ng-change="changeOffice(formData.officeId)"></select>
+							</div>
+							<div ng-show="forceOffice != null">
+								<input type="text" class="form-control ui-readonly" value="{{forceOffice.name}}" readonly>
+							</div>
 						</div>
 					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.relationship' | translate }}</label>
-						<div class="col-sm-4">
-							<select id="relationship" ng-model="formData.relationship" class="form-control"
-									ng-options="type.id as type.name for type in template.allowedClientRelationshipTypes"
-									value="{{type.id}}">
+				</div>
+
+				<!-- Existing client / external guarantor branches -->
+				<div class="lf-switch" data-ng-switch on="temp">
+					<div class="ui-section" data-ng-switch-when="true">
+						<div class="ui-section-head">
+							<h4 class="ui-section-title">{{ 'label.input.name' | translate }}</h4>
+						</div>
+						<div class="ui-grid">
+							<div class="ui-field">
+								<label>{{ 'label.input.name' | translate }}<span class="required">*</span></label>
+								<input type="text" ng-model="clientData.available" class="form-control"
+									typeahead-editable="false"
+									uib-typeahead="client as ( client.id + ' '+ client.displayName ) for client in clientOptions($viewValue)"
+									typeahead-on-select="viewClient(clientData.available)"/>
+								<form-validate valattributeform="guaratorform" valattribute="clientname"/>
+							</div>
+							<div class="ui-field">
+								<label for="relationship">{{ 'label.input.relationship' | translate }}</label>
+								<select id="relationship" ng-model="formData.relationship" class="form-control"
+										ng-options="type.id as type.name for type in template.allowedClientRelationshipTypes"
+										value="{{type.id}}">
+									<option value="">{{'label.selectone' | translate}}</option>
+								</select>
+							</div>
+						</div>
+					</div>
+
+					<div class="ui-section" data-ng-switch-when="false">
+						<div class="ui-section-head">
+							<h4 class="ui-section-title">{{ 'label.heading.personaldetails' | translate }}</h4>
+						</div>
+						<div class="ui-grid">
+							<div class="ui-field">
+								<label for="relationshipType">{{ 'label.input.relationship' | translate }}</label>
+								<select id="relationshipType" ng-model="formData.relationshipType" class="form-control"
+										ng-options="type.id as type.name for type in template.allowedClientRelationshipTypes"
+										value="{{type.id}}">
+									<option value="">{{'label.selectone' | translate}}</option>
+								</select>
+							</div>
+							<div class="ui-field">
+								<label for="dob">{{ 'label.input.dob' | translate }}</label>
+								<input id="dob" type="text" datepicker-pop="dd MMMM yyyy" ng-model="date.first" class="form-control"
+									   is-open="opened" min="minDate" max="restrictDate"/>
+							</div>
+							<div class="ui-field">
+								<label for="firstname">{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
+								<input type="text" id="firstname" name="firstname" ng-model="formData.firstname" class="form-control" ng-required="!temp" late-Validate/>
+								<form-validate valattributeform="guaratorform" valattribute="firstname"/>
+							</div>
+							<div class="ui-field">
+								<label for="lastname">{{ 'label.input.lastname' | translate }}<span class="required">*</span></label>
+								<input id="lastname" type="text" name="lastname" ng-model="formData.lastname" class="form-control" ng-required="!temp" late-Validate/>
+								<form-validate valattributeform="guaratorform" valattribute="lastname"/>
+							</div>
+							<div class="ui-field ui-span-all">
+								<label for="addressline1">{{ 'label.input.address' | translate }}</label>
+								<div class="lf-stack">
+									<input id="addressline1" type="text" placeholder="Line 1" class="form-control" ng-model="formData.addressLine1">
+									<input id="addressline2" type="text" placeholder="Line 2" class="form-control" ng-model="formData.addressLine2">
+								</div>
+							</div>
+							<div class="ui-field">
+								<label for="city">{{ 'label.input.city' | translate }}</label>
+								<input id="city" type="text" class="form-control" ng-model="formData.city">
+							</div>
+							<div class="ui-field">
+								<label for="zip">{{ 'label.input.zip' | translate }}</label>
+								<input id="zip" type="text" class="form-control" ng-model="formData.zip">
+							</div>
+							<div class="ui-field">
+								<label for="mobile">{{ 'label.input.mobile' | translate }}</label>
+								<input id="mobile" type="text" class="form-control" ng-model="formData.mobile">
+							</div>
+							<div class="ui-field">
+								<label for="residence">{{ 'label.input.residence' | translate }}</label>
+								<input id="residence" type="text" class="form-control" ng-model="formData.residence">
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Client details preview (existing client selected) -->
+				<div class="ui-section" data-ng-show="clientview">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.clientdetails' | translate}}</h4>
+					</div>
+					<div class="ui-grid">
+						<div class="ui-field">
+							<label>{{'label.heading.name' | translate}}</label>
+							<input type="text" class="form-control ui-readonly" value="{{client.displayName}}" readonly>
+						</div>
+						<div class="ui-field">
+							<label>{{'label.heading.id' | translate}}</label>
+							<input type="text" class="form-control ui-readonly" value="{{client.id}}" readonly>
+						</div>
+						<div class="ui-field">
+							<label>{{'label.heading.office' | translate}}</label>
+							<input type="text" class="form-control ui-readonly" value="{{client.officeName}}" readonly>
+						</div>
+						<div class="ui-field">
+							<label>{{'label.heading.activationdate' | translate}}</label>
+							<input type="text" class="form-control ui-readonly" value="{{client.activationDate | DateFormat}}" readonly>
+						</div>
+						<div class="ui-field" data-ng-show="accounts">
+							<label for="savingsId">{{ 'label.input.account' | translate }}</label>
+							<select id="savingsId" ng-model="formData.savingsId" name="savingsId" class="form-control"
+									ng-options="savingsAccount.id as (savingsAccount.productName+' - '+savingsAccount.accountNo) for savingsAccount in accounts"
+									value="{{savingsAccount.id}}">
 								<option value="">{{'label.selectone' | translate}}</option>
 							</select>
+							<form-validate valattributeform="guaratorform" valattribute="savingsId"/>
 						</div>
-					</div>
-				</div>
-
-				<!-- External guarantor branch -->
-				<div data-ng-switch-when="false">
-					<div class="ca-section-heading">
-						<i class="fa fa-id-card-o"></i> {{ 'label.heading.personaldetails' | translate }}
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.relationship' | translate }}</label>
-						<div class="col-sm-4">
-							<select id="relationshipType" ng-model="formData.relationshipType" class="form-control"
-									ng-options="type.id as type.name for type in template.allowedClientRelationshipTypes"
-									value="{{type.id}}">
-								<option value="">{{'label.selectone' | translate}}</option>
-							</select>
-						</div>
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3" for="firstname">{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
-						<div class="col-sm-4">
-							<input type="text" id="firstname" name="firstname" ng-model="formData.firstname" class="form-control" ng-required="!temp" late-Validate/>
-							<form-validate valattributeform="guaratorform" valattribute="firstname"/>
-						</div>
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.lastname' | translate }}<span class="required">*</span></label>
-						<div class="col-sm-4">
-							<input id="lastname" type="text" name="lastname" ng-model="formData.lastname" class="form-control" ng-required="!temp" late-Validate/>
-							<form-validate valattributeform="guaratorform" valattribute="lastname"/>
-						</div>
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.dob' | translate }}</label>
-						<div class="col-sm-4">
-							<input id="dob" type="text" datepicker-pop="dd MMMM yyyy" ng-model="date.first" class="form-control"
-								   is-open="opened" min="minDate" max="restrictDate"/>
-						</div>
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.address' | translate }}</label>
-						<div class="col-sm-4">
-							<input id="addressline1" type="text" placeholder="Line 1" class="form-control" ng-model="formData.addressLine1">
-							<input id="addressline2" type="text" placeholder="Line 2" class="form-control" ng-model="formData.addressLine2" style="margin-top:6px;">
-						</div>
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.city' | translate }}</label>
-						<div class="col-sm-4">
-							<input id="city" type="text" class="form-control" ng-model="formData.city">
-						</div>
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.zip' | translate }}</label>
-						<div class="col-sm-4">
-							<input id="zip" type="text" class="form-control" ng-model="formData.zip">
-						</div>
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.mobile' | translate }}</label>
-						<div class="col-sm-4">
-							<input id="mobile" type="text" class="form-control" ng-model="formData.mobile">
-						</div>
-					</div>
-					<div class="form-group">
-						<label class="control-label col-sm-3">{{ 'label.input.residence' | translate }}</label>
-						<div class="col-sm-4">
-							<input id="residence" type="text" class="form-control" ng-model="formData.residence">
+						<div class="ui-field" data-ng-show="accounts">
+							<label for="amount">{{ 'label.input.amount' | translate }}</label>
+							<input id="amount" type="text" name="amount" ng-model="formData.amount" class="form-control" number-format
+								   ng-required="formData.savingsId" late-Validate/>
+							<form-validate valattributeform="guaratorform" valattribute="amount"/>
 						</div>
 					</div>
 				</div>
 			</div>
 
-			<!-- Client details preview (existing client selected) -->
-			<div data-ng-show="clientview">
-				<div class="ca-section-heading">
-					<i class="fa fa-user"></i> {{'label.heading.clientdetails' | translate}}
-				</div>
-				<div class="form-group">
-					<label class="control-label col-sm-3">{{'label.heading.name' | translate}}</label>
-					<div class="col-sm-4"><p class="form-control-static">{{client.displayName}}</p></div>
-				</div>
-				<div class="form-group">
-					<label class="control-label col-sm-3">{{'label.heading.id' | translate}}</label>
-					<div class="col-sm-4"><p class="form-control-static">{{client.id}}</p></div>
-				</div>
-				<div class="form-group">
-					<label class="control-label col-sm-3">{{'label.heading.office' | translate}}</label>
-					<div class="col-sm-4"><p class="form-control-static">{{client.officeName}}</p></div>
-				</div>
-				<div class="form-group">
-					<label class="control-label col-sm-3">{{'label.heading.activationdate' | translate}}</label>
-					<div class="col-sm-4"><p class="form-control-static">{{client.activationDate | DateFormat}}</p></div>
-				</div>
-				<div class="form-group" data-ng-show="accounts">
-					<label class="control-label col-sm-3" for="savingsId">{{ 'label.input.account' | translate }}</label>
-					<div class="col-sm-4">
-						<select id="savingsId" ng-model="formData.savingsId" name="savingsId" class="form-control"
-								ng-options="savingsAccount.id as (savingsAccount.productName+' - '+savingsAccount.accountNo) for savingsAccount in accounts"
-								value="{{savingsAccount.id}}">
-							<option value="">{{'label.selectone' | translate}}</option>
-						</select>
-						<form-validate valattributeform="guaratorform" valattribute="savingsId"/>
-					</div>
-				</div>
-				<div class="form-group" data-ng-show="accounts">
-					<label class="control-label col-sm-3" for="amount">{{ 'label.input.amount' | translate }}</label>
-					<div class="col-sm-4">
-						<input id="amount" type="text" name="amount" ng-model="formData.amount" class="form-control" number-format
-							   ng-required="formData.savingsId" late-Validate/>
-						<form-validate valattributeform="guaratorform" valattribute="amount"/>
-					</div>
-				</div>
+			<div class="ui-form-foot">
+				<a id="cancel" href="#/viewloanaccount/{{loanId}}" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+				<button id="save" type="submit" class="btn btn-primary" has-permission='CREATE_GUARANTOR'>{{ 'label.button.createguarantor' | translate }}</button>
 			</div>
-
-			<div class="ca-form-actions">
-				<a id="cancel" href="#/viewloanaccount/{{loanId}}" class="btn btn-default btn-sm">{{ 'label.button.cancel' | translate }}</a>
-				<button id="save" type="submit" class="btn btn-primary btn-sm" has-permission='CREATE_GUARANTOR'>{{ 'label.button.save' | translate }}</button>
-			</div>
-
 		</form>
-
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

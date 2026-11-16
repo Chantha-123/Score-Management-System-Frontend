@@ -7,7 +7,7 @@
             scope.formData = {};
             scope.date = {};
             scope.date.payDate = new Date();
-            scope.hideAccrualTransactions = false;
+            scope.hideAccrualTransactions = true;
             scope.isHideAccrualsCheckboxChecked = true;
             scope.loandetails = [];
 
@@ -171,6 +171,74 @@
                     scope.coBorrowers = data;
                 });
             }
+
+            // Page-header shortcuts: the main status action plus 1-2 secondary ones, taken from the Actions list
+            // (same button objects, so the header reuses their clickEvent name and permission).
+            var HEAD_ACTIONS = {
+                'Submitted and pending approval': {primary: 'button.approve', secondary: ['button.modifyapplication']},
+                'Approved': {primary: 'button.disburse', secondary: []},
+                'Active': {primary: 'button.makerepayment', secondary: ['button.chargefee', 'button.prepayment']},
+                'Overpaid': {primary: 'button.transferFunds', secondary: []},
+                'Closed (written off)': {primary: 'button.recoverypayment', secondary: []}
+            };
+            var findActionButton = function (buttons, name) {
+                var lists = [buttons.singlebuttons || [], buttons.options || []];
+                for (var l = 0; l < lists.length; l++) {
+                    for (var i = 0; i < lists[l].length; i++) {
+                        if (lists[l][i].name == name) {
+                            return lists[l][i];
+                        }
+                    }
+                }
+                return null;
+            };
+            var pickHeadActions = function (buttons, status) {
+                var result = {primary: [], secondary: []};
+                var config = HEAD_ACTIONS[status];
+                if (!buttons || !config) {
+                    return result;
+                }
+                var primary = findActionButton(buttons, config.primary);
+                if (primary) {
+                    result.primary.push(primary);
+                }
+                for (var i = 0; i < config.secondary.length; i++) {
+                    var secondary = findActionButton(buttons, config.secondary[i]);
+                    if (secondary) {
+                        result.secondary.push(secondary);
+                    }
+                }
+                return result;
+            };
+
+            // Flags schedule rows for the table (uiOverdue: due date passed and not complete; uiNext: first
+            // incomplete installment that is not overdue yet) and returns that next installment.
+            var markSchedulePeriods = function (schedule) {
+                var next = null;
+                if (!schedule || !schedule.periods) {
+                    return null;
+                }
+                var today = new Date();
+                today.setHours(0, 0, 0, 0);
+                for (var i = 0; i < schedule.periods.length; i++) {
+                    var period = schedule.periods[i];
+                    if (!period.period || !_.isArray(period.dueDate)) {
+                        continue; // disbursement rows carry no installment number
+                    }
+                    var done = period.complete === true || (period.complete == null && !period.totalOutstandingForPeriod);
+                    if (done) {
+                        continue;
+                    }
+                    var due = new Date(period.dueDate[0], period.dueDate[1] - 1, period.dueDate[2]);
+                    if (due < today) {
+                        period.uiOverdue = true;
+                    } else if (!next) {
+                        period.uiNext = true;
+                        next = period;
+                    }
+                }
+                return next;
+            };
 
             resourceFactory.LoanAccountResource.getLoanAccountDetails({loanId: routeParams.id, associations: 'all',exclude: 'guarantors,futureSchedule'}, function (data) {
                 scope.loandetails = data;
@@ -436,6 +504,9 @@
                     ]
                     };
                 }
+
+                scope.headActions = pickHeadActions(scope.buttons, data.status.value);
+                scope.nextDuePeriod = (data.status && data.status.active) ? markSchedulePeriods(data.repaymentSchedule) : null;
 
                 resourceFactory.standingInstructionTemplateResource.get({fromClientId: scope.loandetails.clientId,fromAccountType: 1,fromAccountId: routeParams.id},function (response) {
                     scope.standinginstruction = response;

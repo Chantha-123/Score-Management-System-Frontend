@@ -411,7 +411,8 @@ define(['Q', 'underscore', 'mifosX'], function (Q) {
             'TabsPersistenceDirective',
             'ScrollableDirective',
             'DecimalDirective',
-            'JasperReportViewerDirective'
+            'JasperReportViewerDirective',
+            'LoanSummaryStripDirective'
         ]
     };
 
