@@ -51,14 +51,19 @@
                 var visited = {};
                 visited[firstStep] = true;
                 return {
+                    // how this form was started: 'new' customer, or 'existing' customer (with that customer's id);
+                    // kept in the draft so a restored draft and startOver() follow the same path
+                    startMode: scope.mode,
+                    startClientId: scope.mode === 'existing' ? routeClientId : null,
                     stepKey: firstStep,
                     visited: visited,
                     client: {
                         officeId: null, staffId: null, legalFormId: 1,
-                        firstname: '', middlename: '', lastname: '', fullname: '',
-                        genderId: null, mobileNo: '', externalId: '', clientTypeId: null, clientClassificationId: null,
+                        firstname: '', lastname: '', firstnameKh: '', lastnameKh: '', fullname: '',
+                        genderId: null, educationId: null, maritalStatusId: null, mobileNo: '', externalId: '', clientTypeId: null, clientClassificationId: null,
                         dateOfBirth: null, activationDate: today,
-                        address: {}
+                        address: {},
+                        family: []
                     },
                     living: emptyGeo(),
                     birth: emptyGeo(),
@@ -81,14 +86,22 @@
             // ------------------------------------------------------------------ mode
             var routeClientId = routeParams.clientId ? parseInt(routeParams.clientId, 10) : null;
             scope.mode = (routeClientId || location.path() === '/onboarding/existing') ? 'existing' : null;
+            if (!scope.mode && location.search().start === 'new') {
+                // "switch to new customer" from an existing-customer form
+                scope.mode = 'new';
+            }
             if (!scope.mode) {
                 // a new-customer draft in progress skips the chooser
                 try {
-                    if (window.localStorage.getItem(DRAFT_KEY)) {
-                        scope.mode = 'new';
+                    var pending = window.localStorage.getItem(DRAFT_KEY);
+                    if (pending) {
+                        var pendingStart = angular.fromJson(pending).startMode;
+                        if (!pendingStart || pendingStart === 'new') {
+                            scope.mode = 'new';
+                        }
                     }
                 } catch (ignore) {
-                    // storage unavailable
+                    // storage unavailable or unreadable draft: show the chooser
                 }
             }
             scope.customer = {data: null, identifiers: [], loans: [], loading: false, error: null};
@@ -96,11 +109,12 @@
 
             scope.chooseMode = function (mode) {
                 if (mode === 'existing') {
-                    location.path('/onboarding/existing');
+                    location.path('/onboarding/existing').search({});
                     return;
                 }
                 scope.mode = 'new';
                 scope.ob = newState();
+                restoreDraft();   // coming back to "new customer" picks up the unfinished new-customer draft, if any
                 if (scope.opt.offices.length > 0 && !scope.ob.client.officeId) {
                     scope.ob.client.officeId = scope.opt.offices[0].id;
                     scope.changeOffice(scope.ob.client.officeId, true);
@@ -350,8 +364,16 @@
 
             scope.pickCustomer = function (item) {
                 if (item && item.id) {
-                    location.path('/onboarding/client/' + item.id);
+                    location.path('/onboarding/client/' + item.id).search({});
                 }
+            };
+
+            // switch between the two modes at any time; each mode keeps its own draft, so nothing is lost
+            scope.switchToExisting = function () {
+                location.path('/onboarding/existing').search({});
+            };
+            scope.switchToNew = function () {
+                location.path('/onboarding').search({start: 'new'});
             };
             scope.customerHasArrears = function () {
                 return _.some(scope.customer.loans, function (l) {
@@ -429,6 +451,16 @@
                 scope.onDistrictChange(geo, true);
                 scope.onCommuneChange(geo, true);
             }
+
+            // ------------------------------------------------------------------ family members (same fields as Create Client)
+            scope.addFamilyMember = function () {
+                scope.ob.client.family = scope.ob.client.family || [];
+                scope.ob.client.family.push({relationshipId: null, genderId: null, dateOfBirth: null, firstName: '', lastName: '',
+                    mobileNumber: '', occupation: '', income: null, isDependent: false});
+            };
+            scope.removeFamilyMember = function (index) {
+                scope.ob.client.family.splice(index, 1);
+            };
 
             // ------------------------------------------------------------------ identifiers
             scope.addIdentifier = function () {
@@ -627,14 +659,17 @@
                 };
                 if (c.legalFormId == 1) {
                     p.firstname = c.firstname;
-                    if (c.middlename) {
-                        p.middlename = c.middlename;
-                    }
                     p.lastname = c.lastname;
+                    if (c.firstnameKh) {
+                        p.firstnameKh = c.firstnameKh;
+                    }
+                    if (c.lastnameKh) {
+                        p.lastnameKh = c.lastnameKh;
+                    }
                 } else {
                     p.fullname = c.fullname;
                 }
-                _.each(['staffId', 'genderId', 'clientTypeId', 'clientClassificationId'], function (k) {
+                _.each(['staffId', 'genderId', 'educationId', 'maritalStatusId', 'clientTypeId', 'clientClassificationId'], function (k) {
                     if (c[k]) {
                         p[k] = c[k];
                     }
@@ -652,6 +687,26 @@
                 }
                 if (scope.ob.birth.villageId) {
                     p.birthVillageId = scope.ob.birth.villageId;
+                }
+                if (c.legalFormId == 1 && c.family && c.family.length > 0) {
+                    p.familyMembers = _.map(c.family, function (f) {
+                        var m = {relationshipId: f.relationshipId, firstName: f.firstName, locale: scope.optlang.code, dateFormat: scope.df};
+                        _.each(['genderId', 'lastName', 'mobileNumber', 'occupation'], function (k) {
+                            if (f[k]) {
+                                m[k] = f[k];
+                            }
+                        });
+                        if (f.income !== null && f.income !== undefined && f.income !== '') {
+                            m.income = f.income;
+                        }
+                        if (f.isDependent) {
+                            m.isDependent = true;
+                        }
+                        if (f.dateOfBirth) {
+                            m.dateOfBirth = fmt(f.dateOfBirth);
+                        }
+                        return m;
+                    });
                 }
                 if (scope.clientTemplate && scope.clientTemplate.isAddressEnabled) {
                     var a = angular.copy(c.address || {});
@@ -956,6 +1011,13 @@
                     if (c.dateOfBirth && (isFuture(c.dateOfBirth) || !isBefore(c.dateOfBirth, c.activationDate))) {
                         e.push('validation.msg.onboarding.dateofbirth.invalid');
                     }
+                    var badFamily = _.find(c.family || [], function (f) {
+                        return !f.relationshipId || !f.firstName || (f.income !== null && f.income !== undefined && f.income !== '' && f.income < 0)
+                            || (f.dateOfBirth && isFuture(f.dateOfBirth));
+                    });
+                    if (badFamily) {
+                        e.push('validation.msg.onboarding.family.incomplete');
+                    }
                 }
                 if (key === 'identifiers') {
                     var types = [];
@@ -1228,13 +1290,25 @@
                 });
             };
 
+            // Start over follows how the form was started (ob.startMode):
+            //   - existing customer: a fresh loan form for the same customer (customer data reloaded, e.g. the loan just made)
+            //   - new customer: back to the new/existing chooser, so the user can switch
             scope.startOver = function () {
-                clearDraft();
-                scope.ob = newState();
+                var startMode = scope.ob.startMode || scope.mode;
+                var startClientId = scope.ob.startClientId || routeClientId;
+                clearDraft();   // before the mode changes: the draft key depends on it
                 scope.files = {};
                 scope.loanTemplate = null;
                 scope.schedule = {data: null, payloadHash: null, loading: false, error: null};
                 scope.ui = {errors: [], submitting: false, draftRestored: false, result: null, uploads: [], open: {}};
+                if (startMode === 'existing' && startClientId) {
+                    scope.mode = 'existing';
+                    scope.ob = newState();
+                    loadCustomer(startClientId);
+                } else {
+                    scope.mode = null;
+                    scope.ob = newState();
+                }
                 if (scope.opt.offices.length > 0) {
                     scope.ob.client.officeId = scope.opt.offices[0].id;
                 }
@@ -1303,6 +1377,10 @@
                 }
                 try {
                     var draft = angular.fromJson(raw);
+                    if (draft.startMode && draft.startMode !== scope.mode) {
+                        // draft from the other mode: not for this form
+                        return;
+                    }
                     _.each(DATE_PATHS, function (path) {
                         var v = draft[path[0]] && draft[path[0]][path[1]];
                         if (v) {

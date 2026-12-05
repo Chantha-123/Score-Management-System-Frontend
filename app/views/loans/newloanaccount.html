@@ -66,7 +66,7 @@
                                     <select id="loanPurposeId"
                                         ng-model="formData.loanPurposeId"
                                         ng-change="loandetails.loanPurposeName = formValue(loanaccountinfo.loanPurposeOptions,formData.loanPurposeId,'id','name')"
-                                        ng-options="loanPurpose.id as loanPurpose.name for loanPurpose in loanaccountinfo.loanPurposeOptions | orderBy:'name':reverse"
+                                        ng-options="loanPurpose.id as (loanPurpose | codeValueLabel) for loanPurpose in loanaccountinfo.loanPurposeOptions | orderBy:'position'"
                                         class="form-control" value="{{loanPurpose.id}}">
                                         <option value="">{{'label.selectpurpose' | translate}}</option>
                                     </select>

@@ -27,10 +27,6 @@
 							<input type="text" id="firstName" name="firstName" ng-model="formData.firstName" class="form-control">
 						</div>
 
-						<div class="ui-field">
-							<label for="middleName">{{'label.input.middlename' | translate}}</label>
-							<input type="text" id="middleName" name="middleName" ng-model="formData.middleName" class="form-control">
-						</div>
 
 						<div class="ui-field">
 							<label for="lastName">{{'label.input.lastname' | translate}}</label>
@@ -40,17 +36,28 @@
 						<div class="ui-field">
 							<label for="dateofbirth">{{ 'label.input.dateofbirth' | translate }}</label>
 							<input id="dateofbirth" type="text" name="dateofbirth" datepicker-pop="dd MMMM yyyy"
-								   ng-model="date.dateOfBirth" is-open="opened1" max="restrictDate" class="form-control"/>
+								   ng-model="date.dateOfBirth" is-open="opened1" min="'1900-01-01'" max="today" class="form-control"/>
 						</div>
 
 						<div class="ui-field">
-							<label for="age">{{ 'label.input.age' | translate }}</label>
-							<input type="text" id="age" name="age" ng-model="formData.age" class="form-control">
+							<label>{{ 'label.input.age' | translate }}</label>
+							<input type="text" class="form-control" readonly tabindex="-1" value="{{date.dateOfBirth | ageFromDob}}"/>
 						</div>
+
 
 						<div class="ui-field">
 							<label for="mobileNumber">{{ 'label.input.mobileNumber' | translate }}</label>
 							<input type="text" id="mobileNumber" name="mobileNumber" ng-model="formData.mobileNumber" class="form-control">
+						</div>
+
+						<div class="ui-field">
+							<label for="occupation">{{ 'label.input.occupation' | translate }}</label>
+							<input type="text" id="occupation" name="occupation" ng-model="formData.occupation" class="form-control" maxlength="100">
+						</div>
+
+						<div class="ui-field">
+							<label for="income">{{ 'label.input.monthlyincome' | translate }}</label>
+							<input type="number" min="0" step="any" id="income" name="income" ng-model="formData.income" class="form-control">
 						</div>
 					</div>
 				</div>
@@ -77,26 +84,8 @@
 							</select>
 						</div>
 
-						<div class="ui-field">
-							<label for="maritalStatusId">{{ 'label.input.maritalstatus' | translate }}</label>
-							<select id="maritalStatusId" ng-model="formData.maritalStatusId" class="form-control"
-									ng-options="maritalStatusIdOption.id as maritalStatusIdOption.name for maritalStatusIdOption in maritalStatusIdOptions track by maritalStatusIdOption.id"
-									value="formData.maritalStatusId">
-							</select>
-						</div>
 
-						<div class="ui-field">
-							<label for="professionIdOption">{{ 'label.input.profession' | translate }}</label>
-							<select id="professionIdOption" ng-model="formData.professionId" class="form-control"
-									ng-options="professionIdOption.id as professionIdOption.name for professionIdOption in professionIdOptions track by professionIdOption.id"
-									value="formData.professionId">
-							</select>
-						</div>
 
-						<div class="ui-field">
-							<label for="qualification">{{ 'label.input.qualification' | translate }}</label>
-							<input type="text" id="qualification" name="qualification" ng-model="formData.qualification" class="form-control">
-						</div>
 
 						<div class="ui-field">
 							<label aria-hidden="true">&nbsp;</label>

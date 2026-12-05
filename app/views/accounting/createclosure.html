@@ -1,54 +1,65 @@
-<div class="content-container" ng-controller="AccountingClosureController">
+<div class="ui-v2 content-container acl-page" ng-controller="AccountingClosureController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{ 'label.heading.createclosure' | translate }}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-book"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/accounting">{{'label.anchor.accounting' | translate}}</a>
-			</span>
-			<span class="ca-hero-chip"><i class="fa fa-lock"></i>
-				<a href="#/accounts_closure">{{'label.anchor.accountsclosure' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<a href="#/accounts_closure">{{'label.heading.accountingclosures' | translate}}</a>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.createclosure' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.createclosure' | translate}}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-lock"></i> {{ 'label.heading.createclosure' | translate }}
-		</div>
-		<form name="createclosureform" novalidate="" class="form-horizontal" ng-submit="submit()">
-			<api-validate></api-validate>
-			<div class="form-group">
-				<label class="control-label col-sm-3">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
-				<div class="col-sm-4">
-					<select chosen="offices" id="officeId" ng-model="formData.officeId" class="form-control"
-						ng-options="office.id as office.name for office in offices" name="officeId" value="{{office.id}}"
-						ng-change="updateLastClosed(formData.officeId)" required="required">
-						<option class="displaynone" value="">{{'label.selectoffice' | translate}}</option>
-					</select>
-					<form-validate valattributeform="createclosureform" valattribute="officeId"/>
-					<span class="help-block" ng-show="lastClosed">{{ 'label.input.previouslyclosedon' | translate }} - {{lastClosed | DateFormat}}</span>
+	<div class="ui-card">
+		<form name="createclosureform" novalidate="" ng-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
+
+				<div class="alert alert-warning ui-callout ui-callout--warning" role="note">
+					<i class="fa fa-exclamation-triangle"></i>
+					<div class="ui-callout-body">
+						<strong class="ui-callout-title">{{'label.heading.closure.warning.title' | translate}}</strong>
+						<p class="ui-callout-text">{{'label.heading.closure.warning.text' | translate}}</p>
+					</div>
+				</div>
+
+				<div class="ui-section">
+					<div class="ui-grid">
+						<div class="ui-field">
+							<label for="officeId">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
+							<select chosen="offices" id="officeId" ng-model="formData.officeId" class="form-control"
+								ng-options="office.id as office.name for office in offices" name="officeId" value="{{office.id}}"
+								ng-change="updateLastClosed(formData.officeId)" required="required">
+								<option class="displaynone" value="">{{'label.selectoffice' | translate}}</option>
+							</select>
+							<form-validate valattributeform="createclosureform" valattribute="officeId"></form-validate>
+							<p class="ui-hint" ng-show="lastClosed">
+								<i class="fa fa-history"></i> {{ 'label.input.previouslyclosedon' | translate }} - <strong>{{lastClosed | DateFormat}}</strong>
+							</p>
+						</div>
+						<div class="ui-field">
+							<label for="closingDate">{{ 'label.input.closingdate' | translate }}<span class="required">*</span></label>
+							<input class="form-control" id="closingDate" type="text" datepicker-pop="dd MMMM yyyy" ng-model="first.date"
+								is-open="opened" min="'2000-01-01'" max="restrictDate"/>
+						</div>
+						<div class="ui-field ui-span-all">
+							<label for="comments">{{ 'label.input.comments' | translate }}</label>
+							<textarea id="comments" rows="2" ng-model="formData.comments" class="form-control"></textarea>
+						</div>
+					</div>
 				</div>
 			</div>
-			<div class="form-group">
-				<label class="control-label col-sm-3">{{ 'label.input.closingdate' | translate }}<span class="required">*</span></label>
-				<div class="col-sm-4">
-					<input class="form-control" id="closingDate" type="text" datepicker-pop="dd MMMM yyyy" ng-model="first.date"
-						is-open="opened" min="'2000-01-01'" max="restrictDate"/>
-				</div>
-			</div>
-			<div class="form-group">
-				<label class="control-label col-sm-3">{{ 'label.input.comments' | translate }}</label>
-				<div class="col-sm-4">
-					<textarea rows="2" ng-model="formData.comments" class="form-control"></textarea>
-				</div>
-			</div>
-			<div class="ca-form-actions">
-				<a id="cancel" href="#/accounts_closure" class="btn btn-default btn-sm">{{ 'label.button.cancel' | translate }}</a>
-				<button id="save" type="submit" class="btn btn-primary btn-sm" has-permission='CREATE_GLCLOSURE'>{{ 'label.button.save' | translate }}</button>
+
+			<div class="ui-form-foot">
+				<a id="cancel" href="#/accounts_closure" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+				<button id="save" type="submit" class="btn btn-primary" has-permission='CREATE_GLCLOSURE'>
+					<i class="fa fa-lock"></i> {{ 'label.button.save' | translate }}
+				</button>
 			</div>
 		</form>
-	</div><!-- /.ca-card -->
+	</div>
 
 </div>

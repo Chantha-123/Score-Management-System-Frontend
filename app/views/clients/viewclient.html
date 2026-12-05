@@ -194,7 +194,7 @@
 			   has-permission='{{button.taskPermissionName}}' ng-repeat="button in buttonsArray.singlebuttons" ng-if="!button.inMore">
 				<i class="{{button.icon}}"></i> {{button.name | translate}}
 			</a>
-			<a href="#/onboarding/client/{{client.id}}" class="btn btn-default"
+			<a href="#/onboarding/client/{{client.id}}" class="btn btn-primary"
 			   data-ng-show="client.active" has-permission='CREATE_LOAN'>
 				<i class="fa fa-magic"></i> {{"label.button.onboarding.newloanwizard" | translate}}
 			</a>
@@ -892,6 +892,10 @@
 								<div class="vc-info-label">{{ 'label.input.isStaff' | translate }}</div>
 								<div class="vc-info-value">{{client.isStaff}}</div>
 							</div>
+							<div class="vc-info-row" data-ng-show="client.firstnameKh || client.lastnameKh">
+								<div class="vc-info-label">{{ 'label.input.namekh' | translate }}</div>
+								<div class="vc-info-value" lang="km">{{client.lastnameKh}} {{client.firstnameKh}}</div>
+							</div>
 							<div class="vc-info-row" data-ng-show="client.mobileNo">
 								<div class="vc-info-label">{{ 'label.input.mobilenumber' | translate }}</div>
 								<div class="vc-info-value">{{client.mobileNo}}</div>
@@ -900,17 +904,29 @@
 								<div class="vc-info-label">{{ 'label.input.gender' | translate }}</div>
 								<div class="vc-info-value">{{client.gender.name}}</div>
 							</div>
+							<div class="vc-info-row" data-ng-show="client.education.name">
+								<div class="vc-info-label">{{ 'label.input.education' | translate }}</div>
+								<div class="vc-info-value">{{client.education | codeValueLabel}}</div>
+							</div>
+							<div class="vc-info-row" data-ng-show="client.maritalStatus.name">
+								<div class="vc-info-label">{{ 'label.input.maritalstatus' | translate }}</div>
+								<div class="vc-info-value">{{client.maritalStatus | codeValueLabel}}</div>
+							</div>
 							<div class="vc-info-row" data-ng-show="client.clientType.name">
-								<div class="vc-info-label">{{ 'label.input.clienttype' | translate }}</div>
-								<div class="vc-info-value">{{client.clientType.name}}</div>
+								<div class="vc-info-label">{{ 'label.input.businesstype' | translate }}</div>
+								<div class="vc-info-value">{{client.clientType | codeValueLabel}}</div>
 							</div>
 							<div class="vc-info-row" data-ng-show="client.clientClassification.name">
-								<div class="vc-info-label">{{ 'label.input.clientclassification' | translate }}</div>
-								<div class="vc-info-value">{{client.clientClassification.name}}</div>
+								<div class="vc-info-label">{{ 'label.input.subbusinesstype' | translate }}</div>
+								<div class="vc-info-value">{{client.clientClassification | codeValueLabel}}</div>
 							</div>
 							<div class="vc-info-row" data-ng-show="client.dateOfBirth">
 								<div class="vc-info-label">{{ 'label.input.dateofbirth' | translate }}</div>
 								<div class="vc-info-value">{{client.dateOfBirth | DateFormat}}</div>
+							</div>
+							<div class="vc-info-row" data-ng-show="client.dateOfBirth">
+								<div class="vc-info-label">{{ 'label.input.age' | translate }}</div>
+								<div class="vc-info-value">{{client.dateOfBirth | ageFromDob}}</div>
 							</div>
 							<div class="vc-info-row" data-ng-show="client.status.value=='Closed'">
 								<div class="vc-info-label">{{ 'label.heading.closedate' | translate }}</div>
@@ -999,7 +1015,7 @@
 				<div class="ui-card" ng-repeat="family in families">
 					<div class="ui-card-head">
 						<h3 class="ui-card-title">
-							{{family.firstName}} {{family.middleName}} {{family.lastName}}
+							{{family.firstName}} {{family.lastName}}
 							<span class="ui-pill ui-pill--info">{{family.relationship}}</span>
 						</h3>
 						<span class="vc-card-actions">
@@ -1009,13 +1025,12 @@
 					</div>
 					<div class="ui-card-body">
 						<div class="ui-grid ui-grid-3 vc-fields">
-							<div class="vc-field"><span class="vc-field-label">{{'label.input.age' | translate}}</span><span class="vc-field-value">{{family.age}}</span></div>
 							<div class="vc-field"><span class="vc-field-label">{{'label.input.gender' | translate}}</span><span class="vc-field-value">{{family.gender}}</span></div>
 							<div class="vc-field"><span class="vc-field-label">{{'label.input.dateofbirth' | translate}}</span><span class="vc-field-value">{{family.dateOfBirth | DateFormat}}</span></div>
+							<div class="vc-field"><span class="vc-field-label">{{'label.input.age' | translate}}</span><span class="vc-field-value">{{family.dateOfBirth | ageFromDob}}</span></div>
 							<div class="vc-field"><span class="vc-field-label">{{'label.input.mobileNumber' | translate}}</span><span class="vc-field-value">{{family.mobileNumber}}</span></div>
-							<div class="vc-field"><span class="vc-field-label">{{'label.input.maritalstatus' | translate}}</span><span class="vc-field-value">{{family.maritalStatus}}</span></div>
-							<div class="vc-field"><span class="vc-field-label">{{'label.input.profession' | translate}}</span><span class="vc-field-value">{{family.profession}}</span></div>
-							<div class="vc-field"><span class="vc-field-label">{{'label.input.qualification' | translate}}</span><span class="vc-field-value">{{family.qualification}}</span></div>
+							<div class="vc-field"><span class="vc-field-label">{{'label.input.occupation' | translate}}</span><span class="vc-field-value">{{family.occupation}}</span></div>
+							<div class="vc-field"><span class="vc-field-label">{{'label.input.monthlyincome' | translate}}</span><span class="vc-field-value">{{family.income | number}}</span></div>
 							<div class="vc-field"><span class="vc-field-label">{{'label.input.isDependent' | translate}}</span><span class="vc-field-value">{{family.isDependent}}</span></div>
 						</div>
 					</div>

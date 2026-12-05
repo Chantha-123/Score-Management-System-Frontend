@@ -1,97 +1,174 @@
-<div class="content-container" ng-controller="AccCoaController">
+<div class="ui-v2 coa-page content-container" ng-controller="AccCoaController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.heading.chartofaccounts' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-book"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/accounting">{{'label.anchor.accounting' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.chartofaccounts' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.chartofaccounts' | translate}}</h1>
+		</div>
+		<div class="ui-head-actions">
+			<a href="#/bulkimportcoa" class="btn btn-default" has-permission='CREATE_GLACCOUNT'>
+				<i class="fa fa-upload"></i> <span translate="label.button.import" translate-default="Import"></span>
+			</a>
+			<a href="#/createglaccount" class="btn btn-primary" has-permission='CREATE_GLACCOUNT'>
+				<i class="fa fa-plus"></i> {{'label.button.addaccount' | translate}}
+			</a>
 		</div>
 	</div>
 
-	<div class="ca-card">
-		<api-validate></api-validate>
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-sitemap"></i> {{'label.heading.chartofaccounts' | translate}}
-			<span class="pull-right">
-                    <a ng-show="isTreeView" ng-click="isTreeView=!isTreeView" class="btn btn-default btn-sm"><i class="fa fa-list"></i> {{'label.button.listview' | translate}}</a>
-                    <a ng-hide="isTreeView" ng-click="isTreeView=!isTreeView" class="btn btn-default btn-sm"><i class="fa fa-sitemap"></i> {{'label.button.treeview' | translate}}</a>
-                    <a href="#/createglaccount" class="btn btn-primary btn-sm" has-permission='CREATE_GLACCOUNT'><i class="fa fa-plus"></i> {{'label.button.addaccount' | translate}}</a>
-                </div>
-            </div>
-            <div ng-hide="isTreeView">
-                <div class="">
-                    <input ng-model="filterText" type="text" ng-keyup="onFilter()"
-                    class="form-control " placeholder="{{'label.input.filterbyAccountGlcodeAccounttype' | translate}}">
-                </div>
-                <br>
-                <table class="table">
-                    <thead>
-                        <tr class="graybg">
-                        <th>{{'label.heading.account' | translate}}</th>
-                        <th>{{'label.heading.glcode' | translate}}</th>
-                        <th>{{'label.heading.acctype' | translate}}</th>
-                        <th>{{'label.heading.disabled' | translate}}?</th>
-                        <th>{{'label.heading.manualentriesallowed' | translate}}</th>
-                        <th>{{'label.heading.usedas' | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    <tr class="pointer-main" dir-paginate="coadata in coadatas | orderBy:['type.value','glCode']| SearchFilter:filterText |  itemsPerPage: ChartsPerPage">
-                        <td class="pointer" data-ng-click="routeTo(coadata.id)">{{coadata.name}}</td>
-                        <td class="pointer" data-ng-click="routeTo(coadata.id)">{{coadata.glCode}}</td>
-                        <td class="pointer" data-ng-click="routeTo(coadata.id)">{{coadata.type.value}}</td>
-                        <td class="pointer" data-ng-click="routeTo(coadata.id)">{{coadata.disabled}}</td>
-                        <td class="pointer" data-ng-click="routeTo(coadata.id)">{{coadata.manualEntriesAllowed}}</td>
-                        <td class="pointer" data-ng-click="routeTo(coadata.id)">{{coadata.usage.value}}</td>
-                        </tr>
-                    </tbody>
-                    <tr>
-                        <td colspan="5">
-                        </td>
-                        <td class="pull-right">
-                            <a ng-click="scrollto('viewlptop')"><i class="fa fa-upload"></i>{{'label.button.top' | translate}}</a>
-                        </td>
-                    </tr>
-                </table>
-                <dir-pagination-controls boundary-links="true" template-url="bower_components/angular-utils-pagination/dirPagination.tpl.html"></dir-pagination-controls>
-            </div>
-            <div ng-show="isTreeView"  >
-                <div ng-show="$root.tempNodeID >= 0" class="col-md-6 divscrollable" >
-                    <table class="table table-bordered table-striped">
-                            <tr>
-                                <td>{{ 'label.heading.glcode' | translate }}</td>
-                                <td ng-repeat="coadata in coadatas" ng-show="coadata.id == $root.tempNodeID">{{coadata.glCode}}</td>
-                            </tr>
-                            <tr>
-                                <td>{{ 'label.heading.acctype' | translate }}</td>
-                                <td ng-repeat="coadata in coadatas" ng-show="coadata.id ==  $root.tempNodeID">{{coadata.type.value}}</td>
-                            </tr>
-                            <tr>
-                                <td>{{ 'label.heading.accountusage' | translate }}</td>
-                                <td ng-repeat="coadata in coadatas" ng-show="coadata.id ==  $root.tempNodeID">{{coadata.usage.value}}</td>
-                            </tr>
-                            <tr>
-                                <td class="width40">{{ 'label.heading.manualentriesallowed' |   translate }}</td>
-                                <td ng-repeat="coadata in coadatas" ng-show="coadata.id ==  $root.tempNodeID">{{coadata.manualEntriesAllowed}}</td>
-                            </tr>
-                            <tr>
-                                <td>{{ 'label.heading.description' | translate }}</td>
-                                <td ng-repeat="coadata in coadatas" ng-show="coadata.id ==  $root.tempNodeID">{{coadata.description}}</td>
-                            </tr>
-                    </table>
-                </div>
-                <div
-                    data-angular-treeview="true"
-                    data-tree-id="treeview"
-                    data-tree-model="treedata"
-                    data-node-id="id"
-                    data-node-label="name"
-                    data-node-children="children"
-                    data-node-glCode="glCode">
-                </div>
-            </div>
-	</div><!-- /.ca-card -->
+	<api-validate></api-validate>
+
+	<div class="ui-card">
+		<!-- Toolbar: search, account-type chips, view switch -->
+		<div class="ui-card-head coa-toolbar">
+			<div class="coa-toolbar-main">
+				<div class="coa-search" ng-show="!isTreeView">
+					<i class="fa fa-search" aria-hidden="true"></i>
+					<input ng-model="filterText" type="text" ng-keyup="onFilter()" class="form-control"
+						   aria-label="{{'label.heading.search' | translate}}"
+						   placeholder="{{'label.input.filterbyAccountGlcodeAccounttype' | translate}}">
+					<button type="button" class="btn btn-ghost btn-xs coa-search-clear" ng-show="filterText" ng-click="clearFilter()"
+							title="{{'label.button.clear' | translate}}" aria-label="{{'label.button.clear' | translate}}">
+						<i class="fa fa-times"></i>
+					</button>
+				</div>
+				<div class="btn-group coa-type-chips" role="group" ng-show="!isTreeView" aria-label="{{'label.heading.acctype' | translate}}">
+					<button type="button" class="btn btn-sm" ng-class="coaTypeFilter ? 'btn-default' : 'btn-primary'"
+							ng-click="setTypeFilter('')" aria-pressed="{{!coaTypeFilter}}">
+						{{'label.all' | translate}} <span class="coa-chip-count">{{coaTypeCounts.ALL || 0}}</span>
+					</button>
+					<button type="button" class="btn btn-sm" ng-repeat="tab in coaTypeTabs"
+							ng-class="coaTypeFilter == tab.value ? 'btn-primary' : 'btn-default'"
+							ng-click="setTypeFilter(tab.value)" aria-pressed="{{coaTypeFilter == tab.value}}">
+						{{tab.code | translate}} <span class="coa-chip-count">{{coaTypeCounts[tab.value] || 0}}</span>
+					</button>
+				</div>
+			</div>
+			<div class="btn-group" role="group">
+				<button type="button" class="btn btn-sm" ng-class="isTreeView ? 'btn-default' : 'btn-primary'" ng-click="setView(false)" aria-pressed="{{!isTreeView}}">
+					<i class="fa fa-list"></i> {{'label.button.listview' | translate}}
+				</button>
+				<button type="button" class="btn btn-sm" ng-class="isTreeView ? 'btn-primary' : 'btn-default'" ng-click="setView(true)" aria-pressed="{{isTreeView}}">
+					<i class="fa fa-sitemap"></i> {{'label.button.treeview' | translate}}
+				</button>
+			</div>
+		</div>
+
+		<!-- List view -->
+		<div ng-hide="isTreeView">
+			<div class="ui-table-wrap">
+				<table class="ui-table coa-table">
+					<thead>
+						<tr>
+							<th>{{'label.heading.glcode' | translate}}</th>
+							<th>{{'label.heading.account' | translate}}</th>
+							<th>{{'label.heading.acctype' | translate}}</th>
+							<th>{{'label.heading.usedas' | translate}}</th>
+							<th class="coa-col-center">{{'label.input.manualentriesallowed' | translate}}</th>
+							<th>{{'label.heading.status' | translate}}</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="pointer-main" dir-paginate="coadata in coaVisible | itemsPerPage: ChartsPerPage"
+							ng-class="{'graybg coa-row-header': coadata.isHeader, 'coa-row-disabled': coadata.disabled}"
+							data-ng-click="routeTo(coadata.id)" tabindex="0" ng-keyup="$event.keyCode == 13 && routeTo(coadata.id)">
+							<td class="pointer coa-code">{{coadata.glCode}}</td>
+							<td class="pointer">
+								<span class="coa-name" ng-style="{'padding-left': ((coadata.depth || 0) * 20) + 'px'}">
+									<i class="fa" ng-class="coadata.isHeader ? 'fa-folder-open-o' : 'fa-file-text-o'" aria-hidden="true"></i>
+									{{coadata.name}}
+								</span>
+							</td>
+							<td class="pointer">{{coadata.type.code | translate}}</td>
+							<td class="pointer">
+								<span class="ui-pill" ng-class="coadata.isHeader ? 'ui-pill--info' : 'ui-pill--muted'">{{coadata.usage.code | translate}}</span>
+							</td>
+							<td class="pointer coa-col-center">
+								<i class="fa fa-check coa-yes" ng-show="coadata.manualEntriesAllowed" title="{{'label.input.manualentriesallowed' | translate}}"></i>
+								<span class="coa-no" ng-hide="coadata.manualEntriesAllowed">&mdash;</span>
+							</td>
+							<td class="pointer">
+								<span class="ui-pill ui-pill--warning" ng-show="coadata.disabled">{{'label.heading.disabled' | translate}}</span>
+								<span class="ui-pill ui-pill--success" ng-hide="coadata.disabled">{{'label.heading.active' | translate}}</span>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="ui-empty" ng-show="coadatas && coaVisible.length == 0">
+				<i class="fa fa-search"></i> {{'label.nodatafound' | translate}}
+			</div>
+			<div class="coa-pager" ng-show="coaVisible.length > ChartsPerPage">
+				<dir-pagination-controls boundary-links="true" template-url="bower_components/angular-utils-pagination/dirPagination.tpl.html"></dir-pagination-controls>
+			</div>
+		</div>
+
+		<!-- Tree view -->
+		<div class="ui-card-body" ng-show="isTreeView">
+			<div class="ui-grid coa-tree-layout">
+				<div class="coa-tree">
+					<div
+						data-angular-treeview="true"
+						data-tree-id="treeview"
+						data-tree-model="treedata"
+						data-node-id="id"
+						data-node-label="name"
+						data-node-children="children"
+						data-node-glCode="glCode">
+					</div>
+				</div>
+				<div class="coa-tree-detail">
+					<div class="ui-empty" ng-hide="selectedTreeAccount()">
+						<i class="fa fa-hand-o-left"></i> <span translate="label.hint.coa.selectnode" translate-default="Select an account in the tree to see its details."></span>
+					</div>
+					<div ng-show="selectedTreeAccount()">
+						<div class="coa-tree-detail-head">
+							<h4 class="ui-section-title">{{selectedTreeAccount().name}}</h4>
+							<a class="btn btn-default btn-sm" href="#/viewglaccount/{{selectedTreeAccount().id}}">
+								<i class="fa fa-eye"></i> {{'label.heading.details' | translate}}
+							</a>
+						</div>
+						<div class="ui-summary">
+							<div class="ui-summary-item">
+								<span class="ui-summary-label">{{'label.heading.glcode' | translate}}</span>
+								<span class="ui-summary-value">{{selectedTreeAccount().glCode}}</span>
+							</div>
+							<div class="ui-summary-item">
+								<span class="ui-summary-label">{{'label.heading.acctype' | translate}}</span>
+								<span class="ui-summary-value">{{selectedTreeAccount().type.code | translate}}</span>
+							</div>
+							<div class="ui-summary-item">
+								<span class="ui-summary-label">{{'label.heading.accountusage' | translate}}</span>
+								<span class="ui-summary-value">
+									<span class="ui-pill" ng-class="selectedTreeAccount().isHeader ? 'ui-pill--info' : 'ui-pill--muted'">{{selectedTreeAccount().usage.code | translate}}</span>
+								</span>
+							</div>
+							<div class="ui-summary-item">
+								<span class="ui-summary-label">{{'label.heading.status' | translate}}</span>
+								<span class="ui-summary-value">
+									<span class="ui-pill ui-pill--warning" ng-show="selectedTreeAccount().disabled">{{'label.heading.disabled' | translate}}</span>
+									<span class="ui-pill ui-pill--success" ng-hide="selectedTreeAccount().disabled">{{'label.heading.active' | translate}}</span>
+								</span>
+							</div>
+							<div class="ui-summary-item">
+								<span class="ui-summary-label">{{'label.input.manualentriesallowed' | translate}}</span>
+								<span class="ui-summary-value">
+									<i class="fa fa-check coa-yes" ng-show="selectedTreeAccount().manualEntriesAllowed"></i>
+									<span class="coa-no" ng-hide="selectedTreeAccount().manualEntriesAllowed">&mdash;</span>
+								</span>
+							</div>
+						</div>
+						<div class="ui-field" ng-show="selectedTreeAccount().description">
+							<span class="ui-label">{{'label.heading.description' | translate}}</span>
+							<p class="coa-desc">{{selectedTreeAccount().description}}</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
 </div>

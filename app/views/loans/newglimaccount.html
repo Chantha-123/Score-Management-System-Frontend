@@ -243,7 +243,7 @@
                                                     <td>{{client.id}}</td>
                                                     <td>{{client.displayName}}</td>
                                                     <td><select ng-model="group.clients[outerIndex].loanPurposeId"
-                                                                ng-options="loanPurpose.id as loanPurpose.name for loanPurpose in loanPurposes | orderBy:'name':reverse"
+                                                                ng-options="loanPurpose.id as (loanPurpose | codeValueLabel) for loanPurpose in loanPurposes | orderBy:'position'"
                                                                 class="loanPurposeId form-control width170px"
                                                                 value="{{loanPurpose.id}}">
                                                         <option value="">{{'label.selectpurpose' | translate}}</option>

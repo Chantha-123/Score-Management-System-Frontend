@@ -22,7 +22,7 @@
 					<div class="ui-field">
 						<label for="documentTypeId">{{'label.input.documenttype' | translate}}<span class="required">*</span></label>
 						<select id="documentTypeId" ng-model="formData.documentTypeId"
-								ng-options="documenttype.id as documenttype.name for documenttype in documenttypes"
+								ng-options="documenttype.id as (documenttype | codeValueLabel) for documenttype in documenttypes"
 								value="{{documenttype.id}}" required="required" class="form-control">
 						</select>
 					</div>

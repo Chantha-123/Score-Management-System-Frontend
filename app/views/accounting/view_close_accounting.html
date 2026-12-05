@@ -1,67 +1,113 @@
-<div class="content-container" ng-controller="ViewAccountingClosureController">
-
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.anchor.viewclosure' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-book"></i>
-				<a href="#/accounting">{{'label.anchor.accounting' | translate}}</a>
-			</span>
-			<span class="ca-hero-chip"><i class="fa fa-lock"></i>
-				<a href="#/accounts_closure">{{'label.anchor.accountclosure' | translate}}</a>
-			</span>
-		</div>
-	</div>
+<div class="ui-v2 content-container acl-page" ng-controller="ViewAccountingClosureController">
 
 	<script type="text/ng-template" id="deleteacc.html">
-		<div class="modal-header silver">
-			<h3 class="bolder">{{'label.heading.delete' | translate}}</h3>
-		</div>
-		<div class="modal-body">
-			<api-validate></api-validate>
-			<br>
-			<button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
-			<button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
+		<div class="ui-v2">
+			<div class="modal-header">
+				<h3 class="ui-card-title">{{'label.heading.delete' | translate}}</h3>
+			</div>
+			<div class="modal-body">
+				<api-validate></api-validate>
+				<p class="ui-hint">{{'label.heading.closure.delete.text' | translate}}</p>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+				<button type="button" class="btn btn-danger" ng-click="delete()">
+					<i class="fa fa-trash-o"></i> {{'label.button.confirm' | translate}}
+				</button>
+			</div>
 		</div>
 	</script>
 
-	<div class="ca-card">
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-lock"></i> {{ 'label.heading.viewaccountingclosures' | translate }}
-			<button class="btn btn-danger btn-sm pull-right" data-ng-click="deleteAcc()" has-permission='DELETE_GLCLOSURE'>
+	<script type="text/ng-template" id="editaccclosurecomments.html">
+		<div class="ui-v2">
+			<form name="editclosurecommentsform" novalidate="" ng-submit="save()">
+				<div class="modal-header">
+					<h3 class="ui-card-title">{{'label.button.editcomments' | translate}}</h3>
+				</div>
+				<div class="modal-body">
+					<api-validate></api-validate>
+					<div class="ui-field">
+						<label for="closureComments">{{'label.input.comments' | translate}}</label>
+						<textarea id="closureComments" rows="3" class="form-control" ng-model="editData.comments"></textarea>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+					<button type="submit" class="btn btn-primary">{{'label.button.save' | translate}}</button>
+				</div>
+			</form>
+		</div>
+	</script>
+
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
+				<a href="#/accounting">{{'label.anchor.accounting' | translate}}</a>
+				<span class="ui-crumb-sep">/</span>
+				<a href="#/accounts_closure">{{'label.heading.accountingclosures' | translate}}</a>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.anchor.viewclosure' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">
+				{{accountClosure.officeName}}
+				<span class="ui-pill ui-pill--muted" ng-show="accountClosure.closingDate">
+					<i class="fa fa-lock"></i> {{accountClosure.closingDate | DateFormat}}
+				</span>
+			</h1>
+		</div>
+		<div class="ui-head-actions">
+			<button type="button" class="btn btn-default" data-ng-click="editComments()" has-permission='UPDATE_GLCLOSURE'>
+				<i class="fa fa-pencil"></i> {{'label.button.editcomments' | translate}}
+			</button>
+			<button type="button" class="btn btn-danger-outline" data-ng-click="deleteAcc()" has-permission='DELETE_GLCLOSURE'>
 				<i class="fa fa-trash-o"></i> {{'label.button.delete' | translate}}
 			</button>
 		</div>
-		<table class="table table-bordered" style="max-width:500px;">
-			<tr>
-				<td><strong>{{ 'label.heading.office' | translate }}:</strong></td>
-				<td>{{accountClosure.officeName}}</td>
-			</tr>
-			<tr>
-				<td><strong>{{ 'label.heading.closuredate' | translate }}:</strong></td>
-				<td>{{accountClosure.closingDate | DateFormat}}</td>
-			</tr>
-			<tr>
-				<td><strong>{{ 'label.heading.closedby' | translate }}:</strong></td>
-				<td>{{accountClosure.createdByUsername}}</td>
-			</tr>
-			<tr>
-				<td><strong>{{ 'label.heading.updatedby' | translate }}:</strong></td>
-				<td>{{accountClosure.lastUpdatedByUsername}}</td>
-			</tr>
-			<tr>
-				<td><strong>{{ 'label.heading.updatedon' | translate }}:</strong></td>
-				<td>{{accountClosure.lastUpdatedDate | DateFormat}}</td>
-			</tr>
-			<tr>
-				<td><strong>{{ 'label.heading.closurecreationdate' | translate }}:</strong></td>
-				<td>{{accountClosure.createdDate | DateFormat}}</td>
-			</tr>
-			<tr>
-				<td><strong>{{ 'label.heading.comments' | translate }}:</strong></td>
-				<td>{{accountClosure.comments}}</td>
-			</tr>
-		</table>
-	</div><!-- /.ca-card -->
+	</div>
+
+	<div class="ui-card">
+		<div class="ui-card-head">
+			<h2 class="ui-card-title">{{ 'label.heading.viewaccountingclosures' | translate }}</h2>
+		</div>
+		<div class="ui-card-body">
+			<div class="ui-summary acl-kv">
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{ 'label.heading.office' | translate }}</span>
+					<span class="ui-summary-value">{{accountClosure.officeName}}</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{ 'label.heading.closuredate' | translate }}</span>
+					<span class="ui-summary-value">{{accountClosure.closingDate | DateFormat}}</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{ 'label.heading.closedby' | translate }}</span>
+					<span class="ui-summary-value">{{accountClosure.createdByUsername}}</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{ 'label.heading.closurecreationdate' | translate }}</span>
+					<span class="ui-summary-value">{{accountClosure.createdDate | DateFormat}}</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{ 'label.heading.updatedby' | translate }}</span>
+					<span class="ui-summary-value" ng-class="{'is-muted': !accountClosure.lastUpdatedByUsername}">{{accountClosure.lastUpdatedByUsername || '-'}}</span>
+				</div>
+				<div class="ui-summary-item">
+					<span class="ui-summary-label">{{ 'label.heading.updatedon' | translate }}</span>
+					<span class="ui-summary-value" ng-class="{'is-muted': !accountClosure.lastUpdatedDate}">
+						<span ng-if="accountClosure.lastUpdatedDate">{{accountClosure.lastUpdatedDate | DateFormat}}</span>
+						<span ng-if="!accountClosure.lastUpdatedDate">-</span>
+					</span>
+				</div>
+			</div>
+
+			<div class="ui-section">
+				<div class="ui-section-head">
+					<h4 class="ui-section-title">{{ 'label.heading.comments' | translate }}</h4>
+				</div>
+				<p class="acl-comments-block" ng-show="accountClosure.comments">{{accountClosure.comments}}</p>
+				<p class="ui-hint" ng-hide="accountClosure.comments">-</p>
+			</div>
+		</div>
+	</div>
 
 </div>

@@ -97,8 +97,12 @@
                 scope.staffs = data.staffOptions;
                 scope.savingproducts = data.savingProductOptions;
                 scope.genderOptions = data.genderOptions;
+                scope.educationOptions = data.educationOptions;
+                scope.clientMaritalStatusOptions = data.maritalStatusOptions;
                 scope.clienttypeOptions = data.clientTypeOptions;
                 scope.clientClassificationOptions = data.clientClassificationOptions;
+                // Business Type id -> its Sub-Business Types (from the "Sub-Business Type - <Business Type>" code)
+                scope.subBusinessTypeOptions = data.subBusinessTypeOptions || {};
                 scope.clientNonPersonConstitutionOptions = data.clientNonPersonConstitutionOptions;
                 scope.clientNonPersonMainBusinessLineOptions = data.clientNonPersonMainBusinessLineOptions;
                 scope.clientLegalFormOptions = data.clientLegalFormOptions;
@@ -106,7 +110,8 @@
                 scope.formData = {
                     firstname: data.firstname,
                     lastname: data.lastname,
-                    middlename: data.middlename,
+                    firstnameKh: data.firstnameKh,
+                    lastnameKh: data.lastnameKh,
                     active: data.active,
                     accountNo: data.accountNo,
                     staffId: data.staffId,
@@ -124,6 +129,14 @@
 
                 if(data.gender){
                     scope.formData.genderId = data.gender.id;
+                }
+
+                if(data.education){
+                    scope.formData.educationId = data.education.id;
+                }
+
+                if(data.maritalStatus){
+                    scope.formData.maritalStatusId = data.maritalStatus.id;
                 }
 
                 if(data.clientType){

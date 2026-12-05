@@ -160,6 +160,7 @@ define(['Q', 'underscore', 'mifosX'], function (Q) {
             'accounting/AccountingClosureController',
             'accounting/ViewAccountingClosureController',
             'accounting/AccountingRuleController',
+            'accounting/AccRuleFormHelper',
             'accounting/AccCreateRuleController',
             'accounting/AccEditRuleController',
             'accounting/ViewAccRuleController',
@@ -387,7 +388,9 @@ define(['Q', 'underscore', 'mifosX'], function (Q) {
             'FormatNumber',
             'TranslateDataTableColumn',
             'SearchFilter',
-            'AddUpTotalFor'
+            'AddUpTotalFor',
+            'CodeValueLabel',
+            'AgeFromDob'
         ],
         directives: [
             'DialogDirective',

@@ -1,10 +1,11 @@
 (function (module) {
     mifosX.controllers = _.extend(module, {
-        AccountingClosureController: function (scope, resourceFactory, location, anchorScroll, translate, routeParams, dateFilter) {
+        AccountingClosureController: function (scope, resourceFactory, location, translate, routeParams, dateFilter, anchorScroll) {
             scope.first = {};
             scope.formData = {};
             scope.first.date = new Date();
             scope.accountClosures = [];
+            scope.closuresLoaded = false;
             scope.restrictDate = new Date();
             resourceFactory.officeResource.getAllOffices(function (data) {
                 scope.offices = data;
@@ -17,6 +18,7 @@
 
             resourceFactory.accountingClosureResource.get(params, function (data) {
                 scope.accountClosures = data;
+                scope.closuresLoaded = true;
             });
 
             scope.routeTo = function (id) {

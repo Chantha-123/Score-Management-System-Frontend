@@ -1,0 +1,175 @@
+<!-- Shared body of add_acc_rule.html / edit_acc_rule.html. Logic: scripts/controllers/accounting/AccRuleFormHelper.js.
+     Included with ng-include, so every model lives on an object (form.*, formData.*) of the controller scope. -->
+
+<!-- Rule details -------------------------------------------------------------------------- -->
+<div class="ui-section">
+	<div class="ui-section-head">
+		<h4 class="ui-section-title">{{ 'label.heading.ruledetails' | translate }}</h4>
+	</div>
+	<div class="ui-grid">
+		<div class="ui-field">
+			<label for="name">{{ 'label.input.accountingrulename' | translate }}<span class="required" aria-hidden="true">*</span></label>
+			<input type="text" id="name" name="name" ng-model="formData.name" class="form-control" maxlength="100" required late-Validate aria-required="true"/>
+			<form-validate valattributeform="accruleform" valattribute="name"></form-validate>
+		</div>
+		<div class="ui-field">
+			<label for="officeId">{{ 'label.input.office' | translate }}<span class="required" aria-hidden="true">*</span></label>
+			<select chosen="offices" ng-model="formData.officeId" id="officeId" class="form-control"
+					ng-options="office.id as office.name for office in offices" value="{{office.id}}"></select>
+		</div>
+		<div class="ui-field ui-span-all">
+			<label for="description">{{ 'label.input.description' | translate }}</label>
+			<textarea id="description" rows="2" ng-model="formData.description" class="form-control" maxlength="500"></textarea>
+		</div>
+	</div>
+</div>
+
+<!-- Debit and credit sides ------------------------------------------------------------------ -->
+<div class="ui-section" ng-repeat="side in ['debit', 'credit']">
+	<div class="ui-section-head ar-side-head">
+		<div>
+			<h4 class="ui-section-title ar-side-title" ng-class="'ar-side-title--' + side">
+				{{ (side === 'debit' ? 'label.heading.debitaccountdetails' : 'label.heading.creditaccountdetails') | translate }}
+			</h4>
+			<p class="ui-section-desc" ng-show="form[side + 'Mode'] === 'lines'"
+			   translate="label.hint.accrule.lines" translate-default="Fixed accounts posted together. Default amounts are optional and can be changed when posting."></p>
+			<p class="ui-section-desc" ng-show="form[side + 'Mode'] === 'account'"
+			   translate="label.hint.accrule.account" translate-default="Always posts to this one account."></p>
+			<p class="ui-section-desc" ng-show="form[side + 'Mode'] === 'tags'"
+			   translate="label.hint.accrule.tags" translate-default="The user picks any account carrying one of these tags when posting."></p>
+		</div>
+		<div class="btn-group ar-mode" role="radiogroup" aria-label="{{ (side === 'debit' ? 'label.input.debitruletype' : 'label.input.creditruletype') | translate }}">
+			<button type="button" class="btn btn-sm" role="radio" aria-checked="{{form[side + 'Mode'] === 'lines'}}"
+					ng-class="form[side + 'Mode'] === 'lines' ? 'btn-primary' : 'btn-default'" ng-click="setMode(side, 'lines')">
+				<i class="fa fa-list-ol" aria-hidden="true"></i> <span translate="label.input.accrule.mode.lines" translate-default="Account lines"></span>
+			</button>
+			<button type="button" class="btn btn-sm" role="radio" aria-checked="{{form[side + 'Mode'] === 'account'}}"
+					ng-class="form[side + 'Mode'] === 'account' ? 'btn-primary' : 'btn-default'" ng-click="setMode(side, 'account')">
+				<i class="fa fa-dot-circle-o" aria-hidden="true"></i> {{ 'label.input.fixed' | translate }}
+			</button>
+			<button type="button" class="btn btn-sm" role="radio" aria-checked="{{form[side + 'Mode'] === 'tags'}}"
+					ng-class="form[side + 'Mode'] === 'tags' ? 'btn-primary' : 'btn-default'" ng-click="setMode(side, 'tags')">
+				<i class="fa fa-tags" aria-hidden="true"></i> <span translate="label.input.accrule.mode.tags" translate-default="By tag"></span>
+			</button>
+		</div>
+	</div>
+
+	<!-- Mode: template lines -->
+	<div ng-if="form[side + 'Mode'] === 'lines'" class="ar-lines">
+		<div class="ui-table-wrap">
+			<table class="ui-table ar-lines-table">
+				<colgroup>
+					<col class="ar-col-index"><col><col class="ar-col-amount"><col class="ar-col-actions">
+				</colgroup>
+				<thead>
+				<tr>
+					<th scope="col">#</th>
+					<th scope="col">{{ 'label.heading.account' | translate }}</th>
+					<th scope="col" class="num"><span translate="label.heading.defaultamount" translate-default="Default amount"></span></th>
+					<th scope="col"><span class="sr-only">{{ 'label.heading.actions' | translate }}</span></th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr ng-repeat="line in form[side + 'Lines']" ng-class="{'ar-row-dup': isDuplicateLine(side, line)}">
+					<td class="ar-index">{{$index + 1}}</td>
+					<td>
+						<select chosen="glAccounts" class="form-control" ng-model="line.glAccountId"
+								ng-options="account.id as (account.glCode + ' - ' + account.name) for account in glAccounts"
+								aria-label="{{ 'label.heading.account' | translate }} {{$index + 1}}">
+							<option value=""></option>
+						</select>
+						<span class="ui-error" ng-show="isDuplicateLine(side, line)"
+							  translate="label.error.accrule.duplicateaccount" translate-default="This account is already on this side."></span>
+					</td>
+					<td class="num">
+						<input type="text" class="form-control ui-num text-right" number-format ng-model="line.defaultAmount"
+							   placeholder="{{ 'label.text.optional' | translate }}"
+							   aria-label="{{ 'label.heading.defaultamount' | translate }} {{$index + 1}}">
+					</td>
+					<td class="ar-actions">
+						<button type="button" class="btn btn-ghost btn-icon btn-xs" ng-click="moveLine(side, $index, -1)" ng-disabled="$first"
+								title="{{ 'label.button.moveup' | translate }}" aria-label="{{ 'label.button.moveup' | translate }}">
+							<i class="fa fa-arrow-up" aria-hidden="true"></i></button>
+						<button type="button" class="btn btn-ghost btn-icon btn-xs" ng-click="moveLine(side, $index, 1)" ng-disabled="$last"
+								title="{{ 'label.button.movedown' | translate }}" aria-label="{{ 'label.button.movedown' | translate }}">
+							<i class="fa fa-arrow-down" aria-hidden="true"></i></button>
+						<button type="button" class="btn btn-ghost btn-icon btn-xs" ng-click="removeLine(side, $index)"
+								ng-disabled="form[side + 'Lines'].length === 1"
+								title="{{ 'label.button.remove' | translate }}" aria-label="{{ 'label.button.remove' | translate }}">
+							<i class="fa fa-times" aria-hidden="true"></i></button>
+					</td>
+				</tr>
+				</tbody>
+				<tfoot>
+				<tr>
+					<td></td>
+					<th scope="row">{{ 'label.heading.total' | translate }}</th>
+					<td class="num ar-total">{{ linesTotal(side) | number:2 }}</td>
+					<td></td>
+				</tr>
+				</tfoot>
+			</table>
+		</div>
+		<button type="button" class="btn btn-ghost btn-sm ar-add" ng-click="addLine(side)">
+			<i class="fa fa-plus" aria-hidden="true"></i> <span translate="label.button.addline" translate-default="Add line"></span>
+		</button>
+	</div>
+
+	<!-- Mode: one fixed account -->
+	<div ng-if="form[side + 'Mode'] === 'account'" class="ui-grid ui-grid-1">
+		<div class="ui-field">
+			<label for="{{side}}Account">{{ 'label.heading.account' | translate }}<span class="required" aria-hidden="true">*</span></label>
+			<select chosen="glAccounts" id="{{side}}Account" class="form-control"
+					ng-model="formData[side === 'debit' ? 'accountToDebit' : 'accountToCredit']"
+					ng-options="account.id as (account.glCode + ' - ' + account.name) for account in glAccounts">
+				<option value=""></option>
+			</select>
+		</div>
+	</div>
+
+	<!-- Mode: tags -->
+	<div ng-if="form[side + 'Mode'] === 'tags'" class="ar-tags">
+		<div ng-if="side === 'debit'" class="ar-tag-picker">
+			<div class="ui-field">
+				<label>{{ 'label.input.availabledebittags' | translate }}</label>
+				<select ng-model="availableDebit" multiple class="form-control" ng-options="tag.name for tag in debitTagOptions"></select>
+			</div>
+			<div class="ar-tag-moves">
+				<button type="button" class="btn btn-default btn-sm" ng-click="addDebitTag()" aria-label="{{ 'label.button.add' | translate }}"><i class="fa fa-angle-double-right" aria-hidden="true"></i></button>
+				<button type="button" class="btn btn-default btn-sm" ng-click="removeDebitTag()" aria-label="{{ 'label.button.remove' | translate }}"><i class="fa fa-angle-double-left" aria-hidden="true"></i></button>
+			</div>
+			<div class="ui-field">
+				<label>{{ 'label.input.selecteddebittags' | translate }}</label>
+				<select ng-model="selectedDebit" multiple class="form-control" ng-options="tag.name for tag in formData.debitTags"></select>
+			</div>
+			<label class="ui-check ar-tag-multi"><input type="checkbox" ng-model="formData.allowMultipleDebitEntries"> {{ 'label.input.allowMultipleDebitEntries' | translate }}</label>
+		</div>
+		<div ng-if="side === 'credit'" class="ar-tag-picker">
+			<div class="ui-field">
+				<label>{{ 'label.input.availablecredittags' | translate }}</label>
+				<select ng-model="availableCredit" multiple class="form-control" ng-options="tag.name for tag in creditTagOptions"></select>
+			</div>
+			<div class="ar-tag-moves">
+				<button type="button" class="btn btn-default btn-sm" ng-click="addCreditTag()" aria-label="{{ 'label.button.add' | translate }}"><i class="fa fa-angle-double-right" aria-hidden="true"></i></button>
+				<button type="button" class="btn btn-default btn-sm" ng-click="removeCreditTag()" aria-label="{{ 'label.button.remove' | translate }}"><i class="fa fa-angle-double-left" aria-hidden="true"></i></button>
+			</div>
+			<div class="ui-field">
+				<label>{{ 'label.input.selectedcredittags' | translate }}</label>
+				<select ng-model="selectedCredit" multiple class="form-control" ng-options="tag.name for tag in formData.creditTags"></select>
+			</div>
+			<label class="ui-check ar-tag-multi"><input type="checkbox" ng-model="formData.allowMultipleCreditEntries"> {{ 'label.input.allowMultipleCreditEntries' | translate }}</label>
+		</div>
+	</div>
+</div>
+
+<!-- Defaults check ---------------------------------------------------------------------------- -->
+<div class="ui-callout ui-callout--warning alert alert-warning" role="status" ng-show="defaultsUnbalanced()">
+	<i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+	<div class="ui-callout-body">
+		<span class="ui-callout-title" translate="label.heading.accrule.defaultsunbalanced" translate-default="Default amounts do not balance"></span>
+		<p class="ui-callout-text">
+			{{ 'label.heading.totaldebits' | translate }} {{ linesTotal('debit') | number:2 }} · {{ 'label.heading.totalcredits' | translate }} {{ linesTotal('credit') | number:2 }}.
+			<span translate="label.hint.accrule.defaultsunbalanced" translate-default="You can still save; amounts must balance when posting."></span>
+		</p>
+	</div>
+</div>

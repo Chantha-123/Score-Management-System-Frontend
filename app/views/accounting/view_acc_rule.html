@@ -1,91 +1,93 @@
-<div class="content-container" ng-controller="ViewAccRuleController">
+<div class="content-container ui-v2 ar-page" ng-controller="ViewAccRuleController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{rule.name}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-book"></i>
+	<script type="text/ng-template" id="deleteaccrule.html">
+		<div class="ui-v2">
+			<div class="modal-header">
+				<h3 class="ui-card-title">{{'label.heading.delete' | translate}}</h3>
+			</div>
+			<div class="modal-body">
+				<api-validate></api-validate>
+				<p translate="label.hint.accrule.delete" translate-default="Delete this accounting rule? Journal entries already posted with it are not affected."></p>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+				<button class="btn btn-danger" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
+			</div>
+		</div>
+	</script>
+
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb" aria-label="Breadcrumb">
 				<a href="#/accounting">{{'label.anchor.accounting' | translate}}</a>
-			</span>
-			<span class="ca-hero-chip"><i class="fa fa-list-alt"></i>
+				<span class="ui-crumb-sep" aria-hidden="true">/</span>
 				<a href="#/accounting_rules">{{'label.anchor.accountingrules' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep" aria-hidden="true">/</span>
+				<span aria-current="page">{{rule.name}}</span>
+			</nav>
+			<h1 class="ui-title">{{rule.name}}
+				<span class="ui-pill ui-pill--info" ng-if="rule.debitLines || rule.creditLines"
+					  translate="label.text.accrule.template" translate-default="Template"></span>
+			</h1>
+			<p class="ui-subtitle">{{rule.officeName}}<span ng-if="rule.description"> · {{rule.description}}</span></p>
+		</div>
+		<div class="ui-head-actions">
+			<a href="#/freqposting" class="btn btn-default" has-permission='CREATE_JOURNALENTRY'>
+				<i class="fa fa-pencil-square-o" aria-hidden="true"></i> {{'label.anchor.frequentpostings' | translate}}
+			</a>
+			<button type="button" class="btn btn-danger-outline" ng-click="deleteRule()" has-permission='DELETE_ACCOUNTINGRULE'>
+				<i class="fa fa-trash-o" aria-hidden="true"></i> {{'label.button.delete' | translate}}
+			</button>
+			<a href="#/editaccrule/{{rule.id}}" class="btn btn-primary" has-permission='UPDATE_ACCOUNTINGRULE'>
+				<i class="fa fa-edit" aria-hidden="true"></i> {{'label.button.edit' | translate}}
+			</a>
 		</div>
 	</div>
 
-    <script type="text/ng-template" id="deleteaccrule.html">
-        <div class="modal-header silver">
-            <h3 class="bolder">{{'label.heading.delete' | translate}}</h3>
-        </div>
-        <div class="modal-body ">
-            <api-validate></api-validate>
-            <br>
-            <button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
-            <button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
-        </div>
-    </script>
-    <div class="ca-card">
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-list-alt"></i> {{rule.name}}
-			<span class="pull-right">
-				<a href="#/editaccrule/{{rule.id}}" class="btn btn-primary btn-sm" has-permission='UPDATE_ACCOUNTINGRULE'>
-					<i class="fa fa-edit"></i> {{'label.button.edit' | translate}}
-				</a>
-				<a class="btn btn-danger btn-sm" ng-click="deleteRule()" has-permission='DELETE_ACCOUNTINGRULE'>
-					<i class="fa fa-trash-o"></i> {{'label.button.delete' | translate}}
-				</a>
-			</span>
+	<div class="ui-grid ar-view-sides">
+		<div class="ui-card" ng-repeat="side in ['debit', 'credit']">
+			<div class="ui-card-head">
+				<h3 class="ui-card-title ar-side-title" ng-class="'ar-side-title--' + side">
+					{{ (side === 'debit' ? 'label.heading.debitaccountdetails' : 'label.heading.creditaccountdetails') | translate }}
+				</h3>
+				<span class="ui-pill ui-pill--muted" ng-if="rule[side + 'Lines']" translate="label.input.accrule.mode.lines" translate-default="Account lines"></span>
+				<span class="ui-pill ui-pill--muted" ng-if="!rule[side + 'Lines'] && rule[side + 'Tags']" translate="label.input.accrule.mode.tags" translate-default="By tag"></span>
+				<span class="ui-pill ui-pill--muted" ng-if="!rule[side + 'Lines'] && !rule[side + 'Tags'] && rule[side + 'Accounts']">{{'label.input.fixed' | translate}}</span>
+			</div>
+			<div class="ui-card-body ui-card-body--flush">
+
+				<table class="ui-table" ng-if="rule[side + 'Lines']">
+					<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">{{ 'label.heading.account' | translate }}</th>
+						<th scope="col" class="num"><span translate="label.heading.defaultamount" translate-default="Default amount"></span></th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr ng-repeat="line in rule[side + 'Lines']">
+						<td class="ar-index">{{$index + 1}}</td>
+						<td><span class="ar-code">{{line.glCode}}</span> {{line.glAccountName}}</td>
+						<td class="num"><span ng-if="line.defaultAmount != null">{{line.defaultAmount | number:2}}</span><span ng-if="line.defaultAmount == null" class="ar-muted">-</span></td>
+					</tr>
+					</tbody>
+				</table>
+
+				<table class="ui-table" ng-if="!rule[side + 'Lines'] && !rule[side + 'Tags'] && rule[side + 'Accounts']">
+					<tbody>
+					<tr ng-repeat="account in rule[side + 'Accounts']">
+						<td><span class="ar-code">{{account.glCode}}</span> {{account.name}}</td>
+					</tr>
+					</tbody>
+				</table>
+
+				<div class="ar-view-tags" ng-if="!rule[side + 'Lines'] && rule[side + 'Tags']">
+					<span class="ui-pill ui-pill--info" ng-repeat="tagRule in rule[side + 'Tags']">{{tagRule.tag.name}}</span>
+					<p class="ui-hint">{{ (side === 'debit' ? 'label.input.allowMultipleDebitEntries' : 'label.input.allowMultipleCreditEntries') | translate }}:
+						<strong>{{ (rule[side === 'debit' ? 'allowMultipleDebitEntries' : 'allowMultipleCreditEntries'] ? 'label.heading.yes' : 'label.heading.no') | translate }}</strong></p>
+				</div>
+			</div>
 		</div>
-    		    <div class="row">
-    		    	        <div class="col-md-5">
-    		    		        <table class="table table-bordered">
-    		    		            <tr>
-    		    		                <th class="table-bold-acc">{{ 'label.heading.office' | translate }}</th>
-    		    		                <td><span class="padded-td">{{rule.officeName}}</span></td>
-    		    		            </tr>
-    		    		            <tr>
-    		    		                <th class="table-bold-acc">{{ 'label.heading.description' | translate }}</th>
-    		    		                <td><span class="padded-td">{{rule.description}}</span></td>
-    		    		            </tr>
-    		    		            <tr>
-    		    		                <th class="table-bold-acc">{{ 'label.input.allowMultipleDebitEntries' | translate }}</th>
-    		    		                <td><span class="padded-td">{{rule.allowMultipleDebitEntries}}</span></td>
-    		    		            </tr>
-    		    		            <tr>
-    		    		                <th class="table-bold-acc">{{ 'label.input.allowMultipleCreditEntries' | translate }}</th>
-    		    		                <td><span class="padded-td">{{rule.allowMultipleCreditEntries}}</span></td>
-    		    		            </tr>
-    		    		        </table>
-    		    			</div>
-    		    			<div class="col-md-7">
-    		    		        <table class="table table-bordered">
-    		    			        <thead>
-    		    			        <tr class="graybg">
-    		    			            <th ng-if="rule.debitTags">{{'label.heading.debittags' | translate}}</th>
-    		    			            <th ng-if="rule.debitAccounts">{{'label.heading.debitaccount' | translate}}</th>
-    		    			            <th ng-if="rule.creditTags">{{'label.heading.credittags' | translate}}</th>
-    		    			            <th ng-if="rule.creditAccounts">{{'label.heading.creditaccount' | translate}}</th>
-    		    			        </tr>
-    		    			        </thead>
-    		    			        <tbody>
-    		    				        <tr>
-    		    		                    <td ng-if="rule.debitTags">
-    		    			                    <p ng-repeat="debitTag in rule.debitTags">{{debitTag.tag.name}}</p>
-    		    		                    </td>
-    		    		                    <td ng-if="rule.debitAccounts">
-    		    			                    <p ng-repeat="dbAccount in rule.debitAccounts">{{dbAccount.name}}({{dbAccount.glCode}})</p>
-    		    		                    </td>
-    		    		                    <td ng-if="rule.creditTags">
-    		    			                    <p ng-repeat="creditTag in rule.creditTags">{{creditTag.tag.name}}</p>
-    		    		                    </td>
-    		    		                    <td ng-if="rule.creditAccounts">
-    		    			                    <p ng-repeat="crAccount in rule.creditAccounts">{{crAccount.name}}({{crAccount.glCode}})</p>
-    		    		                    </td>
-    		    				        </tr>
-    		    			        </tbody>
-    		    			    </table>
-    		    			</div>
-    		    </div>
-    </div><!-- /.ca-card -->
+	</div>
 
 </div>

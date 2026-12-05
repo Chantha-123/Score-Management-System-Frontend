@@ -7,6 +7,7 @@
 
             scope.formData={};
             scope.date = {};
+            scope.today = new Date();
            clientId=routeParams.clientId;
             scope.clientId = clientId;
             familyMemberId=routeParams.familyMemberId;

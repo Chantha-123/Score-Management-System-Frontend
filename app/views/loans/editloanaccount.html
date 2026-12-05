@@ -51,7 +51,7 @@
                         <div class="ui-field">
                             <label for="loanPurposeId">{{ 'label.input.loanpurpose' | translate }}</label>
                             <select chosen="loanaccountinfo.loanPurposeOptions" id="loanPurposeId" ng-model="formData.loanPurposeId" class="form-control"
-                                    ng-options="loanPurpose.id as loanPurpose.name for loanPurpose in loanaccountinfo.loanPurposeOptions | orderBy:'name':reverse"
+                                    ng-options="loanPurpose.id as (loanPurpose | codeValueLabel) for loanPurpose in loanaccountinfo.loanPurposeOptions | orderBy:'position'"
                                     value="{{loanPurpose.id}}">
                                 <option value="">{{'label.selectpurpose' | translate}}</option>
                             </select>

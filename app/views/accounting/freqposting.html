@@ -1,170 +1,288 @@
-<div class="content-container">
+<div class="content-container ui-v2 fp-page">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.anchor.frequentpostings' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-book"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb" aria-label="Breadcrumb">
 				<a href="#/accounting">{{'label.anchor.accounting' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep" aria-hidden="true">/</span>
+				<span aria-current="page">{{'label.anchor.frequentpostings' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.frequentpostings' | translate}}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-repeat"></i> {{ 'label.heading.frequentpostings' | translate }}
-		</div>
-            <form name="freqpostingform" novalidate="" class="form-horizontal" ng-controller="AccFreqPostingController"
-                  rc-submit="submit()">
-                <api-validate></api-validate>
-                <fieldset>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ 'label.input.office' | translate }}<span class="required">*</span></label>
+	<div class="ui-card">
+		<form name="freqpostingform" novalidate="" ng-controller="AccFreqPostingController" rc-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
 
-                        <div class="col-sm-3">
-                            <select chosen="offices" id="officeId" ng-model="formData.officeId" class="form-control"
-                                    ng-options="office.id as office.name for office in offices" value="{{office.id}}">
-                            </select>
-                        </div>
-                        <label class="control-label col-sm-2">{{ 'label.input.accountingrules' | translate }}<span class="required">*</span></label>
+				<!-- Rule selection ------------------------------------------------------------ -->
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.transactiondetails' | translate}}</h4>
+					</div>
+					<div class="ui-grid">
+						<div class="ui-field">
+							<label for="officeId">{{ 'label.input.office' | translate }}<span class="required" aria-hidden="true">*</span></label>
+							<select chosen="offices" id="officeId" ng-model="formData.officeId" class="form-control"
+									ng-options="office.id as office.name for office in offices" value="{{office.id}}">
+							</select>
+						</div>
+						<div class="ui-field">
+							<label for="rule">{{ 'label.input.accountingrules' | translate }}<span class="required" aria-hidden="true">*</span></label>
+							<select chosen="rules" id="rule" name="rule" ng-model="formData.rule" ng-options="rule.name for rule in rules"
+									ng-change="resetCrAndDb(formData.rule)" class="form-control" required>
+								<option class="displaynone" value="">{{'label.selectaccountingrule' | translate}}</option>
+							</select>
+							<form-validate valattributeform="freqpostingform" valattribute="rule"></form-validate>
+						</div>
+						<div class="ui-field">
+							<label for="currencyCode">{{ 'label.input.currency' | translate }}<span class="required" aria-hidden="true">*</span></label>
+							<select id="currencyCode" name="currency" ng-model="formData.currencyCode"
+									ng-options="currency.code as (currency.name+' ('+ currency.displaySymbol +')') for currency in currencyOptions"
+									value="{{currency.code}}" class="form-control" required>
+							</select>
+							<form-validate valattributeform="freqpostingform" valattribute="currency"></form-validate>
+						</div>
+						<div class="ui-field">
+							<label for="transactionDate">{{ 'label.input.transactiondate' | translate }}<span class="required" aria-hidden="true">*</span></label>
+							<input class="date-disable form-control" id="transactionDate" type="text" datepicker-pop="dd MMMM yyyy"
+								   ng-model="first.date" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
+						</div>
+						<div class="ui-field">
+							<label for="referenceNumber">{{ 'label.input.referencenumber' | translate }}</label>
+							<input type="text" id="referenceNumber" ng-model="formData.referenceNumber" class="form-control">
+						</div>
+					</div>
+				</div>
 
-                        <div class="col-sm-3">
-                            <select chosen="rules" id="rule" name="rule" ng-model="formData.rule" ng-options="rule.name for rule in rules"
-                                    ng-change="resetCrAndDb(formData.rule)" class="form-control" required>
-                                <option class="displaynone" value="">{{'label.selectaccountingrule' | translate}}</option>
-                            </select>
-                        </div>
-                        <div class="col-sm-2">
-                            <form-validate valattributeform="freqpostingform" valattribute="rule"/>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ 'label.input.currency' | translate }}&nbsp;<span
-                                class="required">*</span></label>
+				<!-- Debit / credit lines -------------------------------------------------------- -->
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{ 'label.input.affectedglentries' | translate }}<span class="ui-req" aria-hidden="true">*</span></h4>
+					</div>
 
-                        <div class="col-sm-3">
-                            <select id="currencyCode" name="currency" ng-model="formData.currencyCode"
-                                    ng-options="currency.code as (currency.name+' ('+ currency.displaySymbol +')') for currency in currencyOptions"
-                                    value="{{currency.code}}" class="form-control" required>
-                            </select>
-                        </div>
-                        <div class="col-sm-3">
-                            <form-validate valattributeform="freqpostingform" valattribute="currency"/>
-                        </div>
-                    </div>
-                    <div class="form-group" data-ng-show="formData.rule">
-                        <label class="control-label col-sm-2">{{ 'label.input.affectedglentries' | translate }}<span
-                                class="required">*</span></label>
-                        <div class="col-sm-6">
-                            <h4><strong>{{ 'label.input.debit' | translate }}</strong>&nbsp;
-                                <a ng-click="addDebitAccount()" ng-show="allowDebitEntries">&nbsp;<i class="fa fa-plus "></i></a>
-                            </h4>
-                            <div ng-repeat="dbAccount in formData.dbAccounts" class="form-inline paddedbottom10">
-                                <select ng-init="dbAccount.select = rule.debitAccounts[0]" class="input-sm form-control" ng-model="dbAccount.select"
-                                      ng-options="debitAccount.name for debitAccount in rule.debitAccounts">
-                                </select>
+					<div class="ui-callout fp-template-note" role="note" data-ng-show="isTemplateRule()">
+						<i class="fa fa-list-ol" aria-hidden="true"></i>
+						<div class="ui-callout-body">
+							<span class="ui-callout-title" translate="label.heading.freqposting.template" translate-default="Posting from a template"></span>
+							<p class="ui-callout-text" translate="label.hint.freqposting.template"
+							   translate-default="Accounts are fixed by the template. Change the amounts as needed; leave an amount empty to skip that line."></p>
+						</div>
+					</div>
 
-                                <input id="debits[{{$index}}]" type="text" name="debits" class="input-sm form-control" number-format
-                                       ng-model="dbAccount.debitAmount" required late-validate>
-                                <a ng-click="removeDebitAccount($index)">&nbsp;<i
+					<div class="ui-empty fp-empty" data-ng-hide="formData.rule">
+						<i class="fa fa-book fa-2x" aria-hidden="true"></i>
+						<p translate="label.hint.freqposting.selectrule"
+						   translate-default="Select an accounting rule to load its debit and credit accounts."></p>
+					</div>
 
-                                        class="fa fa-times-circle fa-2x"></i></a>
-                                &nbsp;&nbsp;&nbsp;<form-validate valattributeform="freqpostingform" valattribute="debits"/>
+					<div data-ng-show="formData.rule">
+						<div class="ui-grid fp-lines">
 
-                            </div>
-                            <h4><strong>{{ 'label.input.credit' | translate }}</strong>&nbsp;
-                                <a ng-click="addCrAccount()" ng-show="allowCreditEntries">&nbsp;<i class="fa fa-plus "></i></a>
-                            </h4>
-                          <div ng-repeat="crAccount in formData.crAccounts" class="form-inline paddedbottom10">
-                              <select ng-init="crAccount.select = rule.creditAccounts[0]" class="input-sm form-control" ng-model="crAccount.select"
-                                        ng-options="creditAccount.name for creditAccount in formData.rule.creditAccounts">
-                              </select>
+							<!-- Debits -->
+							<div class="fp-side fp-side--debit">
+								<h5 class="fp-side-title">{{ 'label.input.debit' | translate }}</h5>
+								<p class="ui-hint" data-ng-show="formData.rule && !formData.rule.debitAccounts.length"
+								   translate="label.hint.freqposting.noaccounts"
+								   translate-default="This rule defines no accounts on this side."></p>
+								<div class="ui-table-wrap">
+									<table class="ui-table fp-table">
+										<thead>
+										<tr>
+											<th scope="col">{{ 'label.heading.account' | translate }}</th>
+											<th scope="col" class="num fp-col-amount">{{ 'label.heading.amount' | translate }} <span ng-show="formData.currencyCode">({{formData.currencyCode}})</span></th>
+											<th scope="col" class="fp-col-action"><span class="sr-only">{{ 'label.button.remove' | translate }}</span></th>
+										</tr>
+										</thead>
+										<tbody>
+										<tr ng-repeat="dbAccount in formData.dbAccounts">
+											<td>
+												<div class="form-control ui-readonly fp-fixed-account" ng-if="dbAccount.templateLine">
+													<span><span class="fp-code">{{dbAccount.select.glCode}}</span> {{dbAccount.select.name}}</span>
+													<span class="ui-pill ui-pill--info" translate="label.text.accrule.template" translate-default="Template"></span>
+												</div>
+												<div class="form-control ui-readonly fp-fixed-account"
+													 ng-if="!dbAccount.templateLine && formData.rule.debitAccounts.length === 1">
+													<span>{{dbAccount.select.name}}</span>
+													<span class="ui-pill ui-pill--muted" translate="label.text.fixedbyrule" translate-default="Fixed by rule"></span>
+												</div>
+												<select ng-if="!dbAccount.templateLine" ng-init="dbAccount.select = dbAccount.select || rule.debitAccounts[0]" class="form-control" ng-model="dbAccount.select"
+														ng-options="debitAccount.name for debitAccount in rule.debitAccounts"
+														ng-hide="formData.rule.debitAccounts.length === 1"
+														aria-label="{{ 'label.heading.debitaccount' | translate }} {{$index + 1}}">
+												</select>
+											</td>
+											<td class="num">
+												<input id="debits[{{$index}}]" type="text" name="debits" class="form-control ui-num text-right" number-format
+													   ng-model="dbAccount.debitAmount" ng-required="!dbAccount.templateLine" late-validate
+													   aria-label="{{ 'label.input.debit' | translate }} {{ 'label.input.amount' | translate }} {{$index + 1}}">
+												<form-validate valattributeform="freqpostingform" valattribute="debits"></form-validate>
+											</td>
+											<td class="fp-col-action">
+												<button type="button" class="btn btn-ghost btn-icon" ng-click="removeDebitAccount($index)" ng-if="!dbAccount.templateLine"
+														title="{{ 'label.button.remove' | translate }}" aria-label="{{ 'label.button.remove' | translate }}">
+													<i class="fa fa-times" aria-hidden="true"></i>
+												</button>
+											</td>
+										</tr>
+										<tr ng-if="!formData.dbAccounts.length">
+											<td colspan="3" class="ui-empty" translate="label.hint.freqposting.nolines"
+												translate-default="No lines yet."></td>
+										</tr>
+										</tbody>
+									</table>
+								</div>
+								<button type="button" class="btn btn-ghost btn-sm fp-add" ng-click="addDebitAccount()" ng-show="allowDebitEntries">
+									<i class="fa fa-plus" aria-hidden="true"></i> {{ 'label.button.add' | translate }} {{ 'label.input.debit' | translate }}
+								</button>
+							</div>
 
-                              <input id="credits[{{$index}}]" type="text" name="credits" class="input-sm form-control" number-format
-                                     ng-model="crAccount.crAmount" required late-validate>
-                              <a ng-click="removeCrAccount($index)">&nbsp;<i class="fa fa-times "></i></a>
-                              &nbsp;&nbsp;&nbsp;<form-validate valattributeform="freqpostingform" valattribute="credits"/>
-                          </div>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2" for="referenceNumber">{{ 'label.input.referencenumber' | translate }}</label>
+							<!-- Credits -->
+							<div class="fp-side fp-side--credit">
+								<h5 class="fp-side-title">{{ 'label.input.credit' | translate }}</h5>
+								<p class="ui-hint" data-ng-show="formData.rule && !formData.rule.creditAccounts.length"
+								   translate="label.hint.freqposting.noaccounts"
+								   translate-default="This rule defines no accounts on this side."></p>
+								<div class="ui-table-wrap">
+									<table class="ui-table fp-table">
+										<thead>
+										<tr>
+											<th scope="col">{{ 'label.heading.account' | translate }}</th>
+											<th scope="col" class="num fp-col-amount">{{ 'label.heading.amount' | translate }} <span ng-show="formData.currencyCode">({{formData.currencyCode}})</span></th>
+											<th scope="col" class="fp-col-action"><span class="sr-only">{{ 'label.button.remove' | translate }}</span></th>
+										</tr>
+										</thead>
+										<tbody>
+										<tr ng-repeat="crAccount in formData.crAccounts">
+											<td>
+												<div class="form-control ui-readonly fp-fixed-account" ng-if="crAccount.templateLine">
+													<span><span class="fp-code">{{crAccount.select.glCode}}</span> {{crAccount.select.name}}</span>
+													<span class="ui-pill ui-pill--info" translate="label.text.accrule.template" translate-default="Template"></span>
+												</div>
+												<div class="form-control ui-readonly fp-fixed-account"
+													 ng-if="!crAccount.templateLine && formData.rule.creditAccounts.length === 1">
+													<span>{{crAccount.select.name}}</span>
+													<span class="ui-pill ui-pill--muted" translate="label.text.fixedbyrule" translate-default="Fixed by rule"></span>
+												</div>
+												<select ng-if="!crAccount.templateLine" ng-init="crAccount.select = crAccount.select || rule.creditAccounts[0]" class="form-control" ng-model="crAccount.select"
+														ng-options="creditAccount.name for creditAccount in formData.rule.creditAccounts"
+														ng-hide="formData.rule.creditAccounts.length === 1"
+														aria-label="{{ 'label.heading.creditaccount' | translate }} {{$index + 1}}">
+												</select>
+											</td>
+											<td class="num">
+												<input id="credits[{{$index}}]" type="text" name="credits" class="form-control ui-num text-right" number-format
+													   ng-model="crAccount.crAmount" ng-required="!crAccount.templateLine" late-validate
+													   aria-label="{{ 'label.input.credit' | translate }} {{ 'label.input.amount' | translate }} {{$index + 1}}">
+												<form-validate valattributeform="freqpostingform" valattribute="credits"></form-validate>
+											</td>
+											<td class="fp-col-action">
+												<button type="button" class="btn btn-ghost btn-icon" ng-click="removeCrAccount($index)" ng-if="!crAccount.templateLine"
+														title="{{ 'label.button.remove' | translate }}" aria-label="{{ 'label.button.remove' | translate }}">
+													<i class="fa fa-times" aria-hidden="true"></i>
+												</button>
+											</td>
+										</tr>
+										<tr ng-if="!formData.crAccounts.length">
+											<td colspan="3" class="ui-empty" translate="label.hint.freqposting.nolines"
+												translate-default="No lines yet."></td>
+										</tr>
+										</tbody>
+									</table>
+								</div>
+								<button type="button" class="btn btn-ghost btn-sm fp-add" ng-click="addCrAccount()" ng-show="allowCreditEntries">
+									<i class="fa fa-plus" aria-hidden="true"></i> {{ 'label.button.add' | translate }} {{ 'label.input.credit' | translate }}
+								</button>
+							</div>
+						</div>
 
-                        <div class="col-sm-3">
-                            <input type="text" id="referenceNumber" ng-model="formData.referenceNumber" class="form-control">
-                        </div>
-                        <label class="control-label col-sm-2">{{ 'label.input.transactiondate' | translate }}<span class="required">*</span></label>
+						<!-- Live totals -->
+						<div class="ui-summary fp-totals" aria-live="polite">
+							<div class="ui-summary-item">
+								<span class="ui-summary-label" translate="label.heading.totaldebits" translate-default="Total debits"></span>
+								<span class="ui-summary-value">{{ totalDebits() | number:currencyDecimals() }}</span>
+							</div>
+							<div class="ui-summary-item">
+								<span class="ui-summary-label" translate="label.heading.totalcredits" translate-default="Total credits"></span>
+								<span class="ui-summary-value">{{ totalCredits() | number:currencyDecimals() }}</span>
+							</div>
+							<div class="ui-summary-item">
+								<span class="ui-summary-label" translate="label.heading.difference" translate-default="Difference"></span>
+								<span class="ui-summary-value fp-diff" ng-class="{'is-danger': !isBalanced() && hasAmounts()}">
+									{{ difference() | number:currencyDecimals() }}
+									<span class="ui-pill ui-pill--success" ng-show="isBalanced()">
+										<i class="fa fa-check" aria-hidden="true"></i>
+										<span translate="label.status.balanced" translate-default="Balanced"></span>
+									</span>
+									<span class="ui-pill ui-pill--warning" ng-show="!isBalanced() && hasAmounts()">
+										<i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+										<span translate="label.status.unbalanced" translate-default="Unbalanced"></span>
+									</span>
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
 
-                        <div class="col-sm-3">
-                            <input class="date-disable form-control" id="transactionDate" type="text" datepicker-pop="dd MMMM yyyy"
-                                   ng-model="first.date" is-open="opened" min="'2000-01-01'" max="restrictDate"/>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ 'label.anchor.showpaymentdetails' | translate}}</label>
+				<!-- Payment details --------------------------------------------------------------- -->
+				<div class="ui-section">
+					<div class="fp-section-toggle">
+						<h4 class="ui-section-title">{{ 'label.heading.paymentdetails' | translate }}</h4>
+						<button type="button" id="clickToShow" class="btn btn-ghost btn-sm" ng-click="showPaymentDetails=!showPaymentDetails"
+								aria-controls="fpPaymentDetails" aria-expanded="{{showPaymentDetails ? 'true' : 'false'}}">
+							<i ng-show="showPaymentDetails" class="fa fa-chevron-up" aria-hidden="true"></i>
+							<i ng-show="!showPaymentDetails" class="fa fa-chevron-down" aria-hidden="true"></i>
+							{{ 'label.anchor.showpaymentdetails' | translate }}
+						</button>
+					</div>
+					<div id="fpPaymentDetails" uib-collapse="!showPaymentDetails">
+						<div class="ui-grid ui-grid-3">
+							<div class="ui-field">
+								<label for="paymentTypeId">{{'label.input.paymenttype' | translate}}</label>
+								<select id="paymentTypeId" class="form-control" value=""
+										ng-options="paymentType.id as paymentType.name for paymentType in paymentTypes"
+										ng-model="formData.paymentTypeId">
+								</select>
+							</div>
+							<div class="ui-field">
+								<label for="accountNumber">{{ 'label.input.accnum' | translate}}</label>
+								<input id="accountNumber" type="text" ng-model="formData.accountNumber" class="form-control">
+							</div>
+							<div class="ui-field">
+								<label for="checkNumber">{{ 'label.input.checknumber' | translate}}</label>
+								<input id="checkNumber" type="text" ng-model="formData.checkNumber" class="form-control">
+							</div>
+							<div class="ui-field">
+								<label for="routingCode">{{ 'label.input.routingcode' | translate}}</label>
+								<input id="routingCode" type="text" ng-model="formData.routingCode" class="form-control">
+							</div>
+							<div class="ui-field">
+								<label for="receiptNumber">{{ 'label.input.receiptnumber' | translate}}</label>
+								<input id="receiptNumber" type="text" ng-model="formData.receiptNumber" class="form-control">
+							</div>
+							<div class="ui-field">
+								<label for="bankNumber">{{ 'label.input.banknumber' | translate}}</label>
+								<input id="bankNumber" type="text" ng-model="formData.bankNumber" class="form-control">
+							</div>
+						</div>
+					</div>
+				</div>
 
-                        <div class="col-sm-3">
-                            <a id="clickToShow" class="btn btn-primary" ng-click="showPaymentDetails=!showPaymentDetails">
-                                <i ng-show="showPaymentDetails" class="fa fa-minus "></i>
-                                <i ng-show="!showPaymentDetails" class="fa fa-plus "></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div uib-collapse="!showPaymentDetails">
-                        <div class="form-group">
-                            <label class="control-label col-sm-2 ng-binding" for="paymentTypeId">
-                                {{'label.input.paymenttype' | translate}}
-                            </label>
+				<!-- Comments ------------------------------------------------------------------------ -->
+				<div class="ui-section">
+					<div class="ui-field">
+						<label for="comments">{{ 'label.input.comments' | translate }}</label>
+						<textarea id="comments" rows="4" name="comments" ng-model="formData.comments" class="form-control"></textarea>
+					</div>
+				</div>
+			</div>
 
-                            <div class="col-sm-3">
-                                <select id="paymentTypeId" class="form-control ng-pristine ng-valid" value=""
-                                        ng-options="paymentType.id as paymentType.name for paymentType in paymentTypes"
-                                        ng-model="formData.paymentTypeId">
-                                </select>
-                            </div>
-                            <label class="control-label col-sm-2" for="accountNumber">{{ 'label.input.accnum' | translate}}</label>
-
-                            <div class="col-sm-3">
-                                <input id="accountNumber" type="text" ng-model="formData.accountNumber" class="form-control">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label col-sm-2" for="checkNumber">{{ 'label.input.checknumber' | translate}}</label>
-
-                            <div class="col-sm-3">
-                                <input id="checkNumber" type="text" ng-model="formData.checkNumber" class="form-control">
-                            </div>
-                            <label class="control-label col-sm-2" for="routingCode">{{ 'label.input.routingcode' | translate}}</label>
-
-                            <div class="col-sm-3">
-                                <input id="routingCode" type="text" ng-model="formData.routingCode" class="form-control">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label col-sm-2" for="receiptNumber">{{ 'label.input.receiptnumber' | translate}}</label>
-
-                            <div class="col-sm-3">
-                                <input id="receiptNumber" type="text" ng-model="formData.receiptNumber" class="form-control">
-                            </div>
-                            <label class="control-label col-sm-2" for="bankNumber">{{ 'label.input.banknumber' | translate}}</label>
-
-                            <div class="col-sm-3">
-                                <input id="bankNumber" type="text" ng-model="formData.bankNumber" class="form-control">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="control-label col-sm-2">{{ 'label.input.comments' | translate }}</label>
-                        <div class="col-sm-8">
-                            <textarea type="text" rows="8" name="comments" ng-model="formData.comments" class="form-control"></textarea>
-                        </div>
-                    </div>
-                    <div class="col-md-offset-5">
-                        <a id="cancel" href="#/accounting" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
-                        <button id="save" type="submit" class="btn btn-primary" has-permission='CREATE_JOURNALENTRY'>{{ 'label.button.save' | translate }}</button>
-                    </div>
-                </fieldset>
-            </form>
-	</div><!-- /.ca-card -->
+			<div class="ui-form-foot">
+				<a id="cancel" href="#/accounting" class="btn btn-default">{{ 'label.button.cancel' | translate }}</a>
+				<button id="save" type="submit" class="btn btn-primary" ng-disabled="!isBalanced()" has-permission='CREATE_JOURNALENTRY'>{{ 'label.button.save' | translate }}</button>
+			</div>
+		</form>
+	</div>
 
 </div>

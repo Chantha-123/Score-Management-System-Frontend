@@ -83,16 +83,6 @@
 									</span>
 									<form-validate valattributeform="createclientform" valattribute="firstname" />
 								</div>
-								<div class="ui-field form-group" ng-class="{'has-error': createclientform.middlename.$invalid && createclientform.middlename.$dirty}">
-									<label>{{'label.input.middlename' | translate}}</label>
-									<input type="text" id="middlename" name="middlename" ng-model="formData.middlename"
-										   class="form-control" ng-pattern="/(^[A-z])[A-z.'-]*/" />
-									<span ng-show="createclientform.middlename.$invalid && createclientform.middlename.$dirty">
-										<small class="error" ng-show="createclientform.middlename.$error.pattern">
-											{{'validation.msg.client.name.cannot.start.specialchar.ornumber' | translate}}
-										</small>
-									</span>
-								</div>
 								<div class="ui-field form-group" ng-class="{'has-error': createclientform.lastname.$invalid && createclientform.lastname.$dirty}">
 									<label>{{'label.input.lastname' | translate}}<span class="required">*</span></label>
 									<input type="text" id="lastname" name="lastname" ng-model="formData.lastname"
@@ -103,6 +93,16 @@
 										</small>
 									</span>
 									<form-validate valattributeform="createclientform" valattribute="lastname" />
+								</div>
+								<div class="ui-field">
+									<label>{{'label.input.firstnamekh' | translate}}</label>
+									<input type="text" id="firstnameKh" name="firstnameKh" ng-model="formData.firstnameKh"
+										   class="form-control" maxlength="100" lang="km" />
+								</div>
+								<div class="ui-field">
+									<label>{{'label.input.lastnamekh' | translate}}</label>
+									<input type="text" id="lastnameKh" name="lastnameKh" ng-model="formData.lastnameKh"
+										   class="form-control" maxlength="100" lang="km" />
 								</div>
 								<div class="ui-field cc-check-cell">
 									<label class="ui-check" for="isStaff">
@@ -134,13 +134,31 @@
 								<div class="ui-field">
 									<label>{{'label.input.dateofbirth' | translate}}</label>
 									<input id="dateofbirth" type="text" name="dateofbirth" datepicker-pop="dd MMMM yyyy"
-										   ng-model="first.dateOfBirth" is-open="opened1" min="minDate" max="restrictDate" class="form-control" />
+										   ng-model="first.dateOfBirth" is-open="opened1" min="'1900-01-01'" max="restrictDate" class="form-control" />
+								</div>
+								<div class="ui-field">
+									<label>{{'label.input.age' | translate}}</label>
+									<input type="text" class="form-control" readonly tabindex="-1" value="{{first.dateOfBirth | ageFromDob}}" />
 								</div>
 								<div class="ui-field">
 									<label>{{'label.input.gender' | translate}}</label>
 									<select id="genderId" ng-model="formData.genderId" class="form-control"
 											ng-options="gender.id as gender.name for gender in genderOptions" value="{{gender.id}}">
 										<option value="">--{{'label.menu.gender' | translate}}--</option>
+									</select>
+								</div>
+								<div class="ui-field">
+									<label>{{'label.input.education' | translate}}</label>
+									<select id="educationId" ng-model="formData.educationId" class="form-control"
+											ng-options="e.id as (e | codeValueLabel) for e in educationOptions">
+										<option value="">--{{'label.input.education' | translate}}--</option>
+									</select>
+								</div>
+								<div class="ui-field">
+									<label>{{'label.input.maritalstatus' | translate}}</label>
+									<select id="clientMaritalStatusId" ng-model="formData.maritalStatusId" class="form-control"
+											ng-options="m.id as (m | codeValueLabel) for m in clientMaritalStatusOptions">
+										<option value="">--{{'label.input.maritalstatus' | translate}}--</option>
 									</select>
 								</div>
 								<div class="ui-field form-group" ng-class="{'has-error': createclientform.mobileNo.$invalid && createclientform.mobileNo.$dirty}">
@@ -164,7 +182,7 @@
 								<div class="ui-field">
 									<label>{{'label.input.incorporationdate' | translate}}</label>
 									<input id="dateofbirth" type="text" name="dateofbirth" datepicker-pop="dd MMMM yyyy"
-										   ng-model="first.dateOfBirth" is-open="opened1" min="minDate" max="restrictDate" class="form-control" />
+										   ng-model="first.dateOfBirth" is-open="opened1" min="'1900-01-01'" max="restrictDate" class="form-control" />
 								</div>
 								<div class="ui-field">
 									<label>{{'label.input.incorpValidityTillDate' | translate}}</label>
@@ -214,18 +232,18 @@
 							</div>
 							<div class="ui-grid">
 								<div class="ui-field">
-									<label>{{'label.input.clienttype' | translate}}</label>
+									<label>{{'label.input.businesstype' | translate}}</label>
 									<select id="clienttypeId" ng-model="formData.clientTypeId" class="form-control"
-											ng-options="clienttype.id as clienttype.name for clienttype in clienttypeOptions" value="{{clienttype.id}}">
-										<option value="">--{{'label.menu.clienttype' | translate}}--</option>
+											ng-change="formData.clientClassificationId = null"
+											ng-options="b.id as (b | codeValueLabel) for b in clienttypeOptions">
+										<option value="">--{{'label.input.businesstype' | translate}}--</option>
 									</select>
 								</div>
 								<div class="ui-field">
-									<label>{{'label.input.clientclassification' | translate}}</label>
+									<label>{{'label.input.subbusinesstype' | translate}}</label>
 									<select id="clientClassificationId" ng-model="formData.clientClassificationId" class="form-control"
-											ng-options="clientClassification.id as clientClassification.name for clientClassification in clientClassificationOptions"
-											value="{{clientClassification.id}}">
-										<option value="">--{{'label.menu.clientclassification' | translate}}--</option>
+											ng-options="s.id as (s | codeValueLabel) for s in subBusinessTypeOptions[formData.clientTypeId]">
+										<option value="">--{{'label.input.subbusinesstype' | translate}}--</option>
 									</select>
 								</div>
 							</div>
@@ -417,46 +435,32 @@
 									<div class="ui-field">
 										<label>{{ 'label.input.dateofbirth' | translate }}</label>
 										<input type="text" name="familyDob_{{$index}}" datepicker-pop="dd MMMM yyyy"
-											   ng-model="familyArray[$index].dateOfBirth" is-open="opened1"
-											   min="minDate" max="restrictDate" class="form-control" />
+											   ng-model="familyArray[$index].dateOfBirth" is-open="familyArray[$index].dobOpen"
+											   min="'1900-01-01'" max="restrictDate" class="form-control" />
+									</div>
+									<div class="ui-field">
+										<label>{{ 'label.input.age' | translate }}</label>
+										<input type="text" class="form-control" readonly tabindex="-1" value="{{familyArray[$index].dateOfBirth | ageFromDob}}" />
 									</div>
 									<div class="ui-field">
 										<label>{{'label.input.firstname' | translate}}</label>
 										<input type="text" name="familyFirstName_{{$index}}" ng-model="familyArray[$index].firstName" class="form-control">
 									</div>
 									<div class="ui-field">
-										<label>{{'label.input.middlename' | translate}}</label>
-										<input type="text" name="familyMiddleName_{{$index}}" ng-model="familyArray[$index].middleName" class="form-control">
-									</div>
-									<div class="ui-field">
 										<label>{{'label.input.lastname' | translate}}</label>
 										<input type="text" name="familyLastName_{{$index}}" ng-model="familyArray[$index].lastName" class="form-control">
-									</div>
-									<div class="ui-field">
-										<label>{{ 'label.input.age' | translate }}</label>
-										<input type="text" name="familyAge_{{$index}}" ng-model="familyArray[$index].age" class="form-control">
 									</div>
 									<div class="ui-field">
 										<label>{{ 'label.input.mobileNumber' | translate }}</label>
 										<input type="text" name="familyMobile_{{$index}}" ng-model="familyArray[$index].mobileNumber" class="form-control">
 									</div>
 									<div class="ui-field">
-										<label>{{ 'label.input.maritalstatus' | translate }}</label>
-										<select id="maritalStatusId"
-												ng-model="familyArray[$index].maritalStatusId" class="form-control"
-												ng-options="o.id as o.name for o in maritalStatusIdOptions track by o.id"
-												value="formData.maritalStatusId"></select>
+										<label>{{ 'label.input.occupation' | translate }}</label>
+										<input type="text" name="familyOccupation_{{$index}}" ng-model="familyArray[$index].occupation" class="form-control" maxlength="100">
 									</div>
 									<div class="ui-field">
-										<label>{{ 'label.input.profession' | translate }}</label>
-										<select id="professionIdOption"
-												ng-model="familyArray[$index].professionId" class="form-control"
-												ng-options="o.id as o.name for o in professionIdOptions track by o.id"
-												value="formData.professionId"></select>
-									</div>
-									<div class="ui-field">
-										<label>{{ 'label.input.qualification' | translate }}</label>
-										<input type="text" name="familyQualification_{{$index}}" ng-model="familyArray[$index].qualification" class="form-control">
+										<label>{{ 'label.input.monthlyincome' | translate }}</label>
+										<input type="number" min="0" step="any" name="familyIncome_{{$index}}" ng-model="familyArray[$index].income" class="form-control">
 									</div>
 									<div class="ui-field cc-check-cell">
 										<label class="ui-check">

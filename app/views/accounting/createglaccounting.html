@@ -1,102 +1,117 @@
-<div class="content-container" ng-controller="AccCreateGLAccountController">
+<div class="ui-v2 coa-page content-container" ng-controller="AccCreateGLAccountController">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.anchor.createglaccount' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-book"></i>
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
 				<a href="#/accounting">{{'label.anchor.accounting' | translate}}</a>
-			</span>
-			<span class="ca-hero-chip"><i class="fa fa-sitemap"></i>
+				<span class="ui-crumb-sep">/</span>
 				<a href="#/accounting_coa">{{'label.anchor.coa' | translate}}</a>
-			</span>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.anchor.createglaccount' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.createglaccount' | translate}}</h1>
 		</div>
 	</div>
 
-	<div class="ca-card">
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-plus-circle"></i> {{'label.heading.createglaccount' | translate}}
-		</div>
-    <form name="createglaccountingform" novalidate="" class="form-horizontal" rc-submit="submit()">
-        <api-validate></api-validate>
-        <fieldset>
-            <div class="form-group">
-                <label class="control-label col-sm-2 " for="type">{{'label.input.accounttype' | translate}}
-                        </label>
-                <div class="col-sm-2">
-                    <select id="type" ng-model="formData.type" class="form-control"
-                            ng-options="accountType.id as accountType.code | translate for accountType in accountTypes" value="{{accountType.id}}"
-                            ng-change="changeType()" required="required">
-                    </select>
-                </div>
-                <label class="control-label col-sm-4" for="parentId">{{'label.input.parent' | translate}}</label>
-                <div class="col-sm-2">
-                    <select id="parentId" ng-model="formData.parentId" class="form-control"
-                            ng-options="headerType.id as headerType.name for headerType in headerTypes"
-                            value="{{headerType.id}}">
-                        <option value="">{{'label.selectparent' | translate}}</option>
-                    </select>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="control-label col-sm-2 ">{{'label.input.glcode' | translate}}<span
-                        class="required">*</span></label>
-                <div class="col-sm-2">
-                    <input type="text" id="glCode" name="glCode" ng-autofocus="true" ng-model="formData.glCode" class="form-control" required
-                           late-Validate/>
-                </div>
-                <div class="col-sm-2 ">
-                    <form-validate valattributeform="createglaccountingform" valattribute="glCode"/>
-                </div>
-                <label class="control-label col-sm-2" >{{'label.input.accountname' | translate}}<span
-                        class="required">*</span></label>
-                <div class="col-sm-2">
-                    <input id="name" type="text"  name="name"
-                            ng-model="formData.name" class="form-control" required late-Validate/>
-                </div>
-                <div class="col-sm-2">
-                    <form-validate valattributeform="createglaccountingform" valattribute="name"/>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="control-label col-sm-2 " for="usage">{{'label.input.accountusage' | translate}}</label>
+	<div class="ui-card">
+		<form name="createglaccountingform" novalidate="" rc-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
 
-                <div class="col-sm-2">
-                    <select id="usage" ng-model="formData.usage" class="form-control">
-                        <option ng-repeat="usageType in usageTypes" value="{{usageType.id}}">{{''+usageType.code+'' | translate}}</option>
-                    </select>
-                </div>
-                <label class="control-label col-sm-4 " for="tagId">{{'label.input.tag' | translate}}</label>
-                <div class="col-sm-2">
-                    <select id="tagId" ng-model="formData.tagId" class="form-control"
-                            ng-options="type.id as type.name for type in types" value="{{type.id}}">
-                        <option value="">{{'label.selecttag' | translate}}</option>
-                    </select>          </div>
-            </div>
-            <div class="form-group">
-                <label class="control-label col-sm-2" for="manualEntriesAllowed">{{'label.input.manualentriesallowed' |
-                    translate}}</label>
+				<!-- Identity -->
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.identity' | translate}}</h4>
+					</div>
+					<div class="ui-grid">
+						<div class="ui-field">
+							<label for="glCode">{{'label.input.glcode' | translate}}<span class="required">*</span></label>
+							<input type="text" id="glCode" name="glCode" ng-autofocus="true" ng-model="formData.glCode" class="form-control" required
+								   late-Validate/>
+							<form-validate valattributeform="createglaccountingform" valattribute="glCode"></form-validate>
+						</div>
+						<div class="ui-field">
+							<label for="name">{{'label.input.accountname' | translate}}<span class="required">*</span></label>
+							<input id="name" type="text" name="name"
+								   ng-model="formData.name" class="form-control" required late-Validate/>
+							<form-validate valattributeform="createglaccountingform" valattribute="name"></form-validate>
+						</div>
+					</div>
+				</div>
 
-                <div class="col-sm-3">
-                    <label class="checkbox">
-                        <input id="manualEntriesAllowed" type="checkbox" ng-model="formData.manualEntriesAllowed">
-                    </label>
-                </div>
-            </div>
-            <div class="form-group">
-                <label class="control-label col-sm-2" for="description">{{'label.input.description' | translate}}</label>
+				<!-- Classification -->
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.classification' | translate}}</h4>
+					</div>
+					<div class="ui-grid">
+						<div class="ui-field">
+							<label for="type">{{'label.input.accounttype' | translate}}<span class="required">*</span></label>
+							<select id="type" ng-model="formData.type" class="form-control"
+									ng-options="accountType.id as accountType.code | translate for accountType in accountTypes" value="{{accountType.id}}"
+									ng-change="changeType()" required="required">
+							</select>
+						</div>
+						<div class="ui-field">
+							<label for="usage">{{'label.input.accountusage' | translate}}</label>
+							<select id="usage" ng-model="formData.usage" class="form-control">
+								<option ng-repeat="usageType in usageTypes" value="{{usageType.id}}">{{''+usageType.code+'' | translate}}</option>
+							</select>
+						</div>
+						<div class="ui-field">
+							<label for="parentId">{{'label.input.parent' | translate}}</label>
+							<select id="parentId" ng-model="formData.parentId" class="form-control"
+									ng-options="headerType.id as headerType.name for headerType in headerTypes"
+									value="{{headerType.id}}">
+								<option value="">{{'label.selectparent' | translate}}</option>
+							</select>
+							<p class="ui-hint" translate="label.hint.coa.parent" translate-default="Only header accounts of the selected account type are listed."></p>
+						</div>
+						<div class="ui-field">
+							<label for="tagId">{{'label.input.tag' | translate}}</label>
+							<select id="tagId" ng-model="formData.tagId" class="form-control"
+									ng-options="type.id as type.name for type in types" value="{{type.id}}">
+								<option value="">{{'label.selecttag' | translate}}</option>
+							</select>
+						</div>
+					</div>
+				</div>
 
-                <div class="col-sm-8">
-                    <textarea id="description" name="description" ng-model="formData.description" rows="8"
-                              cols="" class="form-control"></textarea>
-                </div>
-            </div>
-            <div class="col-md-offset-5">
-                <a id="cancel" ng-href="{{cancel}}" class="btn btn-default">{{'label.button.cancel' | translate}}</a>
-                <button id="save" type="submit" class="btn btn-primary" has-permission='CREATE_GLACCOUNT'>{{'label.button.save' | translate}}</button>
-            </div>
-        </fieldset>
-    </form>
-	</div><!-- /.ca-card -->
+				<!-- Settings -->
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.glaccount.settings' | translate}}</h4>
+					</div>
+					<div class="ui-grid">
+						<div class="ui-field ui-span-all">
+							<label class="ui-check" for="manualEntriesAllowed">
+								<input id="manualEntriesAllowed" type="checkbox" ng-model="formData.manualEntriesAllowed">
+								{{'label.input.manualentriesallowed' | translate}}
+							</label>
+						</div>
+					</div>
+				</div>
+
+				<!-- Description -->
+				<div class="ui-section">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.description' | translate}}</h4>
+					</div>
+					<div class="ui-grid">
+						<div class="ui-field ui-span-all">
+							<textarea id="description" name="description" ng-model="formData.description" rows="4"
+									  aria-label="{{'label.input.description' | translate}}"
+									  cols="" class="form-control"></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="ui-form-foot">
+				<a id="cancel" ng-href="{{cancel}}" class="btn btn-default">{{'label.button.cancel' | translate}}</a>
+				<button id="save" type="submit" class="btn btn-primary" has-permission='CREATE_GLACCOUNT'>{{'label.button.save' | translate}}</button>
+			</div>
+		</form>
+	</div>
 
 </div>

@@ -114,16 +114,8 @@
                         // inMore: shown in the page header "More" menu instead of as a button
                         inMore: false
                     },
-                    {
-                        name: "label.button.newloan",
-                        href: "#/newclientloanaccount",
-                        icon: "fa fa-plus",
-                        taskPermissionName: "CREATE_LOAN",
-                        // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
-                        btnClass: "btn-primary",
-                        // inMore: shown in the page header "More" menu instead of as a button
-                        inMore: false
-                    },
+                    // "New Loan" (#/newclientloanaccount) removed: the onboarding
+                    // "New Loan Wizard" button in viewclient.html is the main action.
                     // {
                     //     name: "label.button.newsaving",
                     //     href: "#/new_client_saving_application",
