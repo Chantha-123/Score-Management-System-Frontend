@@ -60,12 +60,12 @@
 				<!-- PERSON fields -->
 				<div class="ui-grid" ng-hide="showNonPersonOptions">
 					<div class="ui-field form-group" ng-class="{'has-error': editclientform.firstname.$invalid && editclientform.firstname.$dirty}">
-						<label for="firstname">{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
+						<label for="firstname">{{ 'label.input.firstnameen' | translate }}<span class="required">*</span></label>
 						<input type="text" id="firstname" name="firstname" ng-model="formData.firstname" class="form-control" required late-Validate/>
 						<form-validate valattributeform="editclientform" valattribute="firstname"/>
 					</div>
 					<div class="ui-field form-group" ng-class="{'has-error': editclientform.lastname.$invalid && editclientform.lastname.$dirty}">
-						<label for="lastname">{{ 'label.input.lastname' | translate }}<span class="required">*</span></label>
+						<label for="lastname">{{ 'label.input.lastnameen' | translate }}<span class="required">*</span></label>
 						<input type="text" id="lastname" name="lastname" ng-model="formData.lastname" class="form-control" required late-Validate/>
 						<form-validate valattributeform="editclientform" valattribute="lastname"/>
 					</div>
@@ -274,61 +274,6 @@
 							</select>
 						</div>
 					</div>
-				</div>
-
-				<!-- Birth Address -->
-				<div class="cc-sub">
-					<div class="cc-sub-head">
-						<span class="cc-sub-title"><i class="fa fa-map-pin"></i> {{'label.heading.onboarding.birthaddress' | translate}}</span>
-						<span class="cc-sub-actions">
-							<label class="ui-check cc-check-sm">
-								<input type="checkbox" ng-model="birth.sameAsLiving" ng-change="birth.sameAsLiving && copylLivingToBirth()">
-								{{'label.button.onboarding.sameasliving' | translate}}
-							</label>
-							<button type="button" class="btn btn-ghost btn-sm" ng-click="clearBirthAddress()">
-								<i class="fa fa-times"></i> {{'label.button.clear' | translate}}
-							</button>
-						</span>
-					</div>
-					<div class="cc-sub-body ui-grid" ng-hide="birth.sameAsLiving">
-						<div class="ui-field">
-							<label>{{'label.input.province' | translate}}</label>
-							<select chosen="geoProvinces" ng-model="birth.provinceId" class="form-control"
-									ng-options="p.id as p.nameEng for p in geoProvinces"
-									ng-change="onBirthProvinceChange()">
-								<option value="">--{{'label.input.province' | translate}}--</option>
-							</select>
-						</div>
-						<div class="ui-field">
-							<label>{{'label.input.district' | translate}}</label>
-							<select chosen="birth.districts" ng-model="birth.districtId" class="form-control"
-									ng-options="d.id as d.nameEng for d in birth.districts"
-									ng-change="onBirthDistrictChange()"
-									ng-disabled="!birth.provinceId">
-								<option value="">--{{'label.input.district' | translate}}--</option>
-							</select>
-						</div>
-						<div class="ui-field">
-							<label>{{'label.input.commune' | translate}}</label>
-							<select chosen="birth.communes" ng-model="birth.communeId" class="form-control"
-									ng-options="c.id as c.nameEng for c in birth.communes"
-									ng-change="onBirthCommuneChange()"
-									ng-disabled="!birth.districtId">
-								<option value="">--{{'label.input.commune' | translate}}--</option>
-							</select>
-						</div>
-						<div class="ui-field">
-							<label>{{'label.input.village' | translate}}</label>
-							<select chosen="birth.villages" ng-model="birth.villageId" class="form-control"
-									ng-options="v.id as v.nameEng for v in birth.villages"
-									ng-disabled="!birth.communeId">
-								<option value="">--{{'label.input.village' | translate}}--</option>
-							</select>
-						</div>
-					</div>
-					<p class="cc-sub-body ui-hint" ng-show="birth.sameAsLiving">
-						<i class="fa fa-check-circle text-success"></i> {{'label.button.onboarding.sameasliving' | translate}}
-					</p>
 				</div>
 			</div>
 

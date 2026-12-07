@@ -11,9 +11,8 @@
             scope.showNonPersonOptions = false;
             scope.clientPersonId = 1;
 
-            // Geography – Living Address & Birth Address
+            // Geography – Living Address
             scope.living = { provinceId: null, districtId: null, communeId: null, villageId: null, districts: [], communes: [], villages: [] };
-            scope.birth  = { provinceId: null, districtId: null, communeId: null, villageId: null, districts: [], communes: [], villages: [] };
             scope.geoProvinces = [];
 
             resourceFactory.provinceResource.getAllProvinces(function (data) {
@@ -65,31 +64,6 @@
             scope.clearLivingAddress = function () {
                 scope.living.provinceId = null; scope.living.districtId = null; scope.living.communeId = null; scope.living.villageId = null;
                 scope.living.districts = []; scope.living.communes = []; scope.living.villages = [];
-            };
-
-            scope.onBirthProvinceChange = function () {
-                scope.birth.districtId = null; scope.birth.communeId = null; scope.birth.villageId = null;
-                scope.birth.districts = []; scope.birth.communes = []; scope.birth.villages = [];
-                if (scope.birth.provinceId) {
-                    resourceFactory.districtResource.getByProvince({ provinceId: scope.birth.provinceId }, function (data) { scope.birth.districts = data; });
-                }
-            };
-            scope.onBirthDistrictChange = function () {
-                scope.birth.communeId = null; scope.birth.villageId = null;
-                scope.birth.communes = []; scope.birth.villages = [];
-                if (scope.birth.districtId) {
-                    resourceFactory.communeResource.getByDistrict({ districtId: scope.birth.districtId }, function (data) { scope.birth.communes = data; });
-                }
-            };
-            scope.onBirthCommuneChange = function () {
-                scope.birth.villageId = null; scope.birth.villages = [];
-                if (scope.birth.communeId) {
-                    resourceFactory.villageResource.getByCommune({ communeId: scope.birth.communeId }, function (data) { scope.birth.villages = data; });
-                }
-            };
-            scope.clearBirthAddress = function () {
-                scope.birth.provinceId = null; scope.birth.districtId = null; scope.birth.communeId = null; scope.birth.villageId = null;
-                scope.birth.districts = []; scope.birth.communes = []; scope.birth.villages = [];
             };
 
             resourceFactory.clientResource.get({clientId: routeParams.id, template:'true', staffInSelectedOfficeOnly:true}, function (data) {
@@ -193,9 +167,6 @@
                 if (data.villageId) {
                     scope.prefillGeoAddress('living', data.villageId);
                 }
-                if (data.birthVillageId) {
-                    scope.prefillGeoAddress('birth', data.birthVillageId);
-                }
 
             });
 
@@ -238,7 +209,6 @@
                 }
 
                 this.formData.villageId = scope.living.villageId || null;
-                this.formData.birthVillageId = scope.birth.villageId || null;
 
                 resourceFactory.clientResource.update({'clientId': routeParams.id}, this.formData, function (data) {
                     location.path('/viewclient/' + routeParams.id);

@@ -73,7 +73,7 @@
 							<!-- PERSON identity -->
 							<div class="ui-grid" ng-hide="showNonPersonOptions">
 								<div class="ui-field form-group" ng-class="{'has-error': createclientform.firstname.$invalid && createclientform.firstname.$dirty}">
-									<label>{{ 'label.input.firstname' | translate }}<span class="required">*</span></label>
+									<label>{{ 'label.input.firstnameen' | translate }}<span class="required">*</span></label>
 									<input type="text" id="firstname" name="firstname" ng-model="formData.firstname"
 										   class="form-control" required ng-pattern="/(^[A-z])[A-z.'-]*/" late-Validate />
 									<span ng-show="createclientform.firstname.$invalid && createclientform.firstname.$dirty">
@@ -84,7 +84,7 @@
 									<form-validate valattributeform="createclientform" valattribute="firstname" />
 								</div>
 								<div class="ui-field form-group" ng-class="{'has-error': createclientform.lastname.$invalid && createclientform.lastname.$dirty}">
-									<label>{{'label.input.lastname' | translate}}<span class="required">*</span></label>
+									<label>{{'label.input.lastnameen' | translate}}<span class="required">*</span></label>
 									<input type="text" id="lastname" name="lastname" ng-model="formData.lastname"
 										   class="form-control" ng-pattern="/(^[A-z])[A-z.'-]*/" required late-Validate />
 									<span ng-show="createclientform.lastname.$invalid && createclientform.lastname.$dirty">
@@ -344,138 +344,6 @@
 								</div>
 							</div>
 
-							<!-- Birth Address -->
-							<div class="cc-sub">
-								<div class="cc-sub-head">
-									<span class="cc-sub-title"><i class="fa fa-map-pin"></i> {{'label.heading.onboarding.birthaddress' | translate}}</span>
-									<span class="cc-sub-actions">
-										<label class="ui-check cc-check-sm">
-											<input type="checkbox" ng-model="birth.sameAsLiving" ng-change="birth.sameAsLiving && copyLivingToBirth()">
-											{{'label.button.onboarding.sameasliving' | translate}}
-										</label>
-										<button type="button" class="btn btn-ghost btn-sm" ng-click="clearBirthAddress()">
-											<i class="fa fa-times"></i> {{'label.button.clear' | translate}}
-										</button>
-									</span>
-								</div>
-								<div class="cc-sub-body ui-grid" ng-hide="birth.sameAsLiving">
-									<div class="ui-field">
-										<label>{{'label.input.province' | translate}}</label>
-										<select chosen="geoProvinces" ng-model="birth.provinceId" class="form-control"
-												ng-options="p.id as p.nameEng for p in geoProvinces"
-												ng-change="onBirthProvinceChange()">
-											<option value="">--{{'label.input.province' | translate}}--</option>
-										</select>
-									</div>
-									<div class="ui-field">
-										<label>{{'label.input.district' | translate}}</label>
-										<select chosen="birth.districts" ng-model="birth.districtId" class="form-control"
-												ng-options="d.id as d.nameEng for d in birth.districts"
-												ng-change="onBirthDistrictChange()"
-												ng-disabled="!birth.provinceId">
-											<option value="">--{{'label.input.district' | translate}}--</option>
-										</select>
-									</div>
-									<div class="ui-field">
-										<label>{{'label.input.commune' | translate}}</label>
-										<select chosen="birth.communes" ng-model="birth.communeId" class="form-control"
-												ng-options="c.id as c.nameEng for c in birth.communes"
-												ng-change="onBirthCommuneChange()"
-												ng-disabled="!birth.districtId">
-											<option value="">--{{'label.input.commune' | translate}}--</option>
-										</select>
-									</div>
-									<div class="ui-field">
-										<label>{{'label.input.village' | translate}}</label>
-										<select chose="birth.villages" ng-model="birth.villageId" class="form-control"
-												ng-options="v.id as v.nameEng for v in birth.villages"
-												ng-disabled="!birth.communeId">
-											<option value="">--{{'label.input.village' | translate}}--</option>
-										</select>
-									</div>
-								</div>
-								<p class="cc-sub-body ui-hint" ng-show="birth.sameAsLiving">
-									<i class="fa fa-check-circle text-success"></i> {{'label.button.onboarding.sameasliving' | translate}}
-								</p>
-							</div>
-						</div>
-
-						<!-- ══ Family Members ══ -->
-						<div class="ui-section">
-							<div class="ui-section-head">
-								<h4 class="ui-section-title">{{ 'label.heading.familymembers' | translate }}</h4>
-							</div>
-
-							<div ng-repeat="family in familyArray" class="cc-sub">
-								<div class="cc-sub-head">
-									<span class="cc-sub-title">
-										<span class="ui-pill ui-pill--muted">{{familyArray[$index].relationshipName || ('label.input.relationship' | translate)}}</span>
-										<span class="cc-member-name">{{familyArray[$index].firstName}} {{familyArray[$index].lastName}}</span>
-									</span>
-									<button type="button" ng-click="removeFamilyMember($index)" class="btn btn-ghost btn-icon"
-											uib-tooltip="{{'label.remove.row' | translate}}" aria-label="{{'label.remove.row' | translate}}">
-										<i class="fa fa-trash"></i>
-									</button>
-								</div>
-								<div class="cc-sub-body ui-grid ui-grid-3">
-									<div class="ui-field">
-										<label>{{ 'label.input.relationship' | translate }}<span class="required">*</span></label>
-										<select id="relationshipIdOption"
-												ng-model="familyArray[$index].relationshipId" class="form-control"
-												ng-options="o.id as o.name for o in relationshipIdOptions track by o.id"
-												value="formData.relationshipId"></select>
-									</div>
-									<div class="ui-field">
-										<label>{{ 'label.input.gender' | translate }}</label>
-										<select id="genderIdOption"
-												ng-model="familyArray[$index].genderId" class="form-control"
-												ng-options="o.id as o.name for o in genderIdOptions track by o.id"
-												value="formData.genderId"></select>
-									</div>
-									<div class="ui-field">
-										<label>{{ 'label.input.dateofbirth' | translate }}</label>
-										<input type="text" name="familyDob_{{$index}}" datepicker-pop="dd MMMM yyyy"
-											   ng-model="familyArray[$index].dateOfBirth" is-open="familyArray[$index].dobOpen"
-											   min="'1900-01-01'" max="restrictDate" class="form-control" />
-									</div>
-									<div class="ui-field">
-										<label>{{ 'label.input.age' | translate }}</label>
-										<input type="text" class="form-control" readonly tabindex="-1" value="{{familyArray[$index].dateOfBirth | ageFromDob}}" />
-									</div>
-									<div class="ui-field">
-										<label>{{'label.input.firstname' | translate}}</label>
-										<input type="text" name="familyFirstName_{{$index}}" ng-model="familyArray[$index].firstName" class="form-control">
-									</div>
-									<div class="ui-field">
-										<label>{{'label.input.lastname' | translate}}</label>
-										<input type="text" name="familyLastName_{{$index}}" ng-model="familyArray[$index].lastName" class="form-control">
-									</div>
-									<div class="ui-field">
-										<label>{{ 'label.input.mobileNumber' | translate }}</label>
-										<input type="text" name="familyMobile_{{$index}}" ng-model="familyArray[$index].mobileNumber" class="form-control">
-									</div>
-									<div class="ui-field">
-										<label>{{ 'label.input.occupation' | translate }}</label>
-										<input type="text" name="familyOccupation_{{$index}}" ng-model="familyArray[$index].occupation" class="form-control" maxlength="100">
-									</div>
-									<div class="ui-field">
-										<label>{{ 'label.input.monthlyincome' | translate }}</label>
-										<input type="number" min="0" step="any" name="familyIncome_{{$index}}" ng-model="familyArray[$index].income" class="form-control">
-									</div>
-									<div class="ui-field cc-check-cell">
-										<label class="ui-check">
-											<input type="checkbox" name="familyDependent_{{$index}}" ng-model="familyArray[$index].isDependent">
-											{{ 'label.input.isDependent' | translate }}
-										</label>
-									</div>
-								</div>
-							</div>
-
-							<div>
-								<button type="button" class="btn btn-ghost" ng-click="addFamilyMember()">
-									<i class="fa fa-plus"></i> {{'label.button.addfamilymember' | translate}}
-								</button>
-							</div>
 						</div>
 
 						<!-- ══ Fineract Address (optional) ══ -->

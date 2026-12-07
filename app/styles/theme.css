@@ -3258,6 +3258,10 @@ html:lang(km) .ui-v2 .ui-table th { text-transform: none; letter-spacing: 0; fon
 }
 
 /* Mode chooser */
+.ui-v2.ob-page .ob-modebar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ui-v2.ob-page .ob-modebar .btn-group .btn { min-width: 170px; }
+.ui-v2.ob-page .ob-modebar-customer { display: inline-flex; align-items: center; gap: 6px; color: var(--n-700); }
+.ui-v2.ob-page .ob-modebar-customer a { margin-left: 8px; }
 .ui-v2.ob-page .ob-choice {
   flex-direction: column; gap: 6px; height: auto; padding: 22px 16px; white-space: normal; line-height: 1.4;
 }

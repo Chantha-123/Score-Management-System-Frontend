@@ -70,6 +70,7 @@
 					<i class="fa fa-user-plus fa-2x"></i>
 					<strong>{{'label.button.onboarding.newcustomer' | translate}}</strong>
 					<small class="text-muted">{{'label.onboarding.choose.new' | translate}}</small>
+					<small class="text-success" ng-if="hasNewDraft"><i class="fa fa-history"></i> {{'label.onboarding.choose.draft' | translate}}</small>
 				</button>
 				<button type="button" class="btn btn-default btn-block ob-choice" ng-click="chooseMode('existing')">
 					<i class="fa fa-user-circle fa-2x"></i>
@@ -82,16 +83,22 @@
 
 	<div ng-if="!ui.result && mode">
 
-		<!-- ═══════════════ Mode bar: which path this form started on, and switching to the other ═══════════════ -->
-		<div class="alert alert-info ob-modebar">
-			<span ng-show="mode == 'new'"><i class="fa fa-user-plus"></i> {{'label.button.onboarding.newcustomer' | translate}}</span>
-			<span ng-show="mode == 'existing'"><i class="fa fa-user-circle"></i> {{'label.button.onboarding.existingcustomer' | translate}}</span>
-			<button type="button" class="btn btn-default btn-xs pull-right" ng-show="mode == 'new'" ng-click="switchToExisting()">
-				<i class="fa fa-exchange"></i> {{'label.button.onboarding.switchtoexisting' | translate}}
-			</button>
-			<button type="button" class="btn btn-default btn-xs pull-right" ng-show="mode == 'existing'" ng-click="switchToNew()" has-permission="CREATE_CLIENT">
-				<i class="fa fa-exchange"></i> {{'label.button.onboarding.switchtonew' | translate}}
-			</button>
+		<!-- ═══════════════ Mode toggle: switch between new and existing customer at any step (each keeps its own draft) ═══════════════ -->
+		<div class="ob-modebar">
+			<div class="btn-group" role="group">
+				<button type="button" class="btn" ng-class="mode == 'new' ? 'btn-primary' : 'btn-default'"
+						ng-click="mode == 'new' ? goTo('client') : switchToNew()" has-permission="CREATE_CLIENT">
+					<i class="fa fa-user-plus"></i> {{'label.button.onboarding.newcustomer' | translate}}
+				</button>
+				<button type="button" class="btn" ng-class="mode == 'existing' ? 'btn-primary' : 'btn-default'"
+						ng-click="mode == 'existing' ? goTo('customer') : switchToExisting()">
+					<i class="fa fa-user-circle"></i> {{'label.button.onboarding.existingcustomer' | translate}}
+				</button>
+			</div>
+			<span class="ob-modebar-customer" ng-if="mode == 'existing' && customer.data">
+				<i class="fa fa-user"></i> <strong>{{customer.data.displayName}}</strong> · {{customer.data.accountNo}}
+				<a href="" ng-click="goTo('customer')"><i class="fa fa-exchange"></i> {{'label.button.onboarding.changecustomer' | translate}}</a>
+			</span>
 		</div>
 
 		<!-- ═══════════════ Notices ═══════════════ -->
@@ -138,15 +145,19 @@
 			</div>
 			<div class="ui-card-body">
 
-				<div class="ui-grid ui-grid-1" ng-if="!customer.data && !customer.loading && !customer.error">
+				<!-- Search stays available after a customer is picked, so the customer can be changed at any time -->
+				<div class="ui-grid ui-grid-1" ng-if="!customer.loading">
 					<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.customer.required') > -1}">
-						<label>{{'label.onboarding.customer.search' | translate}} <span class="required">*</span></label>
+						<label>
+							<span ng-if="!customer.data">{{'label.onboarding.customer.search' | translate}} <span class="required">*</span></span>
+							<span ng-if="customer.data"><i class="fa fa-exchange"></i> {{'label.button.onboarding.changecustomer' | translate}}</span>
+						</label>
 						<input type="text" ng-model="customerSearch.selected" class="form-control" autocomplete="off"
 							   typeahead-editable="false" typeahead-wait-ms="300" typeahead-min-length="2"
 							   uib-typeahead="c as (c.displayName + ' (' + (c.accountNo || c.id) + ')' + (c.mobileNo ? ' · ' + c.mobileNo : '')) for c in searchClients($viewValue)"
 							   typeahead-on-select="pickCustomer($item)"
 							   placeholder="{{'label.onboarding.customer.search' | translate}}" />
-						<p class="ui-hint">{{'label.onboarding.customer.search.hint' | translate}}</p>
+						<p class="ui-hint" ng-if="!customer.data">{{'label.onboarding.customer.search.hint' | translate}}</p>
 						<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.customer.required') > -1">{{'validation.msg.onboarding.customer.required' | translate}}</small>
 					</div>
 				</div>
@@ -262,12 +273,12 @@
 					</div>
 					<div class="ui-grid ui-grid-3" ng-if="ob.client.legalFormId == 1">
 						<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.name.required') > -1 && !ob.client.firstname}">
-							<label>{{'label.input.firstname' | translate}} <span class="required">*</span></label>
+							<label>{{'label.input.firstnameen' | translate}} <span class="required">*</span></label>
 							<input type="text" ng-model="ob.client.firstname" class="form-control" />
 							<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.name.required') > -1 && !ob.client.firstname">{{'validation.msg.onboarding.name.required' | translate}}</small>
 						</div>
 						<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.name.required') > -1 && !ob.client.lastname}">
-							<label>{{'label.input.lastname' | translate}} <span class="required">*</span></label>
+							<label>{{'label.input.lastnameen' | translate}} <span class="required">*</span></label>
 							<input type="text" ng-model="ob.client.lastname" class="form-control" />
 							<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.name.required') > -1 && !ob.client.lastname">{{'validation.msg.onboarding.name.required' | translate}}</small>
 						</div>
@@ -323,79 +334,6 @@
 					</div>
 				</div>
 
-				<!-- Family members: same fields as Create Client -->
-				<div class="ui-section" ng-if="ob.client.legalFormId == 1">
-					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.familymembers' | translate}}</h4>
-					</div>
-					<div class="ob-sub" ng-repeat="row in ob.client.family">
-						<div class="ob-sub-head">
-							<span class="ob-sub-title">{{$index + 1}}. {{row.firstName}} {{row.lastName}}</span>
-							<span class="ob-sub-actions">
-								<button type="button" class="btn btn-ghost btn-icon" ng-click="removeFamilyMember($index)"
-										uib-tooltip="{{'label.button.remove' | translate}}" aria-label="{{'label.button.remove' | translate}}">
-									<i class="fa fa-trash"></i>
-								</button>
-							</span>
-						</div>
-						<div class="ui-grid ui-grid-3">
-							<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.family.incomplete') > -1 && !row.relationshipId}">
-								<label>{{'label.input.relationship' | translate}} <span class="required">*</span></label>
-								<select ng-model="row.relationshipId" class="form-control"
-										ng-options="o.id as (o | codeValueLabel) for o in clientTemplate.familyMemberOptions.relationshipIdOptions"></select>
-							</div>
-							<div class="ui-field">
-								<label>{{'label.input.gender' | translate}}</label>
-								<select ng-model="row.genderId" class="form-control"
-										ng-options="o.id as (o | codeValueLabel) for o in clientTemplate.familyMemberOptions.genderIdOptions">
-									<option value="">--{{'label.menu.gender' | translate}}--</option>
-								</select>
-							</div>
-							<div class="ui-field">
-								<label>{{'label.input.dateofbirth' | translate}}</label>
-								<input type="text" datepicker-pop="dd MMMM yyyy" ng-model="row.dateOfBirth" is-open="ui.open['familydob' + $index]"
-									   min="'1900-01-01'" max="today" class="form-control" />
-							</div>
-							<div class="ui-field">
-								<label>{{'label.input.age' | translate}}</label>
-								<input type="text" class="form-control" readonly tabindex="-1" value="{{row.dateOfBirth | ageFromDob}}" />
-							</div>
-							<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.family.incomplete') > -1 && !row.firstName}">
-								<label>{{'label.input.firstname' | translate}} <span class="required">*</span></label>
-								<input type="text" ng-model="row.firstName" class="form-control" />
-							</div>
-							<div class="ui-field">
-								<label>{{'label.input.lastname' | translate}}</label>
-								<input type="text" ng-model="row.lastName" class="form-control" />
-							</div>
-							<div class="ui-field">
-								<label>{{'label.input.mobileNumber' | translate}}</label>
-								<input type="text" ng-model="row.mobileNumber" class="form-control" />
-							</div>
-							<div class="ui-field">
-								<label>{{'label.input.occupation' | translate}}</label>
-								<input type="text" ng-model="row.occupation" class="form-control" maxlength="100" />
-							</div>
-							<div class="ui-field">
-								<label>{{'label.input.monthlyincome' | translate}}</label>
-								<input type="number" min="0" step="any" ng-model="row.income" class="form-control" />
-							</div>
-							<div class="ui-field">
-								<label aria-hidden="true">&nbsp;</label>
-								<label class="ui-check">
-									<input type="checkbox" ng-model="row.isDependent"> {{'label.input.isDependent' | translate}}
-								</label>
-							</div>
-						</div>
-					</div>
-					<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.family.incomplete') > -1">{{'validation.msg.onboarding.family.incomplete' | translate}}</small>
-					<div>
-						<button type="button" class="btn btn-ghost" ng-click="addFamilyMember()">
-							<i class="fa fa-plus"></i> {{'label.button.addfamilymember' | translate}}
-						</button>
-					</div>
-				</div>
-
 				<div class="ui-section">
 					<div class="ui-section-head">
 						<h4 class="ui-section-title">{{'label.heading.onboarding.livingaddress' | translate}}</h4>
@@ -420,37 +358,6 @@
 							<label>{{'label.input.village' | translate}}</label>
 							<select ng-model="ob.living.villageId" class="form-control" ng-disabled="!ob.living.communeId"
 									ng-options="v.id as v.nameEng for v in ob.living.villages"><option value="">--{{'label.input.village' | translate}}--</option></select>
-						</div>
-					</div>
-				</div>
-
-				<div class="ui-section">
-					<div class="ui-section-head ob-section-head-row">
-						<h4 class="ui-section-title">{{'label.heading.onboarding.birthaddress' | translate}}</h4>
-						<button type="button" class="btn btn-ghost btn-sm" ng-click="ob.birth.provinceId = ob.living.provinceId; onProvinceChange(ob.birth); ob.birth.districtId = ob.living.districtId; onDistrictChange(ob.birth); ob.birth.communeId = ob.living.communeId; onCommuneChange(ob.birth); ob.birth.villageId = ob.living.villageId;">
-							<i class="fa fa-clone"></i> {{'label.button.onboarding.sameasliving' | translate}}
-						</button>
-					</div>
-					<div class="ui-grid ob-grid-4">
-						<div class="ui-field">
-							<label>{{'label.input.province' | translate}}</label>
-							<select ng-model="ob.birth.provinceId" class="form-control" ng-change="onProvinceChange(ob.birth)"
-									ng-options="p.id as p.nameEng for p in opt.provinces"><option value="">--{{'label.input.province' | translate}}--</option></select>
-						</div>
-						<div class="ui-field">
-							<label>{{'label.input.district' | translate}}</label>
-							<select ng-model="ob.birth.districtId" class="form-control" ng-change="onDistrictChange(ob.birth)" ng-disabled="!ob.birth.provinceId"
-									ng-options="d.id as d.nameEng for d in ob.birth.districts"><option value="">--{{'label.input.district' | translate}}--</option></select>
-						</div>
-						<div class="ui-field">
-							<label>{{'label.input.commune' | translate}}</label>
-							<select ng-model="ob.birth.communeId" class="form-control" ng-change="onCommuneChange(ob.birth)" ng-disabled="!ob.birth.districtId"
-									ng-options="c.id as c.nameEng for c in ob.birth.communes"><option value="">--{{'label.input.commune' | translate}}--</option></select>
-						</div>
-						<div class="ui-field">
-							<label>{{'label.input.village' | translate}}</label>
-							<select ng-model="ob.birth.villageId" class="form-control" ng-disabled="!ob.birth.communeId"
-									ng-options="v.id as v.nameEng for v in ob.birth.villages"><option value="">--{{'label.input.village' | translate}}--</option></select>
 						</div>
 					</div>
 				</div>
@@ -668,11 +575,11 @@
 						</div>
 						<div ng-if="row.mode == 'new'" class="ui-grid ui-grid-3">
 							<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.party.incomplete') > -1 && !row.firstname}">
-								<label>{{'label.input.firstname' | translate}} <span class="required">*</span></label>
+								<label>{{'label.input.firstnameen' | translate}} <span class="required">*</span></label>
 								<input type="text" ng-model="row.firstname" class="form-control" />
 							</div>
 							<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.party.incomplete') > -1 && !row.lastname}">
-								<label>{{'label.input.lastname' | translate}} <span class="required">*</span></label>
+								<label>{{'label.input.lastnameen' | translate}} <span class="required">*</span></label>
 								<input type="text" ng-model="row.lastname" class="form-control" />
 							</div>
 							<div class="ui-field">
@@ -753,11 +660,11 @@
 						</div>
 						<div ng-if="row.mode == 'new'" class="ui-grid ui-grid-3">
 							<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.party.incomplete') > -1 && !row.firstname}">
-								<label>{{'label.input.firstname' | translate}} <span class="required">*</span></label>
+								<label>{{'label.input.firstnameen' | translate}} <span class="required">*</span></label>
 								<input type="text" ng-model="row.firstname" class="form-control" />
 							</div>
 							<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.party.incomplete') > -1 && !row.lastname}">
-								<label>{{'label.input.lastname' | translate}} <span class="required">*</span></label>
+								<label>{{'label.input.lastnameen' | translate}} <span class="required">*</span></label>
 								<input type="text" ng-model="row.lastname" class="form-control" />
 							</div>
 							<div class="ui-field">
@@ -906,17 +813,17 @@
 							</div>
 							<div class="ui-field">
 								<label>{{'label.input.amortization' | translate}}</label>
-								<select ng-model="ob.loan.amortizationType" class="form-control" ng-disabled="!canOverride('amortizationType')"
+								<select ng-model="ob.loan.amortizationType" class="form-control" ng-disabled="true"
 										ng-options="t.id as t.value for t in loanTemplate.amortizationTypeOptions"></select>
 							</div>
 							<div class="ui-field">
 								<label>{{'label.input.interestcalculationperiod' | translate}}</label>
-								<select ng-model="ob.loan.interestCalculationPeriodType" class="form-control" ng-disabled="!canOverride('interestCalculationPeriodType')"
+								<select ng-model="ob.loan.interestCalculationPeriodType" class="form-control" ng-disabled="true"
 										ng-options="t.id as t.value for t in loanTemplate.interestCalculationPeriodTypeOptions"></select>
 							</div>
 							<div class="ui-field">
 								<label>{{'label.input.repaymentstrategy' | translate}}</label>
-								<select ng-model="ob.loan.transactionProcessingStrategyId" class="form-control" ng-disabled="!canOverride('transactionProcessingStrategyId')"
+								<select ng-model="ob.loan.transactionProcessingStrategyId" class="form-control" ng-disabled="true"
 										ng-options="t.id as t.name for t in loanTemplate.transactionProcessingStrategyOptions"></select>
 							</div>
 							<div class="ui-field">
@@ -1108,8 +1015,6 @@
 							<dd ng-if-end lang="km">{{ob.client.lastnameKh}} {{ob.client.firstnameKh}}</dd>
 							<dt ng-if-start="ob.client.clientTypeId">{{'label.input.businesstype' | translate}}</dt>
 							<dd ng-if-end>{{findById(clientTemplate.clientTypeOptions, ob.client.clientTypeId) | codeValueLabel}}<span ng-if="ob.client.clientClassificationId"> / {{findById(clientTemplate.clientClassificationOptions, ob.client.clientClassificationId) | codeValueLabel}}</span></dd>
-							<dt ng-if-start="ob.client.legalFormId == 1 && ob.client.family.length">{{'label.heading.familymembers' | translate}}</dt>
-							<dd ng-if-end>{{ob.client.family.length}}</dd>
 							<dt>{{'label.input.office' | translate}}</dt><dd>{{findById(opt.offices, ob.client.officeId).name}}</dd>
 							<dt>{{'label.input.activationdate' | translate}}</dt><dd>{{ob.client.activationDate | DateFormat}}</dd>
 							<dt>{{'label.input.village' | translate}}</dt><dd>{{findById(ob.living.villages, ob.living.villageId).nameEng || '—'}}</dd>

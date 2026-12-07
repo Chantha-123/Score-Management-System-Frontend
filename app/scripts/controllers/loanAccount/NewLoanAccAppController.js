@@ -90,6 +90,8 @@
                     scope.disabled = false;
                     scope.formData.isEqualAmortization = false;
                     scope.formData.amortizationType = 0;
+                    scope.prevInterestType = null;
+                    scope.applyInterestTypeRules();
                 });
 
                 resourceFactory.loanResource.get({resourceType: 'template', templateType: 'collateral', productId: loanProductId, fields: 'id,loanCollateralOptions'}, function (data) {
@@ -255,34 +257,43 @@
                 scope.loandetails = angular.extend(scope.loandetails,newVal);
             },true);
 
+            // Interest method (0 declining balance, 1 flat, 3 balloon, 4 semi-balloon, 5 amortization, 6 amortization fee)
+            // decides amortization and interest calculation period; those selects (and repayment strategy) are locked.
+            //   declining balance / balloon / semi-balloon -> equal principal payments + daily
+            //   any other method                            -> equal installments
+            //   balloon: grace on principal = loan term - 1; leaving balloon clears it
+            scope.applyInterestTypeRules = function () {
+                var f = scope.formData;
+                var type = parseInt(f.interestType, 10);
+                if (type === 0 || type === 3 || type === 4) {
+                    f.isEqualAmortization = false;
+                    f.amortizationType = 0;          // equal principal payments
+                    f.interestCalculationPeriodType = 0;  // daily
+                } else {
+                    f.amortizationType = 1;          // equal installments
+                    if (type === 5 || type === 6) {
+                        f.isEqualAmortization = true;
+                    }
+                }
+                if (type === 3) {
+                    f.graceOnPrincipalPayment = (parseInt(f.loanTermFrequency, 10) || 1) - 1;
+                } else if (scope.prevInterestType === 3) {
+                    f.graceOnPrincipalPayment = null;
+                }
+                scope.prevInterestType = type;
+                if (scope.loanaccountinfo) {
+                    var amort = _.find(scope.loanaccountinfo.amortizationTypeOptions, {id: f.amortizationType});
+                    var calc = _.find(scope.loanaccountinfo.interestCalculationPeriodTypeOptions, {id: f.interestCalculationPeriodType});
+                    var interest = _.find(scope.loanaccountinfo.interestTypeOptions, {id: f.interestType});
+                    scope.loandetails.amortizationValue = amort ? amort.value : scope.loandetails.amortizationValue;
+                    scope.loandetails.interestCalculationPeriodValue = calc ? calc.value : scope.loandetails.interestCalculationPeriodValue;
+                    scope.loandetails.interestValue = interest ? interest.value : scope.loandetails.interestValue;
+                }
+            };
+
             scope.formValue = function(array,model,findattr,retAttr){
-                    if(model == 5)
-                    {
-                        scope.formData.isEqualAmortization = true;
-                        scope.formData.amortizationType = 1;
-                        scope.formData.graceOnPrincipalPayment = null;
-                    }else if(model == 0)
-                    {
-                        scope.formData.isEqualAmortization = false;
-                        scope.formData.amortizationType = 0;
-                        scope.formData.graceOnPrincipalPayment = null;
-                    }else if(model == 3)
-                    {
-                        scope.formData.graceOnPrincipalPayment = scope.formData.loanTermFrequency-1;
-                    }
-                    else if(model == 4)
-                    {
-                        scope.formData.graceOnPrincipalPayment = null;
-                    }else if(model == 6)     
-                    {
-                        scope.formData.isEqualAmortization = true;
-                        scope.formData.amortizationType = 1;
-                        scope.formData.graceOnPrincipalPayment = null;
-                    }
-                    
                 findattr = findattr ? findattr : 'id';
                 retAttr = retAttr ? retAttr : 'value';
-                console.log(findattr,retAttr,model);
                 return _.find(array, function (obj) {
                     return obj[findattr] === model;
                 })[retAttr];

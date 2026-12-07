@@ -120,17 +120,17 @@
         <div class="ui-kpis" ng-show="loandetails.summary">
             <div class="ui-kpi">
                 <span class="ui-kpi-label">{{'label.heading.outstanding' | translate}}</span>
-                <span class="ui-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOutstanding | number}}</span>
+                <span class="ui-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOutstanding | number:decimals}}</span>
                 <span class="ui-kpi-note">{{'label.account.maturity.date' | translate}}: {{loandetails.timeline.expectedMaturityDate | DateFormat}}</span>
             </div>
             <div class="ui-kpi">
                 <span class="ui-kpi-label">{{'label.heading.overdue' | translate}}</span>
-                <span class="ui-kpi-value" ng-class="{'is-danger': loandetails.summary.totalOverdue > 0}">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOverdue | number}}</span>
+                <span class="ui-kpi-value" ng-class="{'is-danger': loandetails.summary.totalOverdue > 0}">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOverdue | number:decimals}}</span>
                 <span class="ui-kpi-note" ng-show="loandetails.inArrears"><span class="ui-pill ui-pill--danger">{{'loanStatusType.witharrears' | translate}}</span></span>
             </div>
             <div class="ui-kpi">
                 <span class="ui-kpi-label">{{'label.heading.paid' | translate}}</span>
-                <span class="ui-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalRepayment | number}}</span>
+                <span class="ui-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalRepayment | number:decimals}}</span>
                 <div class="progress lv-progress">
                     <div class="progress-bar"
                          ng-class="{'progress-bar-danger': loandetails.inArrears, 'progress-bar-success': !loandetails.inArrears}"
@@ -138,12 +138,12 @@
                          ng-style="{width: ((loandetails.summary.totalRepayment / loandetails.summary.totalExpectedRepayment) * 100) + '%'}">
                     </div>
                 </div>
-                <span class="ui-kpi-note">{{'label.heading.total' | translate}}: {{loandetails.currency.displaySymbol}} {{loandetails.summary.totalExpectedRepayment | number}}</span>
+                <span class="ui-kpi-note">{{'label.heading.total' | translate}}: {{loandetails.currency.displaySymbol}} {{loandetails.summary.totalExpectedRepayment | number:decimals}}</span>
             </div>
             <div class="ui-kpi" ng-show="nextDuePeriod">
                 <span class="ui-kpi-label">{{'label.nextrepaymentdate' | translate}}</span>
                 <span class="ui-kpi-value">{{nextDuePeriod.dueDate | DateFormat}}</span>
-                <span class="ui-kpi-note">{{'label.heading.amount' | translate}}: {{loandetails.currency.displaySymbol}} {{nextDuePeriod.totalOutstandingForPeriod | number}}</span>
+                <span class="ui-kpi-note">{{'label.heading.amount' | translate}}: {{loandetails.currency.displaySymbol}} {{nextDuePeriod.totalOutstandingForPeriod | number:decimals}}</span>
             </div>
         </div>
 
@@ -177,15 +177,15 @@
                         </div>
                         <div class="lv-info-row">
                             <dt>{{'label.heading.proposedamount' | translate}}</dt>
-                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.proposedPrincipal | number}}</dd>
+                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.proposedPrincipal | number:decimals}}</dd>
                         </div>
                         <div class="lv-info-row" ng-show="showApprovedAmountBasedOnStatus()">
                             <dt>{{'label.heading.approvedamount' | translate}}</dt>
-                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.approvedPrincipal | number}}</dd>
+                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.approvedPrincipal | number:decimals}}</dd>
                         </div>
                         <div class="lv-info-row" ng-show="showDisbursedAmountBasedOnStatus()">
                             <dt>{{'label.heading.disburseamount' | translate}}</dt>
-                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.principal | number}}</dd>
+                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.principal | number:decimals}}</dd>
                         </div>
                         <div class="lv-info-row">
                             <dt>{{'label.heading.disbursementdate' | translate}}</dt>
@@ -197,7 +197,7 @@
                         </div>
                         <div class="lv-info-row" ng-show="loandetails.numberOfRepayments">
                             <dt>{{'label.heading.numberOfRepayments' | translate}}</dt>
-                            <dd>{{loandetails.numberOfRepayments | number}}</dd>
+                            <dd>{{loandetails.numberOfRepayments | number:decimals}}</dd>
                         </div>
                     </dl>
                 </div>
@@ -224,50 +224,50 @@
                                 <tbody>
                                 <tr>
                                     <th>{{'label.heading.principal' | translate}}</th>
-                                    <td class="num">{{loandetails.summary.principalDisbursed | number}}</td>
-                                    <td class="num">{{loandetails.summary.principalPaid | number}}</td>
+                                    <td class="num">{{loandetails.summary.principalDisbursed | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.principalPaid | number:decimals}}</td>
                                     <td class="num">&nbsp;</td>
-                                    <td class="num">{{loandetails.summary.principalWrittenOff | number}}</td>
-                                    <td class="num lv-strong">{{loandetails.summary.principalOutstanding | number}}</td>
-                                    <td class="num">{{loandetails.summary.principalOverdue | number}}</td>
+                                    <td class="num">{{loandetails.summary.principalWrittenOff | number:decimals}}</td>
+                                    <td class="num lv-strong">{{loandetails.summary.principalOutstanding | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.principalOverdue | number:decimals}}</td>
                                 </tr>
                                 <tr>
                                     <th>{{'label.heading.interest' | translate}}</th>
-                                    <td class="num">{{loandetails.summary.interestCharged | number}}</td>
-                                    <td class="num">{{loandetails.summary.interestPaid | number}}</td>
-                                    <td class="num">{{loandetails.summary.interestWaived | number}}</td>
-                                    <td class="num">{{loandetails.summary.interestWrittenOff | number}}</td>
-                                    <td class="num lv-strong">{{loandetails.summary.interestOutstanding | number}}</td>
-                                    <td class="num">{{loandetails.summary.interestOverdue | number}}</td>
+                                    <td class="num">{{loandetails.summary.interestCharged | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.interestPaid | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.interestWaived | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.interestWrittenOff | number:decimals}}</td>
+                                    <td class="num lv-strong">{{loandetails.summary.interestOutstanding | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.interestOverdue | number:decimals}}</td>
                                 </tr>
                                 <tr>
                                     <th>{{'label.heading.fees' | translate}}</th>
-                                    <td class="num">{{loandetails.summary.feeChargesCharged | number}}</td>
-                                    <td class="num">{{loandetails.summary.feeChargesPaid | number}}</td>
-                                    <td class="num">{{loandetails.summary.feeChargesWaived | number}}</td>
-                                    <td class="num">{{loandetails.summary.feeChargesWrittenOff | number}}</td>
-                                    <td class="num lv-strong">{{loandetails.summary.feeChargesOutstanding | number}}</td>
-                                    <td class="num">{{loandetails.summary.feeChargesOverdue | number}}</td>
+                                    <td class="num">{{loandetails.summary.feeChargesCharged | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.feeChargesPaid | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.feeChargesWaived | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.feeChargesWrittenOff | number:decimals}}</td>
+                                    <td class="num lv-strong">{{loandetails.summary.feeChargesOutstanding | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.feeChargesOverdue | number:decimals}}</td>
                                 </tr>
                                 <tr>
                                     <th>{{'label.heading.penalties' | translate}}</th>
-                                    <td class="num">{{loandetails.summary.penaltyChargesCharged | number}}</td>
-                                    <td class="num">{{loandetails.summary.penaltyChargesPaid | number}}</td>
-                                    <td class="num">{{loandetails.summary.penaltyChargesWaived | number}}</td>
-                                    <td class="num">{{loandetails.summary.penaltyChargesWrittenOff | number}}</td>
-                                    <td class="num lv-strong">{{loandetails.summary.penaltyChargesOutstanding | number}}</td>
-                                    <td class="num">{{loandetails.summary.penaltyChargesOverdue | number}}</td>
+                                    <td class="num">{{loandetails.summary.penaltyChargesCharged | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.penaltyChargesPaid | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.penaltyChargesWaived | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.penaltyChargesWrittenOff | number:decimals}}</td>
+                                    <td class="num lv-strong">{{loandetails.summary.penaltyChargesOutstanding | number:decimals}}</td>
+                                    <td class="num">{{loandetails.summary.penaltyChargesOverdue | number:decimals}}</td>
                                 </tr>
                                 </tbody>
                                 <tfoot>
                                 <tr>
                                     <th>{{'label.heading.total' | translate}}</th>
-                                    <th class="num">{{loandetails.summary.totalExpectedRepayment | number}}</th>
-                                    <th class="num">{{loandetails.summary.totalRepayment | number}}</th>
-                                    <th class="num">{{loandetails.summary.totalWaived | number}}</th>
-                                    <th class="num">{{loandetails.summary.totalWrittenOff | number}}</th>
-                                    <th class="num lv-strong">{{loandetails.summary.totalOutstanding | number}}</th>
-                                    <th class="num">{{loandetails.summary.totalOverdue | number}}</th>
+                                    <th class="num">{{loandetails.summary.totalExpectedRepayment | number:decimals}}</th>
+                                    <th class="num">{{loandetails.summary.totalRepayment | number:decimals}}</th>
+                                    <th class="num">{{loandetails.summary.totalWaived | number:decimals}}</th>
+                                    <th class="num">{{loandetails.summary.totalWrittenOff | number:decimals}}</th>
+                                    <th class="num lv-strong">{{loandetails.summary.totalOutstanding | number:decimals}}</th>
+                                    <th class="num">{{loandetails.summary.totalOverdue | number:decimals}}</th>
                                 </tr>
                                 </tfoot>
                             </table>
@@ -414,17 +414,17 @@
                                 <td>{{period.dueDate | DateFormat}}</td>
                                 <td>{{period.obligationsMetOnDate | DateFormat}}</td>
                                 <td><div ng-show="period.obligationsMetOnDate"><i class="fa fa-check"></i></div></td>
-                                <td class="num">{{period.principalDue | number}}</td>
-                                <td class="num">{{period.principalLoanBalanceOutstanding | number}}</td>
-                                <td class="num">{{period.interestOriginalDue | number}}</td>
-                                <td class="num">{{period.feeChargesDue | number}}</td>
-                                <td class="num">{{period.penaltyChargesDue | number}}</td>
-                                <td class="num">{{period.totalDueForPeriod | number}}</td>
-                                <td class="num">{{period.totalPaidForPeriod | number}}</td>
-                                <td class="num">{{period.totalPaidInAdvanceForPeriod | number}}</td>
-                                <td class="num">{{period.totalPaidLateForPeriod | number}}</td>
-                                <td class="num" data-ng-show="isWaived">{{period.totalWaivedForPeriod | number}}</td>
-                                <td class="num">{{period.totalOutstandingForPeriod | number}}</td>
+                                <td class="num">{{period.principalDue | number:decimals}}</td>
+                                <td class="num">{{period.principalLoanBalanceOutstanding | number:decimals}}</td>
+                                <td class="num">{{period.interestOriginalDue | number:decimals}}</td>
+                                <td class="num">{{period.feeChargesDue | number:decimals}}</td>
+                                <td class="num">{{period.penaltyChargesDue | number:decimals}}</td>
+                                <td class="num">{{period.totalDueForPeriod | number:decimals}}</td>
+                                <td class="num">{{period.totalPaidForPeriod | number:decimals}}</td>
+                                <td class="num">{{period.totalPaidInAdvanceForPeriod | number:decimals}}</td>
+                                <td class="num">{{period.totalPaidLateForPeriod | number:decimals}}</td>
+                                <td class="num" data-ng-show="isWaived">{{period.totalWaivedForPeriod | number:decimals}}</td>
+                                <td class="num">{{period.totalOutstandingForPeriod | number:decimals}}</td>
                             </tr>
                             </tbody>
                             <tfoot>
@@ -432,17 +432,17 @@
                                 <th>&nbsp;</th>
                                 <th class="num">{{loandetails.repaymentSchedule.loanTermInDays}}</th>
                                 <th colspan="3">{{'label.heading.total' | translate}}</th>
-                                <th class="num">{{loandetails.repaymentSchedule.totalPrincipalExpected | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalPrincipalExpected | number:decimals}}</th>
                                 <th>&nbsp;</th>
-                                <th class="num">{{loandetails.repaymentSchedule.totalInterestCharged | number}}</th>
-                                <th class="num">{{loandetails.repaymentSchedule.totalFeeChargesCharged | number}}</th>
-                                <th class="num">{{loandetails.repaymentSchedule.totalPenaltyChargesCharged | number}}</th>
-                                <th class="num">{{loandetails.repaymentSchedule.totalRepaymentExpected | number}}</th>
-                                <th class="num">{{loandetails.repaymentSchedule.totalRepayment | number}}</th>
-                                <th class="num">{{loandetails.repaymentSchedule.totalPaidInAdvance | number}}</th>
-                                <th class="num">{{loandetails.repaymentSchedule.totalPaidLate | number}}</th>
-                                <th class="num" data-ng-show="isWaived">{{loandetails.repaymentSchedule.totalWaived | number}}</th>
-                                <th class="num">{{loandetails.repaymentSchedule.totalOutstanding | number}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalInterestCharged | number:decimals}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalFeeChargesCharged | number:decimals}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalPenaltyChargesCharged | number:decimals}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalRepaymentExpected | number:decimals}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalRepayment | number:decimals}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalPaidInAdvance | number:decimals}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalPaidLate | number:decimals}}</th>
+                                <th class="num" data-ng-show="isWaived">{{loandetails.repaymentSchedule.totalWaived | number:decimals}}</th>
+                                <th class="num">{{loandetails.repaymentSchedule.totalOutstanding | number:decimals}}</th>
                             </tr>
                             </tfoot>
                         </table>
@@ -498,12 +498,12 @@
                                     <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.officeName}}</td>
                                     <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.date | DateFormat}}</td>
                                     <td class="pointer" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.type.value}}</td>
-                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.amount | number}}</td>
-                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.principalPortion | number}}</td>
-                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.interestPortion | number}}</td>
-                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.feeChargesPortion | number}}</td>
-                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.penaltyChargesPortion | number}}</td>
-                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.outstandingLoanBalance | number}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.amount | number:decimals}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.principalPortion | number:decimals}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.interestPortion | number:decimals}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.feeChargesPortion | number:decimals}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.penaltyChargesPortion | number:decimals}}</td>
+                                    <td class="pointer num" data-ng-click="routeTo(loandetails.id,transaction.id,transaction.type.id)">{{transaction.outstandingLoanBalance | number:decimals}}</td>
                                     <td><span class="lv-icon-act" uib-tooltip="{{'label.heading.viewreceipts' | translate }}" ng-if="transaction.manuallyReversed!=true" ng-click="viewloantransactionreceipts(transaction.id)"><i class="fa fa-file-text"></i></span></td>
                                     <td><span class="lv-icon-act" uib-tooltip="{{'label.anchor.viewjournalentries' | translate}}" tooltip-placement="left" ng-click="viewloantransactionjournalentries(transaction.id)"><i class="fa fa-arrow-circle-right"></i></span></td>
                                 </tr>
@@ -544,10 +544,10 @@
                                 <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.chargeTimeType.value}}</td>
                                 <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.dueDate | DateFormat}}</td>
                                 <td class="pointer" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.chargeCalculationType.value}}</td>
-                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amount| number}}</td>
-                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amountPaid| number}}</td>
-                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amountWaived| number}}</td>
-                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}}{{charge.amountOutstanding| number}}</td>
+                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}} {{charge.amount | number:decimals}}</td>
+                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}} {{charge.amountPaid | number:decimals}}</td>
+                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}} {{charge.amountWaived | number:decimals}}</td>
+                                <td class="pointer num" data-ng-click="viewLoanChargeDetails(charge.id)">{{charge.currency.displaySymbol}} {{charge.amountOutstanding | number:decimals}}</td>
                                 <td class="lv-row-actions">
                                     <a title="{{'label.edit' | translate}}" class="btn btn-default btn-xs" data-ng-show="status=='Submitted and pending approval'"
                                        href="#/loanaccountcharge/{{loandetails.id}}/editcharge/{{charge.id}}"><i class="fa fa-edit"></i></a>
@@ -590,7 +590,7 @@
                             </tr>
                             <tr ng-show="!loandetails.isLoanProductLinkedToFloatingRate">
                                 <td>{{'label.heading.interest' | translate}}</td>
-                                <td><span class="padded-td">{{loandetails.annualInterestRate}} per annum ({{loandetails.interestRatePerPeriod}}%&nbsp;{{loandetails.interestRateFrequencyType.value}}) - {{loandetails.interestType.value}}</span></td>
+                                <td><span class="padded-td">{{loandetails.annualInterestRate | number:2}}% per annum ({{loandetails.interestRatePerPeriod | number:2}}%&nbsp;{{loandetails.interestRateFrequencyType.value}}) - {{loandetails.interestType.value}}</span></td>
                             </tr>
                             <tr>
                                 <td>{{'label.heading.graceonprincipalpayment' | translate}}</td>
@@ -642,7 +642,7 @@
                             </tr>
                             <tr data-ng-show="loandetails.canDefineInstallmentAmount">
                                 <td>{{'label.input.fixedemiamount' | translate}}</td>
-                                <td><span class="padded-td">{{loandetails.fixedEmiAmount| number}}</span></td>
+                                <td><span class="padded-td">{{loandetails.fixedEmiAmount| number:decimals}}</span></td>
                             </tr>
                             <tr data-ng-show="loandetails.isTopup">
                                 <td>{{'label.input.isTopup' | translate}}</td>
@@ -650,11 +650,11 @@
                             </tr>
                             <tr data-ng-show="loandetails.isTopup">
                                 <td>{{'label.heading.loanIdToClose' | translate}}</td>
-                                <td><span class="padded-td"><a href="#/viewloanaccount/{{loandetails.closureLoanId| number}}">{{loandetails.closureLoanAccountNo}}</a></span></td>
+                                <td><span class="padded-td"><a href="#/viewloanaccount/{{loandetails.closureLoanId| number:decimals}}">{{loandetails.closureLoanAccountNo}}</a></span></td>
                             </tr>
                             <tr data-ng-show="loandetails.isTopup">
                                 <td>{{'label.heading.topupAmount' | translate}}</td>
-                                <td><span class="padded-td">{{loandetails.topupAmount| number}}</span></td>
+                                <td><span class="padded-td">{{loandetails.topupAmount| number:decimals}}</span></td>
                             </tr>
                             <tr>
                                 <td>{{ 'label.input.recalculateinterest' | translate }}</td>
@@ -724,23 +724,23 @@
                             <tbody>
                             <tr ng-repeat="period in loandetails.originalSchedule.periods">
                                 <td>{{period.dueDate | DateFormat}}</td>
-                                <td class="num">{{period.principalDue | number}}</td>
-                                <td class="num">{{period.principalLoanBalanceOutstanding | number}}</td>
-                                <td class="num">{{period.interestOriginalDue | number}}</td>
-                                <td class="num">{{period.feeChargesDue | number}}</td>
-                                <td class="num">{{period.penaltyChargesDue | number}}</td>
-                                <td class="num">{{period.totalOutstandingForPeriod | number}}</td>
+                                <td class="num">{{period.principalDue | number:decimals}}</td>
+                                <td class="num">{{period.principalLoanBalanceOutstanding | number:decimals}}</td>
+                                <td class="num">{{period.interestOriginalDue | number:decimals}}</td>
+                                <td class="num">{{period.feeChargesDue | number:decimals}}</td>
+                                <td class="num">{{period.penaltyChargesDue | number:decimals}}</td>
+                                <td class="num">{{period.totalOutstandingForPeriod | number:decimals}}</td>
                             </tr>
                             </tbody>
                             <tfoot>
                             <tr>
                                 <th>{{'label.heading.total' | translate}}</th>
-                                <th class="num">{{loandetails.originalSchedule.totalPrincipalExpected | number}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalPrincipalExpected | number:decimals}}</th>
                                 <th>&nbsp;</th>
-                                <th class="num">{{loandetails.originalSchedule.totalInterestCharged | number}}</th>
-                                <th class="num">{{loandetails.originalSchedule.totalFeeChargesCharged | number}}</th>
-                                <th class="num">{{loandetails.originalSchedule.totalPenaltyChargesCharged | number}}</th>
-                                <th class="num">{{loandetails.originalSchedule.totalRepaymentExpected | number}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalInterestCharged | number:decimals}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalFeeChargesCharged | number:decimals}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalPenaltyChargesCharged | number:decimals}}</th>
+                                <th class="num">{{loandetails.originalSchedule.totalRepaymentExpected | number:decimals}}</th>
                             </tr>
                             </tfoot>
                         </table>
@@ -774,12 +774,12 @@
                             <tbody>
                             <tr ng-repeat="period in loandetails.repaymentSchedule.futurePeriods">
                                 <td>{{period.dueDate | DateFormat}}</td>
-                                <td class="num">{{period.principalDue | number}}</td>
-                                <td class="num">{{period.principalLoanBalanceOutstanding | number}}</td>
-                                <td class="num">{{period.interestOriginalDue | number}}</td>
-                                <td class="num">{{period.feeChargesDue | number}}</td>
-                                <td class="num">{{period.penaltyChargesDue | number}}</td>
-                                <td class="num">{{period.totalOutstandingForPeriod | number}}</td>
+                                <td class="num">{{period.principalDue | number:decimals}}</td>
+                                <td class="num">{{period.principalLoanBalanceOutstanding | number:decimals}}</td>
+                                <td class="num">{{period.interestOriginalDue | number:decimals}}</td>
+                                <td class="num">{{period.feeChargesDue | number:decimals}}</td>
+                                <td class="num">{{period.penaltyChargesDue | number:decimals}}</td>
+                                <td class="num">{{period.totalOutstandingForPeriod | number:decimals}}</td>
                             </tr>
                             </tbody>
                         </table>
@@ -802,7 +802,7 @@
                             <tbody>
                             <tr ng-repeat="collateral in loandetails.collateral" class="pointer-main">
                                 <td class="pointer" data-ng-click="viewLoanCollateral(collateral.id)">{{collateral.id}}</td>
-                                <td class="pointer num" data-ng-click="viewLoanCollateral(collateral.id)">{{collateral.quantity | number}}</td>
+                                <td class="pointer num" data-ng-click="viewLoanCollateral(collateral.id)">{{collateral.quantity | number:decimals}}</td>
                             </tr>
                             </tbody>
                         </table>
@@ -829,8 +829,8 @@
                             <tbody>
                             <tr ng-repeat="item in pawnItems">
                                 <td>{{item.type.name}}</td>
-                                <td class="num">{{item.bookingAmount | number:2}}</td>
-                                <td class="num">{{item.evaluationAmount | number:2}}</td>
+                                <td class="num">{{item.bookingAmount | number:decimals}}</td>
+                                <td class="num">{{item.evaluationAmount | number:decimals}}</td>
                                 <td>{{item.issuedOnDate | DateFormat}}</td>
                                 <td>{{item.expiredOnDate | DateFormat}}</td>
                                 <td>{{item.description}}</td>
@@ -880,7 +880,7 @@
                             </a>
                         </div>
                     </div>
-                    <p class="lv-pane-note">{{'label.input.outstandingloanbalance' | translate}} : &nbsp;{{loandetails.maxOutstandingLoanBalance| number}}</p>
+                    <p class="lv-pane-note">{{'label.input.outstandingloanbalance' | translate}} : &nbsp;{{loandetails.maxOutstandingLoanBalance| number:decimals}}</p>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
                             <thead>
@@ -895,7 +895,7 @@
                             <tr ng-repeat="disbursementDetail in loandetails.disbursementDetails">
                                 <td>{{disbursementDetail.expectedDisbursementDate | DateFormat}}</td>
                                 <td>{{disbursementDetail.actualDisbursementDate | DateFormat}}</td>
-                                <td class="num">{{disbursementDetail.principal | number}}</td>
+                                <td class="num">{{disbursementDetail.principal | number:decimals}}</td>
                                 <td>
                                     <div ng-show="disbursementDetail.actualDisbursementDate != null"><i class="fa fa-check"></i></div>
                                     <a title="{{'label.edit' | translate}}" data-ng-show="showEdit(disbursementDetail)"
@@ -917,7 +917,7 @@
                             <tbody>
                             <tr ng-repeat="emiVariations in loandetails.emiAmountVariations">
                                 <td>{{emiVariations.termVariationApplicableFrom | DateFormat}}</td>
-                                <td class="num">{{emiVariations.termValue}}</td>
+                                <td class="num">{{emiVariations.termValue | number:decimals}}</td>
                             </tr>
                             </tbody>
                         </table>
@@ -943,7 +943,7 @@
                             <tr ng-repeat="charge in loandetails.overdueCharges">
                                 <td>{{charge.name}},{{charge.currency.displaySymbol}}</td>
                                 <td>{{charge.chargeCalculationType.value}}</td>
-                                <td class="num">{{charge.amount | number}}</td>
+                                <td class="num">{{charge.amount | number:(charge.chargeCalculationType.id == 1 ? decimals : 2)}}</td>
                                 <td>{{charge.chargeTimeType.value}}</td>
                             </tr>
                             </tbody>
@@ -967,7 +967,7 @@
                             <tbody>
                             <tr ng-repeat="period in loandetails.interestRatesPeriods">
                                 <td>{{period.fromDate}}</td>
-                                <td class="num">{{period.effectiveInterestRate}}</td>
+                                <td class="num">{{period.effectiveInterestRate | number:2}}%</td>
                             </tr>
                             </tbody>
                         </table>
@@ -1065,7 +1065,7 @@
                                     <div ng-show="instruction.fromClient.id == instruction.toClient.id">{{'label.heading.ownaccount' | translate}}</div>
                                 </td>
                                 <td>{{instruction.toAccount.accountNo}}({{instruction.toAccountType.value}})</td>
-                                <td>{{instruction.instructionType.value}}/{{instruction.amount | number}}</td>
+                                <td>{{instruction.instructionType.value}}/{{instruction.amount | number:decimals}}</td>
                                 <td>{{instruction.validFrom | DateFormat}} to {{instruction.validTill | DateFormat}}</td>
                                 <td class="lv-row-actions">
                                     <a type="button" class="btn btn-default btn-xs" uib-tooltip="{{'label.tooltip.editInstruction' | translate}}" has-permission='UPDATE_STANDINGINSTRUCTION' data-ng-show="instruction.status.value!='Deleted'" href="#/editstandinginstruction/{{instruction.id}}/list"><i class="fa fa-edit"></i></a>

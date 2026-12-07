@@ -62,11 +62,9 @@
                         firstname: '', lastname: '', firstnameKh: '', lastnameKh: '', fullname: '',
                         genderId: null, educationId: null, maritalStatusId: null, mobileNo: '', externalId: '', clientTypeId: null, clientClassificationId: null,
                         dateOfBirth: null, activationDate: today,
-                        address: {},
-                        family: []
+                        address: {}
                     },
                     living: emptyGeo(),
-                    birth: emptyGeo(),
                     identifiers: [],
                     collaterals: [],
                     guarantors: [],
@@ -90,18 +88,18 @@
                 // "switch to new customer" from an existing-customer form
                 scope.mode = 'new';
             }
+            // The chooser is always shown (so "existing customer" stays reachable); a new-customer draft in
+            // progress is only flagged on the "new customer" choice, which restores it when picked.
+            scope.hasNewDraft = false;
             if (!scope.mode) {
-                // a new-customer draft in progress skips the chooser
                 try {
                     var pending = window.localStorage.getItem(DRAFT_KEY);
                     if (pending) {
                         var pendingStart = angular.fromJson(pending).startMode;
-                        if (!pendingStart || pendingStart === 'new') {
-                            scope.mode = 'new';
-                        }
+                        scope.hasNewDraft = !pendingStart || pendingStart === 'new';
                     }
                 } catch (ignore) {
-                    // storage unavailable or unreadable draft: show the chooser
+                    // storage unavailable or unreadable draft: nothing to flag
                 }
             }
             scope.customer = {data: null, identifiers: [], loans: [], loading: false, error: null};
@@ -402,7 +400,7 @@
                 return scope.mode === 'existing' ? startOfDay(new Date()) : scope.ob.client.activationDate;
             }
 
-            // ------------------------------------------------------------------ geography (living & birth village)
+            // ------------------------------------------------------------------ geography (living village)
             scope.onProvinceChange = function (geo, keep) {
                 if (!keep) {
                     geo.districtId = null;
@@ -451,16 +449,6 @@
                 scope.onDistrictChange(geo, true);
                 scope.onCommuneChange(geo, true);
             }
-
-            // ------------------------------------------------------------------ family members (same fields as Create Client)
-            scope.addFamilyMember = function () {
-                scope.ob.client.family = scope.ob.client.family || [];
-                scope.ob.client.family.push({relationshipId: null, genderId: null, dateOfBirth: null, firstName: '', lastName: '',
-                    mobileNumber: '', occupation: '', income: null, isDependent: false});
-            };
-            scope.removeFamilyMember = function (index) {
-                scope.ob.client.family.splice(index, 1);
-            };
 
             // ------------------------------------------------------------------ identifiers
             scope.addIdentifier = function () {
@@ -590,6 +578,7 @@
                 l.fixedEmiAmount = info.fixedEmiAmount;
                 l.maxOutstandingLoanBalance = info.maxOutstandingLoanBalance;
                 l.balloonPayment = null;
+                prevInterestType = null;   // fresh product terms: nothing to clear from a previous method
                 l.charges = _.map(_.filter(info.charges || [], function (c) {
                     return !c.chargeTimeType || c.chargeTimeType.id !== ON_DEMAND_CHARGE_TIME;
                 }), function (c) {
@@ -598,25 +587,31 @@
                 scope.applyInterestTypeRules();
             }
 
-            // Same interest-type side effects as the existing loan application screen (fork-specific methods 3-6).
+            // Same interest-method rules as the New Loan screen. Interest method decides amortization and interest
+            // calculation period; those selects (and repayment strategy) are locked in the view.
+            //   declining balance (0) / balloon (3) / semi-balloon (4) -> equal principal payments + daily
+            //   any other method                                        -> equal installments
+            //   balloon: grace on principal = loan term - 1; leaving balloon clears it
+            var prevInterestType = null;
             scope.applyInterestTypeRules = function () {
                 var l = scope.ob.loan;
-                switch (parseInt(l.interestType, 10)) {
-                    case 5: // AMORTIZATION
-                    case 6: // AMORTIZATION_FEE (annuity fee)
+                var type = parseInt(l.interestType, 10);
+                if (type === 0 || type === 3 || type === 4) {
+                    l.isEqualAmortization = false;
+                    l.amortizationType = 0;               // equal principal payments
+                    l.interestCalculationPeriodType = 0;  // daily
+                } else {
+                    l.amortizationType = 1;               // equal installments
+                    if (type === 5 || type === 6) {
                         l.isEqualAmortization = true;
-                        l.amortizationType = 1;
-                        l.graceOnPrincipalPayment = null;
-                        break;
-                    case 3: // BALLOON: principal at the end
-                        l.graceOnPrincipalPayment = (num(l.loanTermFrequency) || 1) - 1;
-                        break;
-                    case 4: // SEMI_BALLOON
-                        l.graceOnPrincipalPayment = null;
-                        break;
-                    default:
-                        break;
+                    }
                 }
+                if (type === 3) {
+                    l.graceOnPrincipalPayment = (num(l.loanTermFrequency) || 1) - 1;
+                } else if (prevInterestType === 3) {
+                    l.graceOnPrincipalPayment = null;
+                }
+                prevInterestType = type;
             };
 
             scope.canOverride = function (attribute) {
@@ -684,29 +679,6 @@
                 }
                 if (scope.ob.living.villageId) {
                     p.villageId = scope.ob.living.villageId;
-                }
-                if (scope.ob.birth.villageId) {
-                    p.birthVillageId = scope.ob.birth.villageId;
-                }
-                if (c.legalFormId == 1 && c.family && c.family.length > 0) {
-                    p.familyMembers = _.map(c.family, function (f) {
-                        var m = {relationshipId: f.relationshipId, firstName: f.firstName, locale: scope.optlang.code, dateFormat: scope.df};
-                        _.each(['genderId', 'lastName', 'mobileNumber', 'occupation'], function (k) {
-                            if (f[k]) {
-                                m[k] = f[k];
-                            }
-                        });
-                        if (f.income !== null && f.income !== undefined && f.income !== '') {
-                            m.income = f.income;
-                        }
-                        if (f.isDependent) {
-                            m.isDependent = true;
-                        }
-                        if (f.dateOfBirth) {
-                            m.dateOfBirth = fmt(f.dateOfBirth);
-                        }
-                        return m;
-                    });
                 }
                 if (scope.clientTemplate && scope.clientTemplate.isAddressEnabled) {
                     var a = angular.copy(c.address || {});
@@ -1010,13 +982,6 @@
                     }
                     if (c.dateOfBirth && (isFuture(c.dateOfBirth) || !isBefore(c.dateOfBirth, c.activationDate))) {
                         e.push('validation.msg.onboarding.dateofbirth.invalid');
-                    }
-                    var badFamily = _.find(c.family || [], function (f) {
-                        return !f.relationshipId || !f.firstName || (f.income !== null && f.income !== undefined && f.income !== '' && f.income < 0)
-                            || (f.dateOfBirth && isFuture(f.dateOfBirth));
-                    });
-                    if (badFamily) {
-                        e.push('validation.msg.onboarding.family.incomplete');
                     }
                 }
                 if (key === 'identifiers') {
@@ -1340,7 +1305,7 @@
                 }
                 try {
                     var copy = angular.copy(scope.ob);
-                    _.each(['living', 'birth'], function (k) {
+                    _.each(['living'], function (k) {
                         copy[k].districts = [];
                         copy[k].communes = [];
                         copy[k].villages = [];
@@ -1410,7 +1375,6 @@
                     // file inputs cannot be restored, and the schedule is always recalculated
                     scope.ui.draftRestored = true;
                     reloadGeo(scope.ob.living);
-                    reloadGeo(scope.ob.birth);
                 } catch (ignore) {
                     clearDraft();
                 }

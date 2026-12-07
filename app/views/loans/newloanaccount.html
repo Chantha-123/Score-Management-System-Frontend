@@ -208,7 +208,7 @@
                                     <label for="loanTermFrequency">{{ 'label.input.loanterm' | translate }}<span class="required">*</span></label>
                                     <div class="ui-input-group">
                                         <input id="loanTermFrequency" class="form-control" name="loanterm" type="text"
-                                            ng-model="formData.loanTermFrequency" required late-Validate/>
+                                            ng-model="formData.loanTermFrequency" ng-change="formData.interestType == 3 && applyInterestTypeRules()" required late-Validate/>
                                         <select ng-disabled="response.uiDisplayConfigurations.loanAccount.isReadOnlyField.loanTermFrequencyType == true"
                                             id="loanTermFrequencyType" class="form-control"
                                             ng-model="formData.loanTermFrequencyType"
@@ -263,7 +263,7 @@
                                         ng-change="loandetails.transactionProcessingStrategyValue = formValue(loanaccountinfo.transactionProcessingStrategyOptions,formData.transactionProcessingStrategyId,'id','name')"
                                         ng-options="transactionProcessingStrategy.id as transactionProcessingStrategy.name for transactionProcessingStrategy in loanaccountinfo.transactionProcessingStrategyOptions"
                                         value="{{transactionProcessingStrategy.id}}"
-                                        ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.transactionProcessingStrategyId"
+                                        ng-disabled="true"
                                         class="form-control"></select>
                                 </div>
                                 <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.repaymentsStartingFromDate == true">
@@ -555,7 +555,7 @@
                                     <label for="interestType">{{ 'label.input.interestmethod' | translate }}</label>
                                     <select id="interestType" ng-model="formData.interestType"
                                         ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestType"
-                                        ng-change="loandetails.interestValue = formValue(loanaccountinfo.interestTypeOptions,formData.interestType)"
+                                        ng-change="applyInterestTypeRules()"
                                         ng-options="interestType.id as interestType.value for interestType in loanaccountinfo.interestTypeOptions"
                                         class="form-control" value="{{interestType.id}}"></select>
                                     <label class="ui-check">
@@ -578,7 +578,7 @@
                                 <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestType == true">
                                     <label for="interestType1">{{ 'label.input.interestmethod' | translate }}</label>
                                     <select id="interestType1" ng-model="formData.interestType"
-                                        ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestType"
+                                        ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestType" ng-change="applyInterestTypeRules()"
                                         ng-options="interestType.id as interestType.value for interestType in loanaccountinfo.interestTypeOptions"
                                         class="form-control" value="{{interestType.id}}"></select>
                                     <label class="ui-check">
@@ -601,7 +601,7 @@
                                         ng-change="loandetails.amortizationValue = formValue(loanaccountinfo.amortizationTypeOptions,formData.amortizationType)"
                                         ng-options="amortizationType.id as amortizationType.value for amortizationType in loanaccountinfo.amortizationTypeOptions"
                                         value="{{amortizationType.id}}"
-                                        ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.amortizationType"></select>
+                                        ng-disabled="true"></select>
                                 </div>
                                 <div class="ui-field" ng-show="formData.amortizationType == 0">
                                     <label for="fixedPrincipalPercentagePerInstallment">{{ 'label.input.fixed.pricipal.percentage.per.installment' | translate }}
@@ -617,7 +617,7 @@
                                         ng-change="loandetails.interestCalculationPeriodValue = formValue(loanaccountinfo.interestCalculationPeriodTypeOptions,formData.interestCalculationPeriodType)"
                                         ng-options="interestCalculationPeriodType.id as interestCalculationPeriodType.value for interestCalculationPeriodType in loanaccountinfo.interestCalculationPeriodTypeOptions"
                                         class="form-control" value="{{interestCalculationPeriodType.id}}"
-                                        ng-disabled="!loanaccountinfo.product.allowAttributeOverrides.interestCalculationPeriodType"></select>
+                                        ng-disabled="true"></select>
                                 </div>
                                 <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.interestCalculationPeriodType == true || formData.interestCalculationPeriodType == 0">
                                     <label>&nbsp;</label>
