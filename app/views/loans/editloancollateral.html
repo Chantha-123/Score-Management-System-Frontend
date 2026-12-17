@@ -24,7 +24,7 @@
 					<div class="ui-field">
 						<label for="collateralTypeId">{{ 'label.input.type' | translate }}<span class="required">*</span></label>
 						<select id="collateralTypeId" ng-model="formData.collateralTypeId" class="form-control"
-								ng-options="collateralType.id as collateralType.name for collateralType in collateralTypes"
+								ng-options="collateralType.id as (collateralType | codeValueLabel) for collateralType in collateralTypes"
 								value="{{collateralType.id}}"></select>
 					</div>
 

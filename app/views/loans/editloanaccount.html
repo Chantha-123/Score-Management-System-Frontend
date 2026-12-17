@@ -49,18 +49,33 @@
 
                     <div class="ui-grid" ng-show="formData.productId">
                         <div class="ui-field">
-                            <label for="loanPurposeId">{{ 'label.input.loanpurpose' | translate }}</label>
-                            <select chosen="loanaccountinfo.loanPurposeOptions" id="loanPurposeId" ng-model="formData.loanPurposeId" class="form-control"
-                                    ng-options="loanPurpose.id as (loanPurpose | codeValueLabel) for loanPurpose in loanaccountinfo.loanPurposeOptions | orderBy:'position'"
-                                    value="{{loanPurpose.id}}">
-                                <option value="">{{'label.selectpurpose' | translate}}</option>
-                            </select>
+                            <label for="loanPurpose">{{ 'label.input.loanpurpose' | translate }}</label>
+                            <input type="text" id="loanPurpose" ng-model="formData.loanPurpose" class="form-control" maxlength="500" autocomplete="off" />
                         </div>
                         <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.fundId == true">
                             <label for="fundId">{{ 'label.input.fund' | translate }}</label>
                             <select id="fundId" ng-model="formData.fundId" class="form-control"
                                     ng-options="fund.id as fund.name for fund in loanaccountinfo.fundOptions" value="{{fund.id}}">
                                 <option value="">{{'label.selectfund' | translate}}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="ui-grid" ng-show="formData.productId">
+                        <div class="ui-field">
+                            <label for="businessTypeId">{{ 'label.input.businesstype' | translate }}</label>
+                            <select id="businessTypeId" ng-model="formData.businessTypeId" class="form-control"
+                                    ng-change="formData.subBusinessTypeId = null"
+                                    ng-options="b.id as (b | codeValueLabel) for b in loanaccountinfo.businessTypeOptions">
+                                <option value="">--{{'label.input.businesstype' | translate}}--</option>
+                            </select>
+                        </div>
+                        <div class="ui-field">
+                            <label for="subBusinessTypeId">{{ 'label.input.subbusinesstype' | translate }}</label>
+                            <select id="subBusinessTypeId" ng-model="formData.subBusinessTypeId" class="form-control"
+                                    ng-disabled="!formData.businessTypeId"
+                                    ng-options="b.id as (b | codeValueLabel) for b in loanaccountinfo.subBusinessTypeOptions[formData.businessTypeId]">
+                                <option value="">--{{'label.input.subbusinesstype' | translate}}--</option>
                             </select>
                         </div>
                     </div>

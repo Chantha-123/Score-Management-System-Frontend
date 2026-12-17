@@ -60,7 +60,7 @@
                     client: {
                         officeId: null, staffId: null, legalFormId: 1,
                         firstname: '', lastname: '', firstnameKh: '', lastnameKh: '', fullname: '',
-                        genderId: null, educationId: null, maritalStatusId: null, mobileNo: '', externalId: '', clientTypeId: null, clientClassificationId: null,
+                        genderId: null, educationId: null, maritalStatusId: null, mobileNo: '', externalId: '',
                         dateOfBirth: null, activationDate: today,
                         address: {}
                     },
@@ -70,7 +70,7 @@
                     guarantors: [],
                     coBorrowers: [],
                     loan: {
-                        productId: null, charges: [],
+                        productId: null, loanPurpose: '', businessTypeId: null, subBusinessTypeId: null, charges: [],
                         submittedOnDate: today, expectedDisbursementDate: today, repaymentsStartingFromDate: null
                     },
                     approval: {
@@ -664,7 +664,7 @@
                 } else {
                     p.fullname = c.fullname;
                 }
-                _.each(['staffId', 'genderId', 'educationId', 'maritalStatusId', 'clientTypeId', 'clientClassificationId'], function (k) {
+                _.each(['staffId', 'genderId', 'educationId', 'maritalStatusId'], function (k) {
                     if (c[k]) {
                         p[k] = c[k];
                     }
@@ -755,7 +755,7 @@
                     locale: scope.optlang.code,
                     dateFormat: scope.df
                 };
-                _.each(['fundId', 'graceOnPrincipalPayment', 'graceOnInterestPayment', 'graceOnInterestCharged', 'graceOnArrearsAgeing',
+                _.each(['fundId', 'loanPurpose', 'businessTypeId', 'subBusinessTypeId', 'graceOnPrincipalPayment', 'graceOnInterestPayment', 'graceOnInterestCharged', 'graceOnArrearsAgeing',
                     'inArrearsTolerance', 'fixedEmiAmount', 'maxOutstandingLoanBalance'], function (k) {
                     if (l[k] !== null && l[k] !== undefined && l[k] !== '') {
                         p[k] = l[k];

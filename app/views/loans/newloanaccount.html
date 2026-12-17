@@ -60,16 +60,10 @@
 
                             <div class="ui-grid" ng-show="formData.productId">
                                 <div class="ui-field">
-                                    <label for="loanPurposeId">{{ 'label.input.loanpurpose' | translate }}
+                                    <label for="loanPurpose">{{ 'label.input.loanpurpose' | translate }}
                                         <i class="fa fa-question-circle" uib-tooltip="{{'label.tooltip.loanpurpose' | translate}}"></i>
                                     </label>
-                                    <select id="loanPurposeId"
-                                        ng-model="formData.loanPurposeId"
-                                        ng-change="loandetails.loanPurposeName = formValue(loanaccountinfo.loanPurposeOptions,formData.loanPurposeId,'id','name')"
-                                        ng-options="loanPurpose.id as (loanPurpose | codeValueLabel) for loanPurpose in loanaccountinfo.loanPurposeOptions | orderBy:'position'"
-                                        class="form-control" value="{{loanPurpose.id}}">
-                                        <option value="">{{'label.selectpurpose' | translate}}</option>
-                                    </select>
+                                    <input type="text" id="loanPurpose" ng-model="formData.loanPurpose" class="form-control" maxlength="500" autocomplete="off" />
                                 </div>
                                 <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.fundId == true">
                                     <label for="fundId">{{ 'label.input.fund' | translate }}</label>
@@ -78,6 +72,25 @@
                                         ng-options="fund.id as fund.name for fund in loanaccountinfo.fundOptions"
                                         value="{{fund.id}}">
                                         <option value="">{{'label.selectfund' | translate}}</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="ui-grid" ng-show="formData.productId">
+                                <div class="ui-field">
+                                    <label for="businessTypeId">{{ 'label.input.businesstype' | translate }}</label>
+                                    <select id="businessTypeId" ng-model="formData.businessTypeId" class="form-control"
+                                            ng-change="formData.subBusinessTypeId = null"
+                                            ng-options="b.id as (b | codeValueLabel) for b in loanaccountinfo.businessTypeOptions">
+                                        <option value="">--{{'label.input.businesstype' | translate}}--</option>
+                                    </select>
+                                </div>
+                                <div class="ui-field">
+                                    <label for="subBusinessTypeId">{{ 'label.input.subbusinesstype' | translate }}</label>
+                                    <select id="subBusinessTypeId" ng-model="formData.subBusinessTypeId" class="form-control"
+                                            ng-disabled="!formData.businessTypeId"
+                                            ng-options="b.id as (b | codeValueLabel) for b in loanaccountinfo.subBusinessTypeOptions[formData.businessTypeId]">
+                                        <option value="">--{{'label.input.subbusinesstype' | translate}}--</option>
                                     </select>
                                 </div>
                             </div>
@@ -953,7 +966,15 @@
                                 </div>
                                 <div class="ca-review-row">
                                     <span class="ca-review-label">{{ 'label.input.loanpurpose' | translate }}</span>
-                                    <span class="ca-review-value">{{loandetails.loanPurposeName}}</span>
+                                    <span class="ca-review-value">{{formData.loanPurpose}}</span>
+                                </div>
+                                <div class="ca-review-row">
+                                    <span class="ca-review-label">{{ 'label.input.businesstype' | translate }}</span>
+                                    <span class="ca-review-value">{{findCodeValue(loanaccountinfo.businessTypeOptions, formData.businessTypeId) | codeValueLabel}}</span>
+                                </div>
+                                <div class="ca-review-row">
+                                    <span class="ca-review-label">{{ 'label.input.subbusinesstype' | translate }}</span>
+                                    <span class="ca-review-value">{{findCodeValue(loanaccountinfo.subBusinessTypeOptions[formData.businessTypeId], formData.subBusinessTypeId) | codeValueLabel}}</span>
                                 </div>
                                 <div class="ca-review-row" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.fundId == true">
                                     <span class="ca-review-label">{{ 'label.input.fund' | translate }}</span>

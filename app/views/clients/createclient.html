@@ -225,30 +225,6 @@
 							</div>
 						</div>
 
-						<!-- ══ Classification ══ -->
-						<div class="ui-section">
-							<div class="ui-section-head">
-								<h4 class="ui-section-title">{{'label.heading.classification' | translate}}</h4>
-							</div>
-							<div class="ui-grid">
-								<div class="ui-field">
-									<label>{{'label.input.businesstype' | translate}}</label>
-									<select id="clienttypeId" ng-model="formData.clientTypeId" class="form-control"
-											ng-change="formData.clientClassificationId = null"
-											ng-options="b.id as (b | codeValueLabel) for b in clienttypeOptions">
-										<option value="">--{{'label.input.businesstype' | translate}}--</option>
-									</select>
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.subbusinesstype' | translate}}</label>
-									<select id="clientClassificationId" ng-model="formData.clientClassificationId" class="form-control"
-											ng-options="s.id as (s | codeValueLabel) for s in subBusinessTypeOptions[formData.clientTypeId]">
-										<option value="">--{{'label.input.subbusinesstype' | translate}}--</option>
-									</select>
-								</div>
-							</div>
-						</div>
-
 						<!-- ══ Dates / activation ══ -->
 						<div class="ui-section">
 							<div class="ui-section-head">

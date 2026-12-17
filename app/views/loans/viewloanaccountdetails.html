@@ -160,6 +160,14 @@
                             <dd>{{loandetails.loanPurposeName}}<span ng-hide="loandetails.loanPurposeName" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></dd>
                         </div>
                         <div class="lv-info-row">
+                            <dt>{{'label.input.businesstype' | translate}}</dt>
+                            <dd>{{loandetails.businessType | codeValueLabel}}<span ng-hide="loandetails.businessType" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></dd>
+                        </div>
+                        <div class="lv-info-row">
+                            <dt>{{'label.input.subbusinesstype' | translate}}</dt>
+                            <dd>{{loandetails.subBusinessType | codeValueLabel}}<span ng-hide="loandetails.subBusinessType" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></dd>
+                        </div>
+                        <div class="lv-info-row">
                             <dt>{{'label.heading.currency' | translate}}</dt>
                             <dd>{{loandetails.currency.name}} ({{loandetails.currency.code}})</dd>
                         </div>

@@ -314,20 +314,6 @@
 							<input type="text" ng-model="ob.client.mobileNo" class="form-control" />
 						</div>
 						<div class="ui-field">
-							<label>{{'label.input.businesstype' | translate}}</label>
-							<select ng-model="ob.client.clientTypeId" class="form-control" ng-change="ob.client.clientClassificationId = null"
-									ng-options="t.id as (t | codeValueLabel) for t in clientTemplate.clientTypeOptions">
-								<option value="">--{{'label.input.businesstype' | translate}}--</option>
-							</select>
-						</div>
-						<div class="ui-field">
-							<label>{{'label.input.subbusinesstype' | translate}}</label>
-							<select ng-model="ob.client.clientClassificationId" class="form-control"
-									ng-options="s.id as (s | codeValueLabel) for s in clientTemplate.subBusinessTypeOptions[ob.client.clientTypeId]">
-								<option value="">--{{'label.input.subbusinesstype' | translate}}--</option>
-							</select>
-						</div>
-						<div class="ui-field">
 							<label>{{'label.input.externalid' | translate}}</label>
 							<input type="text" ng-model="ob.client.externalId" class="form-control" />
 						</div>
@@ -487,7 +473,7 @@
 					<div class="ui-grid ui-grid-3">
 						<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.collateral.incomplete') > -1 && !row.collateralTypeId}">
 							<label>{{'label.input.collateraltype' | translate}} <span class="required">*</span></label>
-							<select ng-model="row.collateralTypeId" class="form-control" ng-options="t.id as t.name for t in opt.collateralTypes">
+							<select ng-model="row.collateralTypeId" class="form-control" ng-options="t.id as (t | codeValueLabel) for t in opt.collateralTypes">
 								<option value="">--{{'label.input.collateraltype' | translate}}--</option>
 							</select>
 						</div>
@@ -737,6 +723,24 @@
 							<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.principal.required') > -1">{{'validation.msg.onboarding.principal.required' | translate}}</small>
 							<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.principal.below.min') > -1">{{'validation.msg.onboarding.principal.below.min' | translate}}</small>
 							<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.principal.above.max') > -1">{{'validation.msg.onboarding.principal.above.max' | translate}}</small>
+						</div>
+						<div class="ui-field" ng-if="loanTemplate">
+							<label for="loanPurpose">{{'label.input.loanpurpose' | translate}}</label>
+							<input type="text" id="loanPurpose" ng-model="ob.loan.loanPurpose" class="form-control" maxlength="500" autocomplete="off" />
+						</div>
+						<div class="ui-field" ng-if="loanTemplate">
+							<label>{{'label.input.businesstype' | translate}}</label>
+							<select ng-model="ob.loan.businessTypeId" class="form-control" ng-change="ob.loan.subBusinessTypeId = null"
+									ng-options="b.id as (b | codeValueLabel) for b in loanTemplate.businessTypeOptions">
+								<option value="">--{{'label.input.businesstype' | translate}}--</option>
+							</select>
+						</div>
+						<div class="ui-field" ng-if="loanTemplate">
+							<label>{{'label.input.subbusinesstype' | translate}}</label>
+							<select ng-model="ob.loan.subBusinessTypeId" class="form-control" ng-disabled="!ob.loan.businessTypeId"
+									ng-options="b.id as (b | codeValueLabel) for b in loanTemplate.subBusinessTypeOptions[ob.loan.businessTypeId]">
+								<option value="">--{{'label.input.subbusinesstype' | translate}}--</option>
+							</select>
 						</div>
 					</div>
 				</div>
@@ -1013,8 +1017,6 @@
 							<dd>{{ob.client.legalFormId == 1 ? (ob.client.firstname + ' ' + ob.client.lastname) : ob.client.fullname}}</dd>
 							<dt ng-if-start="ob.client.legalFormId == 1 && (ob.client.firstnameKh || ob.client.lastnameKh)">{{'label.input.namekh' | translate}}</dt>
 							<dd ng-if-end lang="km">{{ob.client.lastnameKh}} {{ob.client.firstnameKh}}</dd>
-							<dt ng-if-start="ob.client.clientTypeId">{{'label.input.businesstype' | translate}}</dt>
-							<dd ng-if-end>{{findById(clientTemplate.clientTypeOptions, ob.client.clientTypeId) | codeValueLabel}}<span ng-if="ob.client.clientClassificationId"> / {{findById(clientTemplate.clientClassificationOptions, ob.client.clientClassificationId) | codeValueLabel}}</span></dd>
 							<dt>{{'label.input.office' | translate}}</dt><dd>{{findById(opt.offices, ob.client.officeId).name}}</dd>
 							<dt>{{'label.input.activationdate' | translate}}</dt><dd>{{ob.client.activationDate | DateFormat}}</dd>
 							<dt>{{'label.input.village' | translate}}</dt><dd>{{findById(ob.living.villages, ob.living.villageId).nameEng || '—'}}</dd>
@@ -1053,6 +1055,10 @@
 						<header>{{'label.heading.onboarding.step.loan' | translate}} <a ng-click="goTo('loan')">{{'label.button.edit' | translate}}</a></header>
 						<dl>
 							<dt>{{'label.input.product' | translate}}</dt><dd>{{findById(opt.loanProducts, ob.loan.productId).name}}</dd>
+							<dt ng-if-start="ob.loan.loanPurpose">{{'label.input.loanpurpose' | translate}}</dt>
+							<dd ng-if-end>{{ob.loan.loanPurpose}}</dd>
+							<dt ng-if-start="ob.loan.businessTypeId">{{'label.input.businesstype' | translate}}</dt>
+							<dd ng-if-end>{{findById(loanTemplate.businessTypeOptions, ob.loan.businessTypeId) | codeValueLabel}}<span ng-if="ob.loan.subBusinessTypeId"> / {{findById(loanTemplate.subBusinessTypeOptions[ob.loan.businessTypeId], ob.loan.subBusinessTypeId) | codeValueLabel}}</span></dd>
 							<dt>{{'label.input.principal' | translate}}</dt><dd>{{ob.loan.principal | number:2}} {{loanTemplate.currency.code}}</dd>
 							<dt>{{'label.input.loanterm' | translate}}</dt><dd>{{ob.loan.numberOfRepayments}} × {{findById(loanTemplate.repaymentFrequencyTypeOptions, ob.loan.repaymentFrequencyType).value}}</dd>
 							<dt>{{'label.input.nominalinterestrate' | translate}}</dt><dd>{{ob.loan.interestRatePerPeriod}}% · {{findById(loanTemplate.interestTypeOptions, ob.loan.interestType).value}}</dd>

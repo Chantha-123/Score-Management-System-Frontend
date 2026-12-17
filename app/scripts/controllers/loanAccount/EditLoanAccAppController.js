@@ -70,7 +70,9 @@
                 }
 
                 scope.formData.loanOfficerId = data.loanOfficerId;
-                scope.formData.loanPurposeId = data.loanPurposeId;
+                scope.formData.loanPurpose = data.loanPurposeName;
+                scope.formData.businessTypeId = data.businessType && data.businessType.id;
+                scope.formData.subBusinessTypeId = data.subBusinessType && data.subBusinessType.id;
                 scope.formData.externalId = data.externalId;
 
                 //update collaterals

@@ -291,6 +291,12 @@
                 }
             };
 
+            scope.findCodeValue = function (options, id) {
+                return _.find(options, function (option) {
+                    return option.id === id;
+                });
+            };
+
             scope.formValue = function(array,model,findattr,retAttr){
                 findattr = findattr ? findattr : 'id';
                 retAttr = retAttr ? retAttr : 'value';

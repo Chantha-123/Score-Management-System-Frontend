@@ -912,14 +912,6 @@
 								<div class="vc-info-label">{{ 'label.input.maritalstatus' | translate }}</div>
 								<div class="vc-info-value">{{client.maritalStatus | codeValueLabel}}</div>
 							</div>
-							<div class="vc-info-row" data-ng-show="client.clientType.name">
-								<div class="vc-info-label">{{ 'label.input.businesstype' | translate }}</div>
-								<div class="vc-info-value">{{client.clientType | codeValueLabel}}</div>
-							</div>
-							<div class="vc-info-row" data-ng-show="client.clientClassification.name">
-								<div class="vc-info-label">{{ 'label.input.subbusinesstype' | translate }}</div>
-								<div class="vc-info-value">{{client.clientClassification | codeValueLabel}}</div>
-							</div>
 							<div class="vc-info-row" data-ng-show="client.dateOfBirth">
 								<div class="vc-info-label">{{ 'label.input.dateofbirth' | translate }}</div>
 								<div class="vc-info-value">{{client.dateOfBirth | DateFormat}}</div>
