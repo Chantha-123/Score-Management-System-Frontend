@@ -40,14 +40,6 @@
 							<option value="">{{'label.menu.selectloanofficer' | translate}}</option>
 						</select>
 					</div>
-					<div class="ui-field">
-						<label for="legalFormId">{{'label.input.legalForm' | translate}}</label>
-						<select id="legalFormId" ng-model="formData.legalFormId" class="form-control"
-								ng-options="legalForm.id as legalForm.value for legalForm in clientLegalFormOptions" value="{{legalForm.id}}"
-								ng-change="displayPersonOrNonPersonOptions(formData.legalFormId)">
-							<option value="">--{{'label.menu.legalForm' | translate}}--</option>
-						</select>
-					</div>
 				</div>
 			</div>
 

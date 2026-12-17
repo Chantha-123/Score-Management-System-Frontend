@@ -4,7 +4,8 @@
         	
         	scope.first = {};
         	scope.first.templateUrl =  API_VERSION + '/clients/downloadtemplate' + '?tenantIdentifier=' + $rootScope.tenantIdentifier
-        	+ '&locale=' + scope.optlang.code + '&dateFormat=' + scope.df;
+        	+ '&locale=' + scope.optlang.code + '&dateFormat=' + scope.df
+        	+ '&legalFormType=CLIENTS_PERSON';
         	scope.formData = {};
         	var requestParams = {staffInSelectedOfficeOnly:true};
         	
@@ -52,29 +53,12 @@
                 }
             };
 
-            scope.changeLegalForm=function () {
-            if (scope.formData.legalForm){
-                var changedLegalForm;
-                if(scope.formData.legalForm=="Person"){
-                    changedLegalForm="CLIENTS_PERSON";
-                }else if(scope.formData.legalForm=="Entity") {
-                    changedLegalForm = "CLIENTS_ENTTTY";
-                }
-                    if (scope.first.queryParams.indexOf("legalFormType") == -1) {
-                        scope.first.queryParams = scope.first.queryParams + '&' + 'legalFormType=' + changedLegalForm;
-                    } else {
-                        scope.first.queryParams = scope.first.queryParams.replace(/&legalFormType=\w+/i, "&legalFormType=" +changedLegalForm);
-                    }
-            }
-        }
         	
         	 scope.onFileSelect = function (files) {
                  scope.formData.file = files[0];
                  scope.formData.entityType=null;
                  if (scope.formData.file.name.toLowerCase().indexOf("person")!=-1) {
                      scope.formData.entityType = "CLIENTS_PERSON";
-                 }else if (scope.formData.file.name.toLowerCase().indexOf("entity")!=-1){
-                     scope.formData.entityType="CLIENTS_ENTTTY";
                  }
 
              };

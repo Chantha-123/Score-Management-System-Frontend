@@ -10,14 +10,11 @@
             scope.first.submitondate = new Date ();
             scope.formData = {};
             scope.formDat = {};
-            scope.clientNonPersonDetails = {};
             scope.restrictDate = new Date();
             scope.showSavingOptions = false;
             scope.savings = {};
             scope.savings.opensavingsproduct = false;
             scope.forceOffice = null;
-            scope.showNonPersonOptions = false;
-            scope.clientPersonId = 1;
             //address
             scope.addressTypes=[];
             scope.countryOptions=[];
@@ -82,9 +79,6 @@
                 scope.genderOptions = data.genderOptions;
                 scope.educationOptions = data.educationOptions;
                 scope.clientMaritalStatusOptions = data.maritalStatusOptions;
-                scope.clientNonPersonConstitutionOptions = data.clientNonPersonConstitutionOptions;
-                scope.clientNonPersonMainBusinessLineOptions = data.clientNonPersonMainBusinessLineOptions;
-                scope.clientLegalFormOptions = data.clientLegalFormOptions;
                 scope.datatables = data.datatables;
                 if (!_.isUndefined(scope.datatables) && scope.datatables.length > 0) {
                     scope.noOfTabs = scope.datatables.length + 1;
@@ -194,14 +188,6 @@
 
 
 
-            scope.displayPersonOrNonPersonOptions = function (legalFormId) {
-                if(legalFormId == scope.clientPersonId || legalFormId == null) {
-                    scope.showNonPersonOptions = false;
-                }else {
-                    scope.showNonPersonOptions = true;
-                }
-            };
-
             scope.changeOffice = function (officeId) {
                 resourceFactory.clientTemplateResource.get({staffInSelectedOfficeOnly:true, officeId: officeId
                 }, function (data) {
@@ -303,19 +289,8 @@
                     this.formData.dateOfBirth = dateFilter(scope.first.dateOfBirth, scope.df);
                 }
 
-                if (this.formData.legalFormId == scope.clientPersonId || this.formData.legalFormId == null) {
-                    delete this.formData.fullname;
-                } else {
-                    delete this.formData.firstname;
-                    delete this.formData.middlename;
-                    delete this.formData.lastname;
-                }
-
-                if(scope.first.incorpValidityTillDate) {
-                    this.formData.clientNonPersonDetails.locale = scope.optlang.code;
-                    this.formData.clientNonPersonDetails.dateFormat = scope.df;
-                    this.formData.clientNonPersonDetails.incorpValidityTillDate = dateFilter(scope.first.incorpValidityTillDate, scope.df);
-                }
+                // Only individual clients: 1 = PERSON
+                this.formData.legalFormId = 1;
 
                 if (!scope.savings.opensavingsproduct) {
                     this.formData.savingsProductId = null;

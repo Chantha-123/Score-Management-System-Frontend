@@ -58,8 +58,8 @@
                     stepKey: firstStep,
                     visited: visited,
                     client: {
-                        officeId: null, staffId: null, legalFormId: 1,
-                        firstname: '', lastname: '', firstnameKh: '', lastnameKh: '', fullname: '',
+                        officeId: null, staffId: null,
+                        firstname: '', lastname: '', firstnameKh: '', lastnameKh: '',
                         genderId: null, educationId: null, maritalStatusId: null, mobileNo: '', externalId: '',
                         dateOfBirth: null, activationDate: today,
                         address: {}
@@ -645,24 +645,20 @@
                 var c = scope.ob.client;
                 var p = {
                     officeId: c.officeId,
-                    legalFormId: c.legalFormId,
+                    legalFormId: 1, // PERSON
                     active: true,
                     activationDate: fmt(c.activationDate),
                     submittedOnDate: fmt(c.activationDate),
                     locale: scope.optlang.code,
                     dateFormat: scope.df
                 };
-                if (c.legalFormId == 1) {
-                    p.firstname = c.firstname;
-                    p.lastname = c.lastname;
-                    if (c.firstnameKh) {
-                        p.firstnameKh = c.firstnameKh;
-                    }
-                    if (c.lastnameKh) {
-                        p.lastnameKh = c.lastnameKh;
-                    }
-                } else {
-                    p.fullname = c.fullname;
+                p.firstname = c.firstname;
+                p.lastname = c.lastname;
+                if (c.firstnameKh) {
+                    p.firstnameKh = c.firstnameKh;
+                }
+                if (c.lastnameKh) {
+                    p.lastnameKh = c.lastnameKh;
                 }
                 _.each(['staffId', 'genderId', 'educationId', 'maritalStatusId'], function (k) {
                     if (c[k]) {
@@ -966,14 +962,8 @@
                     if (!c.officeId) {
                         e.push('validation.msg.onboarding.office.required');
                     }
-                    if (!c.legalFormId) {
-                        e.push('validation.msg.onboarding.legalform.required');
-                    }
-                    if (c.legalFormId == 1 && (!c.firstname || !c.lastname)) {
+                    if (!c.firstname || !c.lastname) {
                         e.push('validation.msg.onboarding.name.required');
-                    }
-                    if (c.legalFormId != 1 && !c.fullname) {
-                        e.push('validation.msg.onboarding.fullname.required');
                     }
                     if (!c.activationDate) {
                         e.push('validation.msg.onboarding.activationdate.required');

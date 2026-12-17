@@ -246,32 +246,26 @@
 						<h4 class="ui-section-title">{{'label.heading.identity' | translate}}</h4>
 					</div>
 					<div class="ui-grid">
-						<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.legalform.required') > -1}">
-							<label>{{'label.input.legalForm' | translate}} <span class="required">*</span></label>
-							<select ng-model="ob.client.legalFormId" class="form-control"
-									ng-options="f.id as f.value for f in clientTemplate.clientLegalFormOptions"></select>
-							<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.legalform.required') > -1">{{'validation.msg.onboarding.legalform.required' | translate}}</small>
-						</div>
 						<div class="ui-field">
 							<label>{{'label.input.gender' | translate}}</label>
 							<select ng-model="ob.client.genderId" class="form-control" ng-options="g.id as g.name for g in clientTemplate.genderOptions">
 								<option value="">--{{'label.menu.gender' | translate}}--</option>
 							</select>
 						</div>
-						<div class="ui-field" ng-if="ob.client.legalFormId == 1">
+						<div class="ui-field">
 							<label>{{'label.input.education' | translate}}</label>
 							<select ng-model="ob.client.educationId" class="form-control" ng-options="e.id as (e | codeValueLabel) for e in clientTemplate.educationOptions">
 								<option value="">--{{'label.input.education' | translate}}--</option>
 							</select>
 						</div>
-						<div class="ui-field" ng-if="ob.client.legalFormId == 1">
+						<div class="ui-field">
 							<label>{{'label.input.maritalstatus' | translate}}</label>
 							<select ng-model="ob.client.maritalStatusId" class="form-control" ng-options="m.id as (m | codeValueLabel) for m in clientTemplate.maritalStatusOptions">
 								<option value="">--{{'label.input.maritalstatus' | translate}}--</option>
 							</select>
 						</div>
 					</div>
-					<div class="ui-grid ui-grid-3" ng-if="ob.client.legalFormId == 1">
+					<div class="ui-grid ui-grid-3">
 						<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.name.required') > -1 && !ob.client.firstname}">
 							<label>{{'label.input.firstnameen' | translate}} <span class="required">*</span></label>
 							<input type="text" ng-model="ob.client.firstname" class="form-control" />
@@ -289,13 +283,6 @@
 						<div class="ui-field">
 							<label>{{'label.input.lastnamekh' | translate}}</label>
 							<input type="text" ng-model="ob.client.lastnameKh" class="form-control" maxlength="100" lang="km" />
-						</div>
-					</div>
-					<div class="ui-grid" ng-if="ob.client.legalFormId != 1">
-						<div class="ui-field ui-span-all" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.fullname.required') > -1}">
-							<label>{{'label.input.fullname' | translate}} <span class="required">*</span></label>
-							<input type="text" ng-model="ob.client.fullname" class="form-control" />
-							<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.fullname.required') > -1">{{'validation.msg.onboarding.fullname.required' | translate}}</small>
 						</div>
 					</div>
 					<div class="ui-grid">
@@ -1014,8 +1001,8 @@
 						<header>{{'label.heading.onboarding.step.client' | translate}} <a ng-click="goTo('client')">{{'label.button.edit' | translate}}</a></header>
 						<dl>
 							<dt>{{'label.input.name' | translate}}</dt>
-							<dd>{{ob.client.legalFormId == 1 ? (ob.client.firstname + ' ' + ob.client.lastname) : ob.client.fullname}}</dd>
-							<dt ng-if-start="ob.client.legalFormId == 1 && (ob.client.firstnameKh || ob.client.lastnameKh)">{{'label.input.namekh' | translate}}</dt>
+							<dd>{{ob.client.firstname + ' ' + ob.client.lastname}}</dd>
+							<dt ng-if-start="ob.client.firstnameKh || ob.client.lastnameKh">{{'label.input.namekh' | translate}}</dt>
 							<dd ng-if-end lang="km">{{ob.client.lastnameKh}} {{ob.client.firstnameKh}}</dd>
 							<dt>{{'label.input.office' | translate}}</dt><dd>{{findById(opt.offices, ob.client.officeId).name}}</dd>
 							<dt>{{'label.input.activationdate' | translate}}</dt><dd>{{ob.client.activationDate | DateFormat}}</dd>

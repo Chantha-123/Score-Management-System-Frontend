@@ -53,14 +53,6 @@
 										<option value="">--{{'label.menu.selectloanofficer' | translate}}--</option>
 									</select>
 								</div>
-								<div class="ui-field">
-									<label>{{'label.input.legalForm' | translate}}<span class="required">*</span></label>
-									<select id="legalFormId" ng-model="formData.legalFormId" class="form-control"
-											ng-options="legalForm.id as legalForm.value for legalForm in clientLegalFormOptions"
-											value="{{legalForm.id}}" ng-change="displayPersonOrNonPersonOptions(formData.legalFormId)" late-Validate>
-										<option value="">--{{'label.menu.legalForm' | translate}}--</option>
-									</select>
-								</div>
 							</div>
 						</div>
 
@@ -70,8 +62,7 @@
 								<h4 class="ui-section-title">{{'label.heading.identity' | translate}}</h4>
 							</div>
 
-							<!-- PERSON identity -->
-							<div class="ui-grid" ng-hide="showNonPersonOptions">
+							<div class="ui-grid">
 								<div class="ui-field form-group" ng-class="{'has-error': createclientform.firstname.$invalid && createclientform.firstname.$dirty}">
 									<label>{{ 'label.input.firstnameen' | translate }}<span class="required">*</span></label>
 									<input type="text" id="firstname" name="firstname" ng-model="formData.firstname"
@@ -112,25 +103,15 @@
 								</div>
 							</div>
 
-							<!-- ENTITY identity -->
-							<div class="ui-grid" ng-show="showNonPersonOptions">
-								<div class="ui-field form-group ui-span-all" ng-class="{'has-error': createclientform.fullname.$invalid && createclientform.fullname.$dirty}">
-									<label>{{'label.input.fullname' | translate}}<span class="required">*</span></label>
-									<input type="text" id="fullname" name="fullname" ng-model="formData.fullname"
-										   class="form-control" ng-pattern="/(^[A-z])[A-z.'-]*/" required late-Validate />
-									<form-validate valattributeform="createclientform" valattribute="fullname" />
-								</div>
-							</div>
 						</div>
 
-						<!-- ══ Personal / Entity Details ══ -->
+						<!-- ══ Personal Details ══ -->
 						<div class="ui-section">
 							<div class="ui-section-head">
 								<h4 class="ui-section-title">{{'label.heading.personaldetails' | translate}}</h4>
 							</div>
 
-							<!-- PERSON details -->
-							<div class="ui-grid" ng-hide="showNonPersonOptions">
+							<div class="ui-grid">
 								<div class="ui-field">
 									<label>{{'label.input.dateofbirth' | translate}}</label>
 									<input id="dateofbirth" type="text" name="dateofbirth" datepicker-pop="dd MMMM yyyy"
@@ -177,52 +158,6 @@
 								</div>
 							</div>
 
-							<!-- ENTITY details -->
-							<div class="ui-grid" ng-show="showNonPersonOptions">
-								<div class="ui-field">
-									<label>{{'label.input.incorporationdate' | translate}}</label>
-									<input id="dateofbirth" type="text" name="dateofbirth" datepicker-pop="dd MMMM yyyy"
-										   ng-model="first.dateOfBirth" is-open="opened1" min="'1900-01-01'" max="restrictDate" class="form-control" />
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.incorpValidityTillDate' | translate}}</label>
-									<input id="incorpValidityTillDate" type="text" name="incorpValidityTillDate"
-										   datepicker-pop="dd MMMM yyyy" ng-model="first.incorpValidityTillDate" is-open="opened1" class="form-control" />
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.incorpNumber' | translate}}</label>
-									<input type="text" id="incorpNumber" ng-model="formData.clientNonPersonDetails.incorpNumber" class="form-control" />
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.mainBusinessLine' | translate}}</label>
-									<select id="mainBusinessLineId" ng-model="formData.clientNonPersonDetails.mainBusinessLineId" class="form-control"
-											ng-options="mainBusinessLine.id as mainBusinessLine.name for mainBusinessLine in clientNonPersonMainBusinessLineOptions"
-											value="{{mainBusinessLine.id}}">
-										<option value="">--{{'label.menu.mainBusinessLine' | translate}}--</option>
-									</select>
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.constitution' | translate}}</label>
-									<select id="constitutionId" name="constitution" ng-model="formData.clientNonPersonDetails.constitutionId" class="form-control"
-											ng-options="constitution.id as constitution.name for constitution in clientNonPersonConstitutionOptions"
-											value="{{constitution.id}}">
-										<option value="">--{{'label.menu.constitution' | translate}}--</option>
-									</select>
-								</div>
-								<div class="ui-field form-group" ng-class="{'has-error': createclientform.mobileNo.$invalid && createclientform.mobileNo.$dirty}">
-									<label>{{'label.input.mobilenumber' | translate}}</label>
-									<input type="text" id="mobileNo" name="mobileNo" ng-model="formData.mobileNo"
-										   ng-pattern="/^[0-9]+$/" class="form-control" />
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.externalid' | translate}}</label>
-									<input type="text" id="externalId" name="externalId" ng-model="formData.externalId" class="form-control" />
-								</div>
-								<div class="ui-field ui-span-all">
-									<label>{{'label.input.remarks' | translate}}</label>
-									<textarea id="remarks" ng-model="formData.clientNonPersonDetails.remarks" rows="3" class="form-control"></textarea>
-								</div>
-							</div>
 						</div>
 
 						<!-- ══ Dates / activation ══ -->
@@ -439,7 +374,7 @@
 							{{'label.button.proceed' | translate}} <i class="fa fa-arrow-right"></i>
 						</button>
 						<div ng-if="noOfTabs <= 1" class="cc-foot-group">
-							<button id="save" type="submit" ng-click="submit()" class="btn btn-primary" ng-hide="blockUI" has-permission='CREATE_CLIENT'>
+							<button id="save" type="submit" class="btn btn-primary" ng-hide="blockUI" has-permission='CREATE_CLIENT'>
 								<i class="fa fa-check"></i> {{'label.button.save' | translate}}
 							</button>
 							<button class="btn btn-primary" ng-show="blockUI">

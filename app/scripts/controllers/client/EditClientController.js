@@ -75,7 +75,6 @@
                 scope.clientMaritalStatusOptions = data.maritalStatusOptions;
                 scope.clientNonPersonConstitutionOptions = data.clientNonPersonConstitutionOptions;
                 scope.clientNonPersonMainBusinessLineOptions = data.clientNonPersonMainBusinessLineOptions;
-                scope.clientLegalFormOptions = data.clientLegalFormOptions;
                 scope.officeId = data.officeId;
                 scope.formData = {
                     firstname: data.firstname,

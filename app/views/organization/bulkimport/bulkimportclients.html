@@ -41,15 +41,6 @@
                                     <option value="">--{{'label.menu.selectloanofficer' | translate}}--</option>
                                 </select>
                             </div>
-                            <label class="col-xs-2" style="margin-top: 9px;margin-left:40px;">{{'label.input.legalForm' | translate}}</label>
-                            <div class="col-xs-2 ">
-                                <select name="legalForm" ng-model="formData.legalForm" class="form-control"
-                                        ng-change="changeLegalForm()" value required>
-                                    <option value="">--{{'label.menu.legalForm'| translate}}----</option>
-                                    <option>{{'label.input.legalformentity'| translate}}</option>
-                                    <option>{{'label.input.legalformperson'| translate}}</option>
-                                </select>
-                            </div>
                         <div class="col-xs-1">
                             <a target="_blank" class='btn btn-primary' href="{{hostUrl}}{{first.templateUrl}}{{first.queryParams}}" has-permission='READ_CLIENT'><i
                                     class="fa fa-cloud-download"></i>{{'label.button.download' | translate}}</a>
