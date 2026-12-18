@@ -242,6 +242,9 @@
                     loanTrxnsResource: defineResource(apiVer + "/loans/:loanId/transactions/:transactionId", {loanId: '@loanId', transactionId: '@transactionId'}, {
                         get: {method: 'GET', params: {}}
                     }),
+                    loanFeeLockResource: defineResource(apiVer + "/loans/:loanId/feelock", {loanId: '@loanId'}, {
+                        get: {method: 'GET', params: {}}
+                    }),
                     loancollateralResource: defineResource(apiVer + "/loan-collateral-management/:collateralId", {collateralId: '@collateralId'}, {
                         get: {method: 'GET', params: {}},
                     }),

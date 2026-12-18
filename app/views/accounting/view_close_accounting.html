@@ -98,6 +98,18 @@
 						<span ng-if="!accountClosure.lastUpdatedDate">-</span>
 					</span>
 				</div>
+				<div class="ui-summary-item" ng-if="accountClosure.exchangeRate">
+					<span class="ui-summary-label">{{ 'label.heading.closure.exchange.rate' | translate }}</span>
+					<span class="ui-summary-value">1 USD = {{accountClosure.exchangeRate | number}} KHR</span>
+				</div>
+				<div class="ui-summary-item" ng-if="accountClosure.exchangeRate">
+					<span class="ui-summary-label">{{ 'label.heading.closure.conversion.journals' | translate }}</span>
+					<span class="ui-summary-value">
+						<span ng-if="accountClosure.khrTransactionId">KHR <a href="#/viewtransactions/{{accountClosure.khrTransactionId}}">{{accountClosure.khrTransactionId}}</a></span>
+						<span ng-if="accountClosure.usdTransactionId">&middot; USD <a href="#/viewtransactions/{{accountClosure.usdTransactionId}}">{{accountClosure.usdTransactionId}}</a></span>
+						<span ng-if="!accountClosure.khrTransactionId">{{ 'label.heading.closure.nothing.converted' | translate }}</span>
+					</span>
+				</div>
 			</div>
 
 			<div class="ui-section">

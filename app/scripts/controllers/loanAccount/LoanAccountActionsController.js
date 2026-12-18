@@ -428,8 +428,12 @@
                             scope.formData.paymentTypeId = data[0].id;
                         }
                     });
+                    resourceFactory.loanFeeLockResource.get({loanId: scope.accountId}, function (data) {
+                        scope.feeLock = data;
+                    });
                     resourceFactory.LoanAccountResource.getLoanAccountDetails({loanId: scope.accountId}, function (loan) {
                         scope.outstandingPrincipal = loan.summary.principalOutstanding;
+                        scope.chargeFeeDecimals = loan.currency.decimalPlaces;
                         resourceFactory.chargeResource.getAllCharges(function (charges) {
                             // on-demand (chargeTimeType 17) charges in the loan's currency
                             scope.onDemandCharges = _.filter(charges, function (charge) {
@@ -512,24 +516,66 @@
                 location.path('/viewloanaccount/' + routeParams.id);
             };
 
-            // preview only; the server computes the posted amount
+            // The fee starts from the charge's default. The user may change the rate or the amount; only the value they
+            // changed is sent, otherwise the server applies the charge's default.
+            scope.chargeFee = {};
+            var toNumber = function (value) {
+                return Number(String(value === undefined || value === null ? '' : value).replace(/,/g, ''));
+            };
+            var chargeFeeAmountForRate = function (charge, rate) {
+                var amount = scope.outstandingPrincipal * rate / 100;
+                if (charge.minCap && amount < charge.minCap) {
+                    amount = charge.minCap;
+                }
+                if (charge.maxCap && amount > charge.maxCap) {
+                    amount = charge.maxCap;
+                }
+                return Number(amount.toFixed(scope.chargeFeeDecimals));
+            };
             scope.onChargeFeeChange = function () {
                 var charge = _.findWhere(scope.onDemandCharges, {id: scope.formData.chargeId});
-                scope.chargeFeeAmount = undefined;
+                scope.chargeFee = {};
                 if (!charge) {
                     return;
                 }
-                var amount = charge.amount;
-                if (charge.chargeCalculationType.id == 6) {
-                    amount = scope.outstandingPrincipal * charge.amount / 100;
-                    if (charge.minCap && amount < charge.minCap) {
-                        amount = charge.minCap;
-                    }
-                    if (charge.maxCap && amount > charge.maxCap) {
-                        amount = charge.maxCap;
-                    }
+                var isPercentage = charge.chargeCalculationType.id == 6;
+                scope.chargeFee = {
+                    charge: charge,
+                    isPercentage: isPercentage,
+                    rate: isPercentage ? charge.amount : undefined,
+                    amount: isPercentage ? chargeFeeAmountForRate(charge, charge.amount) : charge.amount
+                };
+                scope.chargeFee.defaultAmount = scope.chargeFee.amount;
+            };
+            scope.onChargeFeeRateChange = function () {
+                var fee = scope.chargeFee;
+                var rate = toNumber(fee.rate);
+                fee.amount = rate > 0 ? chargeFeeAmountForRate(fee.charge, rate) : undefined;
+                fee.adjusted = rate === fee.charge.amount ? undefined : 'rate';
+            };
+            scope.onChargeFeeAmountChange = function () {
+                var fee = scope.chargeFee;
+                fee.adjusted = toNumber(fee.amount) === fee.defaultAmount ? undefined : 'amount';
+                if (fee.isPercentage) {
+                    // an exact amount replaces the rate
+                    fee.rate = fee.adjusted ? undefined : fee.charge.amount;
                 }
-                scope.chargeFeeAmount = amount;
+            };
+            // the server rounds to the currency's decimals, so show the amount that will really be posted
+            scope.roundChargeFeeAmount = function () {
+                if (scope.chargeFee.amount > 0) {
+                    scope.chargeFee.amount = Number(Number(scope.chargeFee.amount).toFixed(scope.chargeFeeDecimals));
+                }
+            };
+            scope.waiveFeeLock = function () {
+                var note = (scope.formData.note || '').trim();
+                scope.waiveReasonMissing = !note;
+                if (!note) {
+                    return;
+                }
+                resourceFactory.loanTrxnsResource.save({loanId: scope.accountId, command: 'waiveFeeLock'}, {note: note}, function () {
+                    location.path('/viewloanaccount/' + scope.accountId);
+                });
             };
 
             scope.addTrancheAmounts = function(){
@@ -559,6 +605,12 @@
                 }
                 if(scope.action == "chargefee"){
                     params.command = "chargeFee";
+                    delete this.formData.rate;
+                    delete this.formData.amount;
+                    if (scope.chargeFee.adjusted) {
+                        // an emptied field is sent as 0 so the server rejects it instead of using the default
+                        this.formData[scope.chargeFee.adjusted] = toNumber(scope.chargeFee[scope.chargeFee.adjusted]) || 0;
+                    }
                 }
                 if(scope.action == "approve"){
                     this.formData.expectedDisbursementDate = dateFilter(scope.form.expectedDisbursementDate, scope.df);

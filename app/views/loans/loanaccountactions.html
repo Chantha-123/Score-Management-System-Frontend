@@ -26,6 +26,15 @@
 						<api-validate></api-validate>
 
 						<div class="ui-grid">
+							<div class="ui-span-all" ng-if="showChargeFeeFields && feeLock.locked">
+								<div class="ui-callout ui-callout--warning" role="status">
+									<i class="fa fa-lock"></i>
+									<div class="ui-callout-body">
+										<span class="ui-callout-title">{{ 'label.feelock.required' | translate:{installment: feeLock.checkpointInstallment, next: feeLock.checkpointInstallment + 1} }}</span>
+										<p class="ui-callout-text">{{ 'label.feelock.actionhint' | translate }}</p>
+									</div>
+								</div>
+							</div>
 							<div class="ui-span-all la-toolbar" ng-show="addDisburseDetails">
 								<button type="button" class="btn btn-ghost btn-sm"
 										ng-click="addTranches()"><i class="fa fa-plus"></i> {{ 'label.button.add' | translate }}
@@ -111,9 +120,15 @@
 										{{ 'label.chargefee.nocharges' | translate }}
 									</p>
 								</div>
-								<div class="ui-field" ng-show="showChargeFeeFields">
-									<label for="chargeFeeAmount">{{ 'label.input.feeamount' | translate}}</label>
-									<input id="chargeFeeAmount" type="text" class="form-control ui-readonly" value="{{chargeFeeAmount | number:2}}" readonly>
+								<div class="ui-field" ng-if="showChargeFeeFields && chargeFee.isPercentage">
+									<label for="chargeFeeRate">{{ 'label.input.feerate' | translate}}</label>
+									<input id="chargeFeeRate" type="number" min="0" max="100" step="any" class="form-control"
+										   ng-model="chargeFee.rate" ng-change="onChargeFeeRateChange()">
+								</div>
+								<div class="ui-field" ng-if="showChargeFeeFields">
+									<label for="chargeFeeAmount">{{ 'label.input.feeamount' | translate}}<span class="required">*</span></label>
+									<input id="chargeFeeAmount" type="number" min="0" step="any" class="form-control"
+										   ng-model="chargeFee.amount" ng-change="onChargeFeeAmountChange()" ng-blur="roundChargeFeeAmount()" ng-disabled="!chargeFee.charge">
 									<p class="ui-hint" ng-show="outstandingPrincipal">
 										{{ 'label.input.outstandingprincipal' | translate }}: {{ outstandingPrincipal | number }}
 									</p>
@@ -202,8 +217,10 @@
 							</div>
 
 							<div class="ui-field ui-span-all" ng-show="showNoteField">
-								<label for="note">{{ 'label.input.note' | translate}}</label>
+								<label for="note">{{ (showChargeFeeFields ? 'label.input.feereason' : 'label.input.note') | translate}}<span class="required" ng-show="showChargeFeeFields && chargeFee.adjusted">*</span></label>
 								<textarea id="note" rows="2" class="form-control" ng-model="formData.note"></textarea>
+								<p class="ui-hint" ng-show="showChargeFeeFields">{{ 'label.feelock.reasonhint' | translate }}</p>
+								<p class="la-warning" ng-show="waiveReasonMissing && !formData.note">{{ 'label.feelock.reasonrequired' | translate }}</p>
 							</div>
 							<div class="ui-field" ng-show="installmentchargeField">
 								<label for="installmentNumber">{{ 'label.input.installment' | translate}}</label>
@@ -321,6 +338,8 @@
 							<button type="submit" has-permission='{{taskPermissionName}}' wz-next class="btn" ng-class="isDestructiveAction ? 'btn-danger' : 'btn-primary'">{{ (title || 'label.button.confirm') | translate}}</button>
 						</div>
 						<div class="ui-form-foot" ng-hide="showDelete || showwaiveforspecicficduedate">
+							<button type="button" class="btn btn-danger-outline" ng-if="showChargeFeeFields && feeLock.locked"
+									has-permission='WAIVEFEELOCK_LOAN' ng-click="waiveFeeLock()">{{ 'label.button.waivefee' | translate}}</button>
 							<button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate}}</button>
 							<button id="save" type="submit" has-permission='{{taskPermissionName}}' wz-next class="btn" ng-class="isDestructiveAction ? 'btn-danger' : 'btn-primary'">{{ (title || 'label.button.save') | translate}}</button>
 						</div>
@@ -401,6 +420,8 @@
 							<button type="submit" has-permission='{{taskPermissionName}}' wz-next class="btn" ng-class="isDestructiveAction ? 'btn-danger' : 'btn-primary'">{{ (title || 'label.button.confirm') | translate}}</button>
 						</div>
 						<div class="ui-form-foot" ng-hide="showDelete || showwaiveforspecicficduedate">
+							<button type="button" class="btn btn-danger-outline" ng-if="showChargeFeeFields && feeLock.locked"
+									has-permission='WAIVEFEELOCK_LOAN' ng-click="waiveFeeLock()">{{ 'label.button.waivefee' | translate}}</button>
 							<button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate}}</button>
 							<button id="save" type="submit" has-permission='{{taskPermissionName}}' wz-next class="btn" ng-class="isDestructiveAction ? 'btn-danger' : 'btn-primary'">{{ (title || 'label.button.save') | translate}}</button>
 						</div>

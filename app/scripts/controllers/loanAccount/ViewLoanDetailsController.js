@@ -211,6 +211,21 @@
                 return result;
             };
 
+            // A fee must be paid or waived after every n-th installment; until then the server rejects repayments.
+            var loadFeeLock = function () {
+                resourceFactory.loanFeeLockResource.get({loanId: routeParams.id}, function (data) {
+                    scope.feeLock = data;
+                    scope.lastWaiver = data.waiverUndoable ? _.last(data.checkpoints) : null;
+                });
+            };
+            scope.isBlockedByFeeLock = function (button) {
+                return !!(scope.feeLock && scope.feeLock.locked
+                    && (button.name == 'button.makerepayment' || button.name == 'button.batchprincipalpaydown'));
+            };
+            scope.undoFeeWaiver = function () {
+                resourceFactory.loanTrxnsResource.save({loanId: routeParams.id, command: 'undoWaiveFeeLock'}, {}, loadFeeLock);
+            };
+
             // Flags schedule rows for the table (uiOverdue: due date passed and not complete; uiNext: first
             // incomplete installment that is not overdue yet) and returns that next installment.
             var markSchedulePeriods = function (schedule) {
@@ -506,6 +521,9 @@
                 }
 
                 scope.headActions = pickHeadActions(scope.buttons, data.status.value);
+                if (data.status.value == "Active") {
+                    loadFeeLock();
+                }
                 scope.nextDuePeriod = (data.status && data.status.active) ? markSchedulePeriods(data.repaymentSchedule) : null;
 
                 resourceFactory.standingInstructionTemplateResource.get({fromClientId: scope.loandetails.clientId,fromAccountType: 1,fromAccountId: routeParams.id},function (response) {

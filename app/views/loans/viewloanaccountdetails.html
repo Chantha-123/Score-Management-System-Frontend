@@ -57,7 +57,7 @@
                     {{'label.button.more' | translate}}&nbsp;<span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-right">
-                    <li ng-repeat="button in buttons.singlebuttons" ng-show="button.name" has-permission='{{button.taskPermissionName}}'>
+                    <li ng-repeat="button in buttons.singlebuttons" ng-show="button.name && !isBlockedByFeeLock(button)" has-permission='{{button.taskPermissionName}}'>
                         <a ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
                             <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
                         </a>
@@ -71,6 +71,7 @@
                 </ul>
             </div>
             <button type="button" class="btn btn-primary" ng-repeat="button in headActions.primary" has-permission='{{button.taskPermissionName}}'
+                    ng-disabled="isBlockedByFeeLock(button)"
                     ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
                 <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
             </button>
@@ -115,6 +116,25 @@
     </div>
 
     <div ng-hide="report">
+
+        <!-- ══════════════════ FEE LOCK ══════════════════ -->
+        <div class="ui-callout ui-callout--warning" role="status" ng-if="feeLock.locked">
+            <i class="fa fa-lock"></i>
+            <div class="ui-callout-body">
+                <span class="ui-callout-title">{{ 'label.feelock.required' | translate:{installment: feeLock.checkpointInstallment, next: feeLock.checkpointInstallment + 1} }}</span>
+                <p class="ui-callout-text">{{ 'label.feelock.hint' | translate }}</p>
+            </div>
+        </div>
+        <div class="ui-callout ui-callout--warning" role="status" ng-if="lastWaiver">
+            <i class="fa fa-unlock"></i>
+            <div class="ui-callout-body">
+                <span class="ui-callout-title">{{ 'label.feelock.waived' | translate:{installment: lastWaiver.installmentNumber} }}</span>
+                <p class="ui-callout-text">{{lastWaiver.clearedBy}}, {{lastWaiver.clearedOn | DateFormat}}: {{lastWaiver.reason}}</p>
+                <div>
+                    <button type="button" class="btn btn-default btn-sm" has-permission='UNDOWAIVEFEELOCK_LOAN' ng-click="undoFeeWaiver()">{{ 'label.button.undofeewaiver' | translate }}</button>
+                </div>
+            </div>
+        </div>
 
         <!-- ══════════════════ KPI ROW ══════════════════ -->
         <div class="ui-kpis" ng-show="loandetails.summary">
