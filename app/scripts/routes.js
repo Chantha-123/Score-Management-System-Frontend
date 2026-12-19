@@ -1016,6 +1016,12 @@
             .when('/loanforeclosure/:id', {
                 templateUrl: 'views/loans/loanforeclosure.html'
             })
+            .when('/loanpayoff/:id', {
+                templateUrl: 'views/loans/loanpayoff.html'
+            })
+            .when('/loanwaive/:id', {
+                templateUrl: 'views/loans/loanwaive.html'
+            })
             .when('/address/:id', {
                 templateUrl: 'views/administration/AddressForm.html'
             })

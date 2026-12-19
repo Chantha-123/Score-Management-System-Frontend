@@ -1,0 +1,80 @@
+<div class="col-md-12 ui-v2" ng-controller="LoanPayoffController">
+
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
+				<a href="#/viewloanaccount/{{accountId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.payoff' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.payoff' | translate}}</h1>
+		</div>
+	</div>
+
+	<loan-summary-strip loan-id="accountId"></loan-summary-strip>
+
+	<div class="ui-card">
+		<form novalidate="" name="payoffform" rc-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
+
+				<div class="ui-section">
+					<div class="ui-grid">
+						<div class="ui-field">
+							<label for="transactionDate">{{'label.input.transactiondate' | translate}}<span class="required">*</span></label>
+							<input id="transactionDate" name="transactionDate" class="form-control" type="text" datepicker-pop="dd MMMM yyyy"
+								   ng-model="formData.transactionDate" max="restrictDate" is-open="opened" required late-Validate/>
+						</div>
+					</div>
+				</div>
+
+				<div class="ui-section" ng-show="quote">
+					<div class="ui-section-head">
+						<h4 class="ui-section-title">{{'label.heading.payoffbreakdown' | translate}}</h4>
+					</div>
+					<div class="ui-summary">
+						<div class="ui-summary-item">
+							<span class="ui-summary-label">{{'label.heading.principal' | translate}}</span>
+							<span class="ui-summary-value">{{quote.principal | number:quote.currency.decimalPlaces}}</span>
+						</div>
+						<div class="ui-summary-item">
+							<span class="ui-summary-label">{{'label.heading.payoffinterest' | translate}}</span>
+							<span class="ui-summary-value">{{quote.interest | number:quote.currency.decimalPlaces}}</span>
+						</div>
+						<div class="ui-summary-item">
+							<span class="ui-summary-label">{{'label.input.feeamount' | translate}}</span>
+							<span class="ui-summary-value">{{quote.fee | number:quote.currency.decimalPlaces}}</span>
+						</div>
+						<div class="ui-summary-item">
+							<span class="ui-summary-label">{{'label.heading.penalties' | translate}}</span>
+							<span class="ui-summary-value">{{quote.penalty | number:quote.currency.decimalPlaces}}</span>
+						</div>
+						<div class="ui-summary-item" ng-show="quote.payoffCharge > 0">
+							<span class="ui-summary-label">{{'label.heading.earlypayoffcharge' | translate}}</span>
+							<span class="ui-summary-value">{{quote.payoffCharge | number:quote.currency.decimalPlaces}}</span>
+						</div>
+						<div class="ui-summary-item">
+							<span class="ui-summary-label">{{'label.heading.payofftotal' | translate}}</span>
+							<span class="ui-summary-value"><strong>{{quote.currency.displaySymbol}} {{quote.total | number:quote.currency.decimalPlaces}}</strong></span>
+						</div>
+					</div>
+				</div>
+
+				<div class="ui-section">
+					<div class="ui-grid">
+						<div class="ui-field ui-span-all">
+							<label for="note">{{'label.input.note' | translate}}</label>
+							<textarea id="note" rows="2" name="note" ng-model="formData.note" class="form-control" maxlength="1000"></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="ui-form-foot">
+				<button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate }}</button>
+				<button id="save" type="submit" has-permission="PAYOFF_LOAN" class="btn btn-primary" ng-disabled="!quote">{{'label.button.payoff' | translate}}</button>
+			</div>
+		</form>
+	</div>
+
+</div>

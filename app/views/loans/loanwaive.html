@@ -1,0 +1,79 @@
+<div class="col-md-12 ui-v2" ng-controller="LoanWaiveController">
+
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
+				<a href="#/viewloanaccount/{{accountId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{'label.heading.waive' | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{'label.heading.waive' | translate}}</h1>
+		</div>
+	</div>
+
+	<loan-summary-strip loan-id="accountId"></loan-summary-strip>
+
+	<div class="ui-card">
+		<form novalidate="" name="waiveform" rc-submit="submit()">
+			<div class="ui-card-body">
+				<api-validate></api-validate>
+
+				<div class="ui-section">
+					<div class="ui-grid">
+						<div class="ui-field">
+							<label for="waiveType">{{'label.input.waive.type' | translate}}<span class="required">*</span></label>
+							<select id="waiveType" ng-model="form.waiveType" class="form-control" ng-change="refreshChargeList()"
+									ng-options="type.id as (type.label | translate) for type in waiveTypes"></select>
+						</div>
+					</div>
+				</div>
+
+				<!-- Interest -->
+				<div class="ui-section" ng-if="form.waiveType == 'interest'">
+					<div class="ui-grid">
+						<div class="ui-field">
+							<label for="transactionAmount">{{'label.input.waive.amount' | translate}}<span class="required">*</span></label>
+							<input id="transactionAmount" name="transactionAmount" type="text" ng-model="interestForm.transactionAmount"
+								   class="form-control" number-format required late-Validate/>
+							<p class="ui-hint">{{'label.input.waive.interestoutstanding' | translate}}: {{interestOutstanding | number:currency.decimalPlaces}}</p>
+						</div>
+						<div class="ui-field">
+							<label for="transactionDate">{{'label.input.interestwaivedon' | translate}}<span class="required">*</span></label>
+							<input id="transactionDate" name="transactionDate" class="form-control" type="text" datepicker-pop="dd MMMM yyyy"
+								   ng-model="interestForm.transactionDate" max="restrictDate" is-open="opened" required late-Validate/>
+						</div>
+						<div class="ui-field ui-span-all">
+							<label for="note">{{'label.input.note' | translate}}</label>
+							<textarea id="note" rows="2" name="note" ng-model="interestForm.note" class="form-control"></textarea>
+						</div>
+					</div>
+				</div>
+
+				<!-- Fee / Penalty -->
+				<div class="ui-section" ng-if="form.waiveType == 'fee' || form.waiveType == 'penalty'">
+					<p class="ui-hint" ng-show="outstandingCharges.length == 0">{{'label.input.waive.nocharges' | translate}}</p>
+					<div class="ui-grid" ng-show="outstandingCharges.length > 0">
+						<div class="ui-field">
+							<label for="chargeId">{{'label.input.charge' | translate}}<span class="required">*</span></label>
+							<select id="chargeId" ng-model="chargeForm.chargeId" class="form-control" ng-change="onChargeChange()"
+									ng-options="charge.id as (charge.name + ' (' + (charge.amountOutstanding | number:currency.decimalPlaces) + ')') for charge in outstandingCharges"></select>
+						</div>
+						<div class="ui-field" ng-show="installmentCharges">
+							<label for="installmentNumber">{{'label.input.installment' | translate}}<span class="required">*</span></label>
+							<select id="installmentNumber" ng-model="chargeForm.installmentNumber" class="form-control"
+									ng-options="installment.installmentNumber as ('#' + installment.installmentNumber + ' (' + (installment.amountOutstanding | number:currency.decimalPlaces) + ')') for installment in installmentCharges"></select>
+						</div>
+					</div>
+				</div>
+
+				<p class="ui-hint" ng-show="waiveTypes.length == 0">{{'label.input.waive.nopermission' | translate}}</p>
+			</div>
+
+			<div class="ui-form-foot">
+				<button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate }}</button>
+				<button id="save" type="submit" class="btn btn-primary" ng-disabled="!canSubmit()">{{'label.button.waive' | translate}}</button>
+			</div>
+		</form>
+	</div>
+
+</div>

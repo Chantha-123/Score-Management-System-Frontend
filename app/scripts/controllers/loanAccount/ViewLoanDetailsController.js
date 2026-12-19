@@ -130,6 +130,12 @@
                     case "foreclosure":
                         location.path('loanforeclosure/' + accountId);
                         break;
+                    case "payoff":
+                        location.path('/loanpayoff/' + accountId);
+                        break;
+                    case "waive":
+                        location.path('/loanwaive/' + accountId);
+                        break;
                 }
             };
 
@@ -177,7 +183,7 @@
             var HEAD_ACTIONS = {
                 'Submitted and pending approval': {primary: 'button.approve', secondary: ['button.modifyapplication']},
                 'Approved': {primary: 'button.disburse', secondary: []},
-                'Active': {primary: 'button.makerepayment', secondary: ['button.chargefee', 'button.prepayment']},
+                'Active': {primary: 'button.makerepayment', secondary: ['button.payoff', 'button.waive', 'button.chargefee']},
                 'Overpaid': {primary: 'button.transferFunds', secondary: []},
                 'Closed (written off)': {primary: 'button.recoverypayment', secondary: []}
             };
@@ -217,6 +223,12 @@
                     scope.feeLock = data;
                     scope.lastWaiver = data.waiverUndoable ? _.last(data.checkpoints) : null;
                 });
+            };
+            // the divider in "More" only separates two non-empty groups
+            scope.hasMenuSingleButtons = function () {
+                return !!(scope.buttons && _.some(scope.buttons.singlebuttons || [], function (button) {
+                    return button.name && !button.headerOnly;
+                }));
             };
             scope.isBlockedByFeeLock = function (button) {
                 return !!(scope.feeLock && scope.feeLock.locked
@@ -396,108 +408,43 @@
                 }
 
                 if (data.status.value == "Active") {
+                    // Active loans offer only these four actions, shown as header buttons (headerOnly keeps them out of
+                    // the "More" dropdown, whose only item is the loan officer action). The waive screen covers interest
+                    // (one permission) and fees/penalties (another), so it shows for a user holding either one.
                     scope.buttons = { singlebuttons: [
-                        // {
-                        //     name: "button.addloancharge",
-                        //     icon: "fa fa-plus",
-                        //     taskPermissionName: 'CREATE_LOANCHARGE'
-                        // },
-                        {
-                            name: "button.foreclosure",
-                            icon: "icon-dollar",
-                            taskPermissionName: 'FORECLOSURE_LOAN'
-                        },
                         {
                             name: "button.makerepayment",
                             icon: "fa fa-dollar",
-                            taskPermissionName: 'REPAYMENT_LOAN'
+                            taskPermissionName: 'REPAYMENT_LOAN',
+                            headerOnly: true
+                        },
+                        {
+                            name: "button.payoff",
+                            icon: "fa fa-money",
+                            taskPermissionName: 'PAYOFF_LOAN',
+                            headerOnly: true
+                        },
+                        {
+                            name: "button.waive",
+                            icon: "fa fa-flag",
+                            taskPermissionName: scope.hasPermission('WAIVEINTERESTPORTION_LOAN') ? 'WAIVEINTERESTPORTION_LOAN' : 'WAIVE_LOANCHARGE',
+                            headerOnly: true
                         },
                         {
                             name: "button.chargefee",
                             icon: "fa fa-plus-circle",
-                            taskPermissionName: 'CHARGEFEE_LOAN'
-                        },
-                        {
-                            name: "button.batchprincipalpaydown",
-                            icon: "fa fa-money",
-                            taskPermissionName: 'BATCHPRINCIPALPAYDOWN_LOAN'
-                        },
-                        {
-                            name: "button.undodisbursal",
-                            icon: "fa fa-undo",
-                            taskPermissionName: 'DISBURSALUNDO_LOAN'
+                            taskPermissionName: 'CHARGEFEE_LOAN',
+                            headerOnly: true
                         }
                     ],
                         options: [
                             {
-                                name: "button.waiveinterest",
-                                taskPermissionName: 'WAIVEINTERESTPORTION_LOAN'
-                            },
-                            {
-                                name: "button.reschedule",
-                                taskPermissionName: 'CREATE_RESCHEDULELOAN'
-                            },
-                            {
-                                name: "button.writeoff",
-                                taskPermissionName: 'WRITEOFF_LOAN'
-                            },
-                            {
-                                name: "button.close-rescheduled",
-                                taskPermissionName: 'CLOSEASRESCHEDULED_LOAN'
-                            },
-                            {
-                                name: "button.close",
-                                taskPermissionName: 'CLOSE_LOAN'
-                            },
-                            // {
-                            //     name: "button.loanscreenreport",
-                            //     taskPermissionName: 'READ_LOAN'
-                            // },
-                            {
-                                name: "button.listguarantor",
-                                taskPermissionName: 'READ_GUARANTOR'
-                            },
-                            {
-                                name: "button.createguarantor",
-                                taskPermissionName: 'CREATE_GUARANTOR'
-                            },
-                            {
-                                name: "button.recoverguarantee",
-                                taskPermissionName: 'RECOVERGUARANTEES_LOAN'
+                                name: (scope.loandetails.loanOfficerName ? "button.changeloanofficer" : "button.assignloanofficer"),
+                                icon: "fa fa-user",
+                                taskPermissionName: 'UPDATELOANOFFICER_LOAN'
                             }
                         ]
-
                     };
-
-                    if (data.canDisburse) {
-                        scope.buttons.singlebuttons.splice(1, 0, {
-                            name: "button.disburse",
-                            icon: "fa fa-flag",
-                            taskPermissionName: 'DISBURSE_LOAN'
-                        });
-                        scope.buttons.singlebuttons.splice(1, 0, {
-                            name: "button.disbursetosavings",
-                            icon: "fa fa-flag",
-                            taskPermissionName: 'DISBURSETOSAVINGS_LOAN'
-                        });
-                    }
-                    //loan officer not assigned to loan, below logic
-                    //helps to display otherwise not
-                    if (!data.loanOfficerName) {
-                        scope.buttons.singlebuttons.splice(1, 0, {
-                            name: "button.assignloanofficer",
-                            icon: "fa fa-user",
-                            taskPermissionName: 'UPDATELOANOFFICER_LOAN'
-                        });
-                    }
-
-                    if(scope.recalculateInterest){
-                        scope.buttons.singlebuttons.splice(1, 0, {
-                            name: "button.prepayment",
-                            icon: "fa fa-money",
-                            taskPermissionName: 'REPAYMENT_LOAN'
-                        });
-                    }
                 }
                 if (data.status.value == "Overpaid") {
                     scope.buttons = { singlebuttons: [

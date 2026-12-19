@@ -3768,6 +3768,10 @@ html:lang(km) .ui-v2.vc-page .vc-info-head { text-transform: none; letter-spacin
 .ui-v2.acl-page .acl-comments-block { margin: 0; white-space: pre-wrap; color: var(--n-900); font-size: var(--fs-table); }
 
 /* --- Journal entry posting -------------------------------------------------- */
+/* account pickers (Chosen) in the lines tables must be able to open past the table edge; the shared
+   .ui-table-wrap overflow-x:auto clips them, and z-index cannot escape that clipping */
+.ui-v2.je-page .je-lines .ui-table-wrap,
+.ui-v2 .ar-lines .ui-table-wrap { overflow: visible; }
 .ui-v2.je-page .je-lines-table td { vertical-align: middle; }
 .ui-v2.je-page .je-lines-table tbody tr:hover td { background: transparent; }
 .ui-v2.je-page .ui-form-foot .ui-hint { color: var(--c-danger); }

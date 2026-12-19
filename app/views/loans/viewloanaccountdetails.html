@@ -57,12 +57,12 @@
                     {{'label.button.more' | translate}}&nbsp;<span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-right">
-                    <li ng-repeat="button in buttons.singlebuttons" ng-show="button.name && !isBlockedByFeeLock(button)" has-permission='{{button.taskPermissionName}}'>
+                    <li ng-repeat="button in buttons.singlebuttons" ng-show="button.name && !button.headerOnly && !isBlockedByFeeLock(button)" has-permission='{{button.taskPermissionName}}'>
                         <a ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
                             <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
                         </a>
                     </li>
-                    <li class="divider" ng-show="buttons.options && buttons.singlebuttons.length > 0"></li>
+                    <li class="divider" ng-show="buttons.options && hasMenuSingleButtons()"></li>
                     <li ng-repeat="button in buttons.options" has-permission='{{button.taskPermissionName}}'>
                         <a ng-click="clickEvent(button.name.replace('button.',''), loandetails.id)">
                             <i class="{{button.icon}}"></i>&nbsp;{{'label.' + button.name | translate}}
