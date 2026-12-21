@@ -843,7 +843,14 @@
 								<tr ng-repeat="charge in ob.loan.charges">
 									<td>{{charge.name}}</td>
 									<td>{{charge.chargeTimeType.value}}</td>
-									<td class="num"><input type="number" step="any" ng-model="charge.amount" class="form-control input-sm ui-num" /></td>
+									<td class="num">
+										<input type="number" step="any" ng-model="charge.amount" class="form-control input-sm ui-num" />
+										<small class="text-muted" ng-switch="chargeUnit(charge)">
+											<span ng-switch-when="currency">{{loanTemplate.currency.code}}</span>
+											<span ng-switch-when="percent">%</span>
+											<span ng-switch-when="yearly">{{'label.onboarding.charge.percentperyear' | translate}}</span>
+										</small>
+									</td>
 									<td ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.charge.duedate.required') > -1 && needsDueDate(charge) && !charge.dueDate}">
 										<input ng-if="needsDueDate(charge)" type="text" datepicker-pop="dd MMMM yyyy" ng-model="charge.dueDate"
 											   is-open="charge.$open" class="form-control input-sm" />

@@ -1973,6 +1973,7 @@
   "label.heading.charges": "Charges",
   "label.heading.inactivatecharge": "Inactivate Charge",
   "label.heading.collectedon": "Collected On",
+  "label.onboarding.charge.percentperyear": "% per Year",
   "label.heading.transactionid": "Transaction ID",
   "label.heading.paymentdetails": "Payment Details",
   "label.heading.checknumber": "Cheque#",

@@ -25,6 +25,9 @@
             var ROLLBACK_PREFIX = 'Transaction is being rolled back. First erroneous request:';
             var ON_DEMAND_CHARGE_TIME = 17;
             var SPECIFIED_DUE_DATE_CHARGE_TIME = 2;
+            var INSTALLMENT_FEE_CHARGE_TIME = 8;
+            var FLAT_CHARGE_CALCULATION = 1;
+            var PERCENT_OF_OUTSTANDING_CALCULATION = 6;
             var MAKER_CHECKER_BLOCKING = ['CREATE_CLIENT', 'CREATE_CLIENTIDENTIFIER', 'CREATE_LOAN', 'CREATE_COLLATERAL', 'CREATE_GUARANTOR',
                 'CREATE_LOANCOBORROWER'];
 
@@ -582,7 +585,7 @@
                 l.charges = _.map(_.filter(info.charges || [], function (c) {
                     return !c.chargeTimeType || c.chargeTimeType.id !== ON_DEMAND_CHARGE_TIME;
                 }), function (c) {
-                    return {chargeId: c.chargeId, name: c.name, amount: c.amount, chargeTimeType: c.chargeTimeType, dueDate: c.dueDate ? new Date(c.dueDate) : null};
+                    return {chargeId: c.chargeId, name: c.name, amount: c.amount, chargeTimeType: c.chargeTimeType, chargeCalculationType: c.chargeCalculationType, dueDate: c.dueDate ? new Date(c.dueDate) : null};
                 });
                 scope.applyInterestTypeRules();
             }
@@ -624,12 +627,24 @@
                     return;
                 }
                 resourceFactory.chargeResource.get({chargeId: chargeId, template: 'true'}, function (data) {
-                    scope.ob.loan.charges.push({chargeId: data.id, name: data.name, amount: data.amount, chargeTimeType: data.chargeTimeType, dueDate: null});
+                    scope.ob.loan.charges.push({chargeId: data.id, name: data.name, amount: data.amount, chargeTimeType: data.chargeTimeType, chargeCalculationType: data.chargeCalculationType, dueDate: null});
                 });
                 scope.ui.newChargeId = null;
             };
             scope.removeCharge = function (index) {
                 scope.ob.loan.charges.splice(index, 1);
+            };
+            // What the charge amount means: a yearly rate, a plain percentage, or money.
+            scope.chargeUnit = function (charge) {
+                var calculation = charge.chargeCalculationType && charge.chargeCalculationType.id;
+                if (!calculation) {
+                    return '';
+                }
+                if (calculation === FLAT_CHARGE_CALCULATION) {
+                    return 'currency';
+                }
+                return calculation === PERCENT_OF_OUTSTANDING_CALCULATION && charge.chargeTimeType &&
+                    charge.chargeTimeType.id === INSTALLMENT_FEE_CHARGE_TIME ? 'yearly' : 'percent';
             };
             scope.needsDueDate = function (charge) {
                 return charge.chargeTimeType && charge.chargeTimeType.id === SPECIFIED_DUE_DATE_CHARGE_TIME;
