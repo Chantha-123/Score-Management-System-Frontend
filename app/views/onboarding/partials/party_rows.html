@@ -1,0 +1,87 @@
+<!-- Shared guarantor / co-borrower section: used by the onboarding wizard and the loan "Add ..." screen.
+     Host scope must provide: list ('guarantors' | 'coBorrowers', e.g. from ng-repeat), ob[list], ui.errors, ui.open, today, clientTemplate.genderOptions, opt.documentTypes, searchClients(), addParty(), removeParty(), optional allowNewParty -->
+<div class="ui-section">
+	<div class="ui-section-head">
+		<h4 class="ui-section-title">{{(list == 'guarantors' ? 'label.heading.onboarding.guarantors' : 'label.heading.onboarding.coborrowers') | translate}}</h4>
+	</div>
+	<p class="ui-empty" ng-show="ob[list].length == 0">{{(list == 'guarantors' ? 'label.onboarding.guarantors.none' : 'label.onboarding.coborrowers.none') | translate}}</p>
+	<div class="ob-sub" ng-repeat="row in ob[list]">
+		<div class="ob-sub-head">
+			<span ng-if="allowNewParty === false" class="ob-sub-title">{{$index + 1}}. {{partyName(row)}}</span>
+			<div class="btn-group" ng-if="allowNewParty !== false">
+				<button type="button" class="btn btn-sm" ng-class="row.mode == 'existing' ? 'btn-primary' : 'btn-default'" ng-click="row.mode = 'existing'">
+					<i class="fa fa-search"></i> {{'label.input.onboarding.existingcustomer' | translate}}
+				</button>
+				<button type="button" class="btn btn-sm" ng-class="row.mode == 'new' ? 'btn-primary' : 'btn-default'" ng-click="row.mode = 'new'">
+					<i class="fa fa-user-plus"></i> {{'label.input.onboarding.newcustomer' | translate}}
+				</button>
+			</div>
+			<button type="button" class="btn btn-ghost btn-icon" ng-click="removeParty(list, $index)"
+					uib-tooltip="{{'label.button.remove' | translate}}" aria-label="{{'label.button.remove' | translate}}">
+				<i class="fa fa-trash"></i>
+			</button>
+		</div>
+		<div ng-if="row.mode == 'existing'" class="ui-grid">
+			<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.party.incomplete') > -1 && !(row.client && row.client.id)}">
+				<label>{{'label.input.onboarding.searchcustomer' | translate}} <span class="required">*</span></label>
+				<input type="text" ng-model="row.client" class="form-control" autocomplete="off"
+					   typeahead-editable="false" typeahead-wait-ms="300" typeahead-min-length="2"
+					   uib-typeahead="c as (c.displayName + ' (' + (c.accountNo || c.id) + ')') for c in searchClients($viewValue)"
+					   placeholder="{{'label.input.onboarding.searchcustomer' | translate}}" />
+				<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.party.incomplete') > -1 && !(row.client && row.client.id)">{{'validation.msg.onboarding.party.incomplete' | translate}}</small>
+			</div>
+			<div class="ui-field" ng-if="row.client">
+				<label>&nbsp;</label>
+				<div class="ob-party-picked">
+					<strong>{{row.client.displayName}}</strong> · {{row.client.accountNo}}
+					<span ng-show="row.client.mobileNo"> · <i class="fa fa-phone"></i> {{row.client.mobileNo}}</span>
+					<span ng-show="row.client.officeName" class="text-muted"> · {{row.client.officeName}}</span>
+				</div>
+			</div>
+		</div>
+		<div ng-if="row.mode == 'new'" class="ui-grid ui-grid-3">
+			<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.party.incomplete') > -1 && !row.firstname}">
+				<label>{{'label.input.firstnameen' | translate}} <span class="required">*</span></label>
+				<input type="text" ng-model="row.firstname" class="form-control" />
+			</div>
+			<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.party.incomplete') > -1 && !row.lastname}">
+				<label>{{'label.input.lastnameen' | translate}} <span class="required">*</span></label>
+				<input type="text" ng-model="row.lastname" class="form-control" />
+			</div>
+			<div class="ui-field">
+				<label>{{'label.input.gender' | translate}}</label>
+				<select ng-model="row.genderId" class="form-control" ng-options="g.id as g.name for g in clientTemplate.genderOptions">
+					<option value=""></option>
+				</select>
+			</div>
+			<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.dateofbirth.invalid') > -1 && row.dateOfBirth}">
+				<label>{{'label.input.dateofbirth' | translate}}</label>
+				<input type="text" datepicker-pop="dd MMMM yyyy" ng-model="row.dateOfBirth" is-open="ui.open[list + 'dob' + $index]"
+					   min="'1900-01-01'" max="today" class="form-control" />
+			</div>
+			<div class="ui-field">
+				<label>{{'label.input.age' | translate}}</label>
+				<input type="text" class="form-control" readonly tabindex="-1" value="{{row.dateOfBirth | ageFromDob}}" />
+			</div>
+			<div class="ui-field">
+				<label>{{'label.input.mobilenumber' | translate}}</label>
+				<input type="text" ng-model="row.mobileNo" class="form-control" />
+			</div>
+			<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.party.id.incomplete') > -1 && !row.idTypeId && row.idNumber}">
+				<label>{{'label.input.onboarding.idtype' | translate}}</label>
+				<select ng-model="row.idTypeId" class="form-control" ng-options="d.id as (d | codeValueLabel) for d in opt.documentTypes">
+					<option value=""></option>
+				</select>
+			</div>
+			<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.party.id.incomplete') > -1 && row.idTypeId && !row.idNumber}">
+				<label>{{'label.input.onboarding.idnumber' | translate}}</label>
+				<input type="text" ng-model="row.idNumber" class="form-control" />
+			</div>
+		</div>
+	</div>
+	<div>
+		<button type="button" class="btn btn-ghost" ng-click="addParty(list)">
+			<i class="fa fa-plus"></i> {{(list == 'guarantors' ? 'label.button.onboarding.addguarantor' : 'label.button.onboarding.addcoborrower') | translate}}
+		</button>
+	</div>
+</div>

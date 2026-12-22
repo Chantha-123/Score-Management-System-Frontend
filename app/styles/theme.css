@@ -3327,6 +3327,11 @@ html:lang(km) .ui-v2.ob-page .ob-review header { text-transform: none; letter-sp
 /* Inline step-validation messages placed outside a .ui-field (row-level / table-level) */
 .ui-v2.ob-page small.error { display: block; margin: 0; font-size: var(--fs-sm); color: var(--c-danger); }
 
+/* Shared partials (views/onboarding/partials): the ng-include wrappers keep the card-body spacing and section dividers */
+.ui-v2.ob-page .ob-collateral-rows { display: grid; gap: 20px; min-width: 0; }
+.ui-v2.ob-page .ob-party-list { min-width: 0; }
+.ui-v2.ob-page .ob-party-list + .ob-party-list > .ui-section { border-top: 1px solid var(--n-200); padding-top: 20px; }
+
 /* --- B-createclient ------------------------------------------------------------ */
 /* B: create + edit client (views/clients/createclient.html, editclient.html), root .ui-v2.cc-page */
 

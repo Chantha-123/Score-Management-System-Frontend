@@ -1022,6 +1022,9 @@
             .when('/loanwaive/:id', {
                 templateUrl: 'views/loans/loanwaive.html'
             })
+            .when('/loanaccount/:id/add/:kind', {
+                templateUrl: 'views/loans/loanadditems.html'
+            })
             .when('/address/:id', {
                 templateUrl: 'views/administration/AddressForm.html'
             })

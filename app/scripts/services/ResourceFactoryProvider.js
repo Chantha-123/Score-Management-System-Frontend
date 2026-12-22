@@ -527,6 +527,7 @@
                     }),
                     guarantorResource: defineResource(apiVer + "/loans/:loanId/guarantors/:templateResource", {loanId: '@loanId', templateResource: '@templateResource'}, {
                         get: {method: 'GET', params: {}},
+                        getAll: {method: 'GET', params: {}, isArray: true},
                         update: {method: 'PUT', params: {}},
                         delete: { method: 'DELETE', params: {guarantorFundingId: '@guarantorFundingId'}}
                     }),

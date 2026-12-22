@@ -50,6 +50,7 @@ define(['Q', 'underscore', 'mifosX'], function (Q) {
             'loanAccount/LoanForeclosureController',
             'loanAccount/LoanPayoffController',
             'loanAccount/LoanWaiveController',
+            'loanAccount/LoanAddItemsController',
             'loanAccount/CreditBureauSummaryController',
             'loanAccount/CreditReportFetchThitsaWorksController',
             'loanAccount/CreditReportUploadThitsaWorksController',

@@ -36,8 +36,15 @@
                     case "addloancharge":
                         location.path('/addloancharge/' + accountId);
                         break;
+                    // collateral / guarantor / co-borrower: the onboarding rows, on one screen (#/loanaccount/:id/add/:kind)
                     case "addcollateral":
-                        location.path('/addcollateral/' + accountId);
+                        location.path('/loanaccount/' + accountId + '/add/collateral');
+                        break;
+                    case "addguarantor":
+                        location.path('/loanaccount/' + accountId + '/add/guarantor');
+                        break;
+                    case "addcoborrower":
+                        location.path('/loanaccount/' + accountId + '/add/coborrower');
                         break;
                     case "assignloanofficer":
                     case "changeloanofficer":
@@ -164,9 +171,34 @@
                 };
             };
 
-            // per-loan pawned items (type / booking / evaluation / dates) and co-borrowers
+            // "More" items shared by pending, approved and active loans: add pawn items, guarantors, co-borrowers
+            var addItemOptions = function () {
+                return [
+                    {name: "button.addcollateral", icon: "fa fa-diamond", taskPermissionName: 'CREATE_COLLATERAL'},
+                    {name: "button.addguarantor", icon: "fa fa-shield", taskPermissionName: 'CREATE_GUARANTOR'},
+                    {name: "button.addcoborrower", icon: "fa fa-handshake-o", taskPermissionName: 'CREATE_LOANCOBORROWER'}
+                ];
+            };
+
+            // after adding items, open the tab that shows them (set once by LoanAddItemsController)
+            scope.loanDetailUI = {};
+            if ($rootScope.nextLoanDetailTab && $rootScope.nextLoanDetailTab.loanId == routeParams.id) {
+                scope.loanDetailUI.tab = $rootScope.nextLoanDetailTab.tab;
+            }
+            delete $rootScope.nextLoanDetailTab;
+
+            // per-loan pawned items (type / booking / evaluation / dates), guarantors and co-borrowers
             scope.pawnItems = [];
             scope.coBorrowers = [];
+            scope.guarantors = [];
+            if (scope.hasPermission('READ_GUARANTOR')) {
+                resourceFactory.guarantorResource.getAll({loanId: routeParams.id}, function (data) {
+                    // deleted / withdrawn guarantors stay on file with status false
+                    scope.guarantors = _.filter(data || [], function (g) {
+                        return g.status;
+                    });
+                });
+            }
             if (scope.hasPermission('READ_COLLATERAL')) {
                 resourceFactory.loanPawnItemsResource.getAll({loanId: routeParams.id}, function (data) {
                     scope.pawnItems = data;
@@ -333,25 +365,13 @@
                             {
                                 name: "button.delete",
                                 taskPermissionName: 'DELETE_LOAN'
-                            },
-                            {
-                                name: "button.addcollateral",
-                                taskPermissionName: 'CREATE_COLLATERAL'
-                            },
-                            {
-                                name: "button.listguarantor",
-                                taskPermissionName: 'READ_GUARANTOR'
-                            },
-                            {
-                                name: "button.createguarantor",
-                                taskPermissionName: 'CREATE_GUARANTOR'
                             }
                             // ,
                             // {
                             //     name: "button.loanscreenreport",
                             //     taskPermissionName: 'READ_LOAN'
                             // }
-                        ]
+                        ].concat(addItemOptions())
 
                     };
                     if(data.isVariableInstallmentsAllowed) {
@@ -391,26 +411,19 @@
                             //     taskPermissionName: 'CREATE_LOANCHARGE'
                             // },
                             {
-                                name: "button.listguarantor",
-                                taskPermissionName: 'READ_GUARANTOR'
-                            },
-                            {
-                                name: "button.createguarantor",
-                                taskPermissionName: 'CREATE_GUARANTOR'
-                            },
-                            {
                                 name: "button.loanscreenreport",
                                 taskPermissionName: 'READ_LOAN'
                             }
-                        ]
+                        ].concat(addItemOptions())
 
                     };
                 }
 
                 if (data.status.value == "Active") {
                     // Active loans offer only these four actions, shown as header buttons (headerOnly keeps them out of
-                    // the "More" dropdown, whose only item is the loan officer action). The waive screen covers interest
-                    // (one permission) and fees/penalties (another), so it shows for a user holding either one.
+                    // the "More" dropdown, which holds the loan officer action and adding pawn items, guarantors and
+                    // co-borrowers). The waive screen covers interest (one permission) and fees/penalties (another), so it
+                    // shows for a user holding either one.
                     scope.buttons = { singlebuttons: [
                         {
                             name: "button.makerepayment",
@@ -443,7 +456,7 @@
                                 icon: "fa fa-user",
                                 taskPermissionName: 'UPDATELOANOFFICER_LOAN'
                             }
-                        ]
+                        ].concat(addItemOptions())
                     };
                 }
                 if (data.status.value == "Overpaid") {

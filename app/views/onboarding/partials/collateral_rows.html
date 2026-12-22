@@ -1,0 +1,55 @@
+<!-- Shared collateral (pawn item) rows: used by the onboarding wizard and the loan "Add ..." screen.
+     Host scope must provide: ob.collaterals, opt.collateralTypes, ui.errors, ui.open, loanTemplate.currency, collateralType(), addCollateral(), removeCollateral(), collateralTotal() -->
+<div class="alert alert-warning" ng-show="opt.collateralTypes.length == 0">
+	<i class="fa fa-exclamation-triangle"></i> {{'label.onboarding.collateral.notypes' | translate}}
+</div>
+<p class="ui-empty" ng-show="ob.collaterals.length == 0">{{'label.onboarding.collateral.none' | translate}}</p>
+<div class="ob-sub" ng-repeat="row in ob.collaterals">
+	<div class="ob-sub-head">
+		<span class="ob-sub-title">{{$index + 1}}. {{collateralType(row).name}}</span>
+		<button type="button" class="btn btn-ghost btn-icon" ng-click="removeCollateral($index)"
+				uib-tooltip="{{'label.button.remove' | translate}}" aria-label="{{'label.button.remove' | translate}}">
+			<i class="fa fa-trash"></i>
+		</button>
+	</div>
+	<div class="ui-grid ui-grid-3">
+		<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.collateral.incomplete') > -1 && !row.collateralTypeId}">
+			<label>{{'label.input.collateraltype' | translate}} <span class="required">*</span></label>
+			<select ng-model="row.collateralTypeId" class="form-control" ng-options="t.id as (t | codeValueLabel) for t in opt.collateralTypes">
+				<option value="">--{{'label.input.collateraltype' | translate}}--</option>
+			</select>
+		</div>
+		<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.collateral.incomplete') > -1 && !(row.bookingAmount > 0)}">
+			<label>{{'label.input.onboarding.bookingamount' | translate}} <span class="ob-unit-note" ng-show="loanTemplate.currency.code">({{loanTemplate.currency.code}})</span> <span class="required">*</span></label>
+			<input type="number" min="0" step="any" ng-model="row.bookingAmount" class="form-control ui-num" />
+		</div>
+		<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.collateral.incomplete') > -1 && !(row.evaluationAmount > 0)}">
+			<label>{{'label.input.onboarding.evaluationamount' | translate}} <span class="ob-unit-note" ng-show="loanTemplate.currency.code">({{loanTemplate.currency.code}})</span> <span class="required">*</span></label>
+			<input type="number" min="0" step="any" ng-model="row.evaluationAmount" class="form-control ui-num" />
+		</div>
+		<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.collateral.incomplete') > -1 && !row.issuedOnDate}">
+			<label>{{'label.input.onboarding.issuedon' | translate}} <span class="required">*</span></label>
+			<input type="text" datepicker-pop="dd MMMM yyyy" ng-model="row.issuedOnDate" is-open="ui.open['colIssued' + $index]" class="form-control" />
+		</div>
+		<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.collateral.expiry.before.issue') > -1 && row.expiredOnDate && row.expiredOnDate < row.issuedOnDate}">
+			<label>{{'label.input.onboarding.expiredon' | translate}}</label>
+			<input type="text" datepicker-pop="dd MMMM yyyy" ng-model="row.expiredOnDate" is-open="ui.open['colExpired' + $index]"
+				   min="row.issuedOnDate" class="form-control" />
+			<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.collateral.expiry.before.issue') > -1 && row.expiredOnDate && row.expiredOnDate < row.issuedOnDate">{{'validation.msg.onboarding.collateral.expiry.before.issue' | translate}}</small>
+		</div>
+		<div class="ui-field">
+			<label>{{'label.input.description' | translate}}</label>
+			<input type="text" ng-model="row.description" maxlength="500" class="form-control" />
+		</div>
+	</div>
+	<small class="error" ng-show="ui.errors.indexOf('validation.msg.onboarding.collateral.incomplete') > -1 && (!row.collateralTypeId || !(row.bookingAmount > 0) || !(row.evaluationAmount > 0) || !row.issuedOnDate)">{{'validation.msg.onboarding.collateral.incomplete' | translate}}</small>
+</div>
+<p ng-show="ob.collaterals.length > 1" class="ob-totals">
+	<span class="text-muted">{{'label.input.onboarding.bookingamount' | translate}}:</span> <strong>{{collateralTotal('bookingAmount') | number:2}}</strong>
+	<span class="text-muted">{{'label.input.onboarding.evaluationamount' | translate}}:</span> <strong>{{collateralTotal('evaluationAmount') | number:2}}</strong>
+</p>
+<div>
+	<button type="button" class="btn btn-ghost" ng-click="addCollateral()" ng-disabled="opt.collateralTypes.length == 0">
+		<i class="fa fa-plus"></i> {{'label.button.onboarding.addcollateral' | translate}}
+	</button>
+</div>

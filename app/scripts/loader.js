@@ -125,7 +125,7 @@
         ]
     });
 
-    require(['mifosXComponents'], function (componentsInit) {
+    require(['mifosXComponents', 'mifosXStyles'], function (componentsInit) {
         componentsInit().then(function(){
             // Functional demos apply only to pages opened from the filesystem.
             if (window.location.protocol === 'file:') {

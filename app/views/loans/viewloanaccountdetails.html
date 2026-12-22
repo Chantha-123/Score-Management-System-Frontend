@@ -348,6 +348,11 @@
                         <i class="fa fa-diamond"></i>{{'label.heading.onboarding.step.collateral' | translate}}
                     </a>
                 </li>
+                <li ng-show="guarantors.length > 0" ng-class="{active: loanDetailUI.tab == 'guarantors'}">
+                    <a ng-click="loanDetailUI.tab = 'guarantors'">
+                        <i class="fa fa-shield"></i>{{'label.heading.onboarding.guarantors' | translate}}
+                    </a>
+                </li>
                 <li ng-show="coBorrowers.length > 0" ng-class="{active: loanDetailUI.tab == 'coborrowers'}">
                     <a ng-click="loanDetailUI.tab = 'coborrowers'">
                         <i class="fa fa-handshake-o"></i>{{'label.heading.onboarding.coborrowers' | translate}}
@@ -862,6 +867,36 @@
                                 <td>{{item.issuedOnDate | DateFormat}}</td>
                                 <td>{{item.expiredOnDate | DateFormat}}</td>
                                 <td>{{item.description}}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Guarantors (active only; customers link to their client page) -->
+                <div ng-show="loanDetailUI.tab == 'guarantors' && guarantors.length > 0">
+                    <div class="lv-pane-head">
+                        <h3 class="ui-card-title">{{'label.heading.onboarding.guarantors' | translate}}</h3>
+                    </div>
+                    <div class="ui-table-wrap">
+                        <table class="ui-table">
+                            <thead>
+                            <tr>
+                                <th>{{'label.heading.name' | translate}}</th>
+                                <th>{{'label.heading.guarantortype' | translate}}</th>
+                                <th>{{'label.heading.office' | translate}}</th>
+                                <th>{{'label.input.joinedon' | translate}}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="g in guarantors" class="pointer-main">
+                                <td>
+                                    <a ng-if="g.guarantorType.id == 1" href="#/viewclient/{{g.entityId}}">{{g.firstname}} {{g.lastname}}</a>
+                                    <span ng-if="g.guarantorType.id != 1">{{g.firstname}} {{g.lastname}}</span>
+                                </td>
+                                <td>{{g.guarantorType.value}}</td>
+                                <td>{{g.officeName}}</td>
+                                <td>{{g.joinedDate | DateFormat}}</td>
                             </tr>
                             </tbody>
                         </table>

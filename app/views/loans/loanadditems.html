@@ -1,0 +1,48 @@
+<!-- Add collateral / guarantors / co-borrowers to an existing loan. Rows are the onboarding wizard's shared partials. -->
+<div class="content-container ui-v2 ob-page" ng-controller="LoanAddItemsController">
+
+	<div class="ui-page-head">
+		<div class="ui-page-head-main">
+			<nav class="ui-crumb">
+				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
+				<span class="ui-crumb-sep">/</span>
+				<span>{{cfg.title | translate}}</span>
+			</nav>
+			<h1 class="ui-title">{{cfg.title | translate}}</h1>
+		</div>
+	</div>
+
+	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
+
+	<div class="alert alert-warning" ng-show="loan && !loanOpen">
+		<i class="fa fa-exclamation-triangle"></i> {{'label.loanadd.loannotopen' | translate}}
+	</div>
+
+	<div class="alert alert-danger" ng-show="ui.errors.length > 0">
+		<div ng-repeat="code in ui.errors"><i class="fa fa-exclamation-circle"></i> {{code | translate}}</div>
+	</div>
+	<div class="alert alert-danger ob-server-error" ng-if="ui.serverError">
+		<button type="button" class="close" ng-click="dismissServerError()">&times;</button>
+		<strong><i class="fa fa-undo"></i> {{'label.onboarding.rolledback' | translate}}</strong>
+		<div ng-repeat="m in ui.serverError.messages">
+			<span ng-if="m.field" class="label label-danger">{{m.field}}</span>
+			{{m.text}}
+		</div>
+	</div>
+
+	<div class="ui-card">
+		<div class="ui-card-head">
+			<h3 class="ui-card-title"><i class="fa {{cfg.icon}}"></i> {{cfg.title | translate}}</h3>
+		</div>
+		<div class="ui-card-body">
+			<div ng-if="kind == 'collateral'" class="ob-collateral-rows" ng-include="'views/onboarding/partials/collateral_rows.html'"></div>
+			<div class="ob-party-list" ng-repeat="list in (partyList ? [partyList] : [])" ng-include="'views/onboarding/partials/party_rows.html'"></div>
+		</div>
+		<div class="ui-form-foot">
+			<button type="button" class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+			<button type="button" class="btn btn-primary" ng-click="submit()" ng-disabled="!canSubmit()" has-permission="{{cfg.permission}}">
+				<i class="fa" ng-class="ui.submitting ? 'fa-spinner fa-spin' : 'fa-check'"></i> {{'label.button.save' | translate}}
+			</button>
+		</div>
+	</div>
+</div>
