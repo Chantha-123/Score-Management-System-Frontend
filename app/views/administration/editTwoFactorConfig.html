@@ -1,13 +1,15 @@
 <div class="content-container" ng-controller="EditTwoFactorConfigController">
-        <ul class="breadcrumb">
-            <li><a href="#/system">{{'label.anchor.system' | translate}}</a></li>
-            <li class="active">{{'label.anchor.edittwofactorconfig' | translate}}</li>
-        </ul>
+        <div class="ca-page-hero">
+            <h2 class="ca-page-title">{{'label.anchor.edittwofactorconfig' | translate}}</h2>
+            <div>
+                <span class="ca-hero-chip"><i class="fa-solid fa-gears" aria-hidden="true"></i> <a href="#/system">{{'label.anchor.system' | translate}}</a></span>
+            </div>
+        </div>
     <form name="editTwoFactorConfigForm" novalidate=""
-    class="card form-horizontal well" ng-submit="submit()" ng-hide="disabledTwoFactor">
+    class="ca-card form-horizontal" ng-submit="submit()" ng-hide="disabledTwoFactor">
         <api-validate></api-validate>
         <fieldset>
-            <legend>{{ 'label.anchor.editExternalServicesConfiguration' | translate }}</legend>
+            <div class="ca-section-heading"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> {{ 'label.anchor.editExternalServicesConfiguration' | translate }}</div>
             <div class="form-group" ng-repeat="config in configs">
                 <label class="control-label col-sm-3" for="{{config.name}}">{{config.name}}</label>
                 <div ng-show="config.type == 'TEXT'" class="col-sm-9">
@@ -29,7 +31,7 @@
                         <textarea id="{{config.name}}" name="{{config.name}}" ng-model="config.value" class="form-control"></textarea>
                 </div>
             </div>
-            <div class="col-md-offset-3">
+            <div class="ca-form-actions">
                 <button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate
                     }}
                 </button>
@@ -40,7 +42,7 @@
         </fieldset>
     </form>
 
-    <div class="content" ng-show="disabledTwoFactor">
+    <div class="ca-card" ng-show="disabledTwoFactor">
         <p>{{'error.twofactor.config.disabled' | translate}}</p>
     </div>
 </div>

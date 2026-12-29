@@ -1,15 +1,17 @@
 <div class="content-container">
-    <ul class="breadcrumb">
-        <li><a href="#/templates">{{'label.anchor.templates' | translate}}</a></li>
-        <li class="active">{{'label.anchor.createtemplate' | translate}}</li>
-    </ul>
-    <div class="card">
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{'label.anchor.createtemplate' | translate}}</h2>
+        <div>
+            <span class="ca-hero-chip"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <a href="#/templates">{{'label.anchor.templates' | translate}}</a></span>
+        </div>
+    </div>
+    <div class="ca-card">
     	<div class="content">
     	    <form class="" ng-controller="CreateTemplateController">
     		    <api-validate></api-validate>
     		    <fieldset>
     		        <div class="row">
-    		            <div class="col-sm-7 col-md-7">
+    		            <div class="col-sm-7 col-md-7 ca-field-half">
     		                <div class="row">
     		                    <div class="col-sm-4 col-md-4">
     		                        <div class="form-group">
@@ -77,7 +79,7 @@
     		                <div class="form-group">
     		                    <textarea id="templateeditor" ng-model="formData.text" ck-Editor></textarea>
     		                </div>
-    		                <div>
+    		                <div class="ca-form-actions">
     		                    <button id="save" ng-click="submit()" has-permission='CREATE_TEMPLATE' class="btn btn-primary">{{'label.button.save'| translate}}
     		                    </button>
     		                </div>

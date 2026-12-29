@@ -1,4 +1,4 @@
-<div class="content-container ui-v2 lv-page" ng-controller="ViewLoanDetailsController">
+<div class="content-container ui-v2 cs-page vc-page lv-page" ng-controller="ViewLoanDetailsController">
 
     <script type="text/ng-template" id="delcharge.html">
         <div class="modal-header silver">
@@ -13,35 +13,38 @@
     </script>
 
     <!-- ══════════════════ PAGE HEAD ══════════════════ -->
-    <div class="ui-page-head">
+    <nav class="ui-crumb">
+        <a href="#/richdashboard" class="ui-crumb-home" title="{{'label.anchor.home' | translate}}" aria-label="{{'label.anchor.home' | translate}}"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+        <span class="ui-crumb-sep">/</span>
+        <a href="#/clients" ng-show="loandetails.clientName">{{'label.anchor.clients' | translate}}</a>
+        <span class="ui-crumb-sep" ng-show="loandetails.clientName">/</span>
+        <a ng-show="loandetails.clientName" ng-href="#/viewclient/{{loandetails.clientId}}">{{loandetails.clientName}}</a>
+        <span class="ui-crumb-sep" ng-show="loandetails.clientName">/</span>
+        <a ng-show="loandetails.group" ng-href="#/viewgroup/{{loandetails.group.id}}">{{loandetails.group.name}}</a>
+        <span class="ui-crumb-sep" ng-show="loandetails.group">/</span>
+        <span>{{'label.heading.loan' | translate}} #{{loandetails.accountNo}}</span>
+    </nav>
+    <div class="ui-page-head ui-page-head--tile">
         <div class="ui-page-head-main">
-            <nav class="ui-crumb">
-                <a href="#/clients" ng-show="loandetails.clientName">{{'label.anchor.clients' | translate}}</a>
-                <span class="ui-crumb-sep" ng-show="loandetails.clientName">/</span>
-                <a ng-show="loandetails.clientName" ng-href="#/viewclient/{{loandetails.clientId}}">{{loandetails.clientName}}</a>
-                <span class="ui-crumb-sep" ng-show="loandetails.clientName">/</span>
-                <a ng-show="loandetails.group" ng-href="#/viewgroup/{{loandetails.group.id}}">{{loandetails.group.name}}</a>
-                <span class="ui-crumb-sep" ng-show="loandetails.group">/</span>
-                <span>{{'label.heading.loan' | translate}} #{{loandetails.accountNo}}</span>
-            </nav>
-            <h1 class="ui-title">
-                <span>{{loandetails.loanProductName}}</span>
-                <span class="lv-acct">#{{loandetails.accountNo}}</span>
+            <span class="ui-head-tile"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></span>
+            <div class="vc-title-row">
+                <h1 class="ui-title">{{loandetails.loanProductName}}</h1>
                 <span class="ui-pill lv-status" ng-class="{
-                        'lp-badge-active':   loandetails.status.code == 'loanStatusType.active' && !loandetails.inArrears,
-                        'lp-badge-arrears':  loandetails.inArrears,
-                        'lp-badge-pending':  loandetails.status.code == 'loanStatusType.submitted.and.pending.approval',
-                        'lp-badge-approved': loandetails.status.code == 'loanStatusType.approved',
-                        'lp-badge-overpaid': loandetails.status.code == 'loanStatusType.overpaid',
-                        'lp-badge-closed':   loandetails.status.code == 'loanStatusType.closed' || loandetails.status.code == 'loanStatusType.writtenOff'
-                    }"><span ng-show="loandetails.inArrears">{{'loanStatusType.witharrears' | translate}}</span><span ng-hide="loandetails.inArrears">{{loandetails.status.value}}</span></span>
-            </h1>
-            <p class="ui-subtitle lv-meta">
-                <span ng-show="loandetails.clientName"><i class="fa fa-user"></i> <a ng-href="#/viewclient/{{loandetails.clientId}}">{{loandetails.clientName}}</a></span>
-                <span ng-show="loandetails.loanOfficerName"><i class="fa fa-user-o"></i> {{loandetails.loanOfficerName}}</span>
-                <span ng-hide="loandetails.loanOfficerName" class="lv-muted"><i class="fa fa-user-o"></i> {{'label.unassigned' | translate}}</span>
-                <span><i class="fa fa-money"></i> {{loandetails.currency.code}}</span>
-                <span ng-show="loandetails.timeline.actualDisbursementDate"><i class="fa fa-calendar"></i> {{'label.heading.disbursementdate' | translate}}: {{loandetails.timeline.actualDisbursementDate | DateFormat}}</span>
+                    'lp-badge-active':   loandetails.status.code == 'loanStatusType.active' && !loandetails.inArrears,
+                    'lp-badge-arrears':  loandetails.inArrears,
+                    'lp-badge-pending':  loandetails.status.code == 'loanStatusType.submitted.and.pending.approval',
+                    'lp-badge-approved': loandetails.status.code == 'loanStatusType.approved',
+                    'lp-badge-overpaid': loandetails.status.code == 'loanStatusType.overpaid',
+                    'lp-badge-closed':   loandetails.status.code == 'loanStatusType.closed' || loandetails.status.code == 'loanStatusType.writtenOff'
+                    }"><i class="fa fa-circle vc-dot" aria-hidden="true"></i><span ng-show="loandetails.inArrears">{{'loanStatusType.witharrears' | translate}}</span><span ng-hide="loandetails.inArrears">{{loandetails.status.value}}</span></span>
+            </div>
+            <p class="ui-subtitle vc-meta">
+                <span><i class="fa-solid fa-hashtag" aria-hidden="true"></i> {{'label.heading.accnum' | translate}} : <strong>{{loandetails.accountNo}}</strong></span>
+                <span ng-show="loandetails.clientName"><i class="fa-solid fa-user" aria-hidden="true"></i> <a ng-href="#/viewclient/{{loandetails.clientId}}">{{loandetails.clientName}}</a></span>
+                <span ng-show="loandetails.loanOfficerName"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> {{loandetails.loanOfficerName}}</span>
+                <span ng-hide="loandetails.loanOfficerName" class="lv-muted"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> {{'label.unassigned' | translate}}</span>
+                <span><i class="fa-solid fa-coins" aria-hidden="true"></i> {{loandetails.currency.code}}</span>
+                <span ng-show="loandetails.timeline.actualDisbursementDate"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> {{'label.heading.disbursementdate' | translate}} : {{loandetails.timeline.actualDisbursementDate | DateFormat}}</span>
             </p>
         </div>
         <div class="ui-head-actions" ng-hide="report">
@@ -138,18 +141,18 @@
 
         <!-- ══════════════════ KPI ROW ══════════════════ -->
         <div class="ui-kpis" ng-show="loandetails.summary">
-            <div class="ui-kpi">
-                <span class="ui-kpi-label">{{'label.heading.outstanding' | translate}}</span>
+            <div class="ui-kpi vc-kpi">
+                <div class="vc-kpi-head"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.heading.outstanding' | translate}}</span></div>
                 <span class="ui-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOutstanding | number:decimals}}</span>
                 <span class="ui-kpi-note">{{'label.account.maturity.date' | translate}}: {{loandetails.timeline.expectedMaturityDate | DateFormat}}</span>
             </div>
-            <div class="ui-kpi">
-                <span class="ui-kpi-label">{{'label.heading.overdue' | translate}}</span>
+            <div class="ui-kpi vc-kpi">
+                <div class="vc-kpi-head"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.heading.overdue' | translate}}</span></div>
                 <span class="ui-kpi-value" ng-class="{'is-danger': loandetails.summary.totalOverdue > 0}">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalOverdue | number:decimals}}</span>
                 <span class="ui-kpi-note" ng-show="loandetails.inArrears"><span class="ui-pill ui-pill--danger">{{'loanStatusType.witharrears' | translate}}</span></span>
             </div>
-            <div class="ui-kpi">
-                <span class="ui-kpi-label">{{'label.heading.paid' | translate}}</span>
+            <div class="ui-kpi vc-kpi">
+                <div class="vc-kpi-head"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.heading.paid' | translate}}</span></div>
                 <span class="ui-kpi-value">{{loandetails.currency.displaySymbol}} {{loandetails.summary.totalRepayment | number:decimals}}</span>
                 <div class="progress lv-progress">
                     <div class="progress-bar"
@@ -160,80 +163,86 @@
                 </div>
                 <span class="ui-kpi-note">{{'label.heading.total' | translate}}: {{loandetails.currency.displaySymbol}} {{loandetails.summary.totalExpectedRepayment | number:decimals}}</span>
             </div>
-            <div class="ui-kpi" ng-show="nextDuePeriod">
-                <span class="ui-kpi-label">{{'label.nextrepaymentdate' | translate}}</span>
+            <div class="ui-kpi vc-kpi" ng-show="nextDuePeriod">
+                <div class="vc-kpi-head"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.nextrepaymentdate' | translate}}</span></div>
                 <span class="ui-kpi-value">{{nextDuePeriod.dueDate | DateFormat}}</span>
                 <span class="ui-kpi-note">{{'label.heading.amount' | translate}}: {{loandetails.currency.displaySymbol}} {{nextDuePeriod.totalOutstandingForPeriod | number:decimals}}</span>
             </div>
         </div>
 
         <!-- ══════════════════ INFO + SUMMARY TABLE ══════════════════ -->
-        <div class="row lv-overview">
-            <div ng-class="{'col-sm-4': loandetails.summary, 'col-sm-12': !loandetails.summary}">
-                <div class="ui-card">
-                    <div class="ui-card-head">
-                        <h3 class="ui-card-title">{{'label.heading.loanaccount' | translate}}</h3>
-                    </div>
-                    <dl class="lv-info">
-                        <div class="lv-info-row">
-                            <dt>{{'label.heading.loanpurpose' | translate}}</dt>
-                            <dd>{{loandetails.loanPurposeName}}<span ng-hide="loandetails.loanPurposeName" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></dd>
-                        </div>
-                        <div class="lv-info-row">
-                            <dt>{{'label.input.businesstype' | translate}}</dt>
-                            <dd>{{loandetails.businessType | codeValueLabel}}<span ng-hide="loandetails.businessType" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></dd>
-                        </div>
-                        <div class="lv-info-row">
-                            <dt>{{'label.input.subbusinesstype' | translate}}</dt>
-                            <dd>{{loandetails.subBusinessType | codeValueLabel}}<span ng-hide="loandetails.subBusinessType" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></dd>
-                        </div>
-                        <div class="lv-info-row">
-                            <dt>{{'label.heading.currency' | translate}}</dt>
-                            <dd>{{loandetails.currency.name}} ({{loandetails.currency.code}})</dd>
-                        </div>
-                        <div class="lv-info-row">
-                            <dt>{{'label.heading.loanofficer' | translate}}</dt>
-                            <dd>
-                                <span ng-hide="loandetails.loanOfficerName" class="lv-muted">{{'label.unassigned' | translate}}</span>
-                                {{loandetails.loanOfficerName}}
-                                <a ng-show="loandetails.loanOfficerName" ng-click="clickEvent('unassignloanofficer', loandetails.id)" has-permission='REMOVELOANOFFICER_LOAN' class="lv-unassign"><i class="fa fa-times"></i></a>
-                            </dd>
-                        </div>
-                        <div class="lv-info-row">
-                            <dt>{{'label.heading.externalid' | translate}}</dt>
-                            <dd>{{loandetails.externalId}}<span ng-hide="loandetails.externalId" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></dd>
-                        </div>
-                        <div class="lv-info-row">
-                            <dt>{{'label.heading.proposedamount' | translate}}</dt>
-                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.proposedPrincipal | number:decimals}}</dd>
-                        </div>
-                        <div class="lv-info-row" ng-show="showApprovedAmountBasedOnStatus()">
-                            <dt>{{'label.heading.approvedamount' | translate}}</dt>
-                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.approvedPrincipal | number:decimals}}</dd>
-                        </div>
-                        <div class="lv-info-row" ng-show="showDisbursedAmountBasedOnStatus()">
-                            <dt>{{'label.heading.disburseamount' | translate}}</dt>
-                            <dd class="num">{{loandetails.currency.displaySymbol}} {{loandetails.principal | number:decimals}}</dd>
-                        </div>
-                        <div class="lv-info-row">
-                            <dt>{{'label.heading.disbursementdate' | translate}}</dt>
-                            <dd>{{loandetails.timeline.actualDisbursementDate | DateFormat}}<span ng-hide="loandetails.timeline.actualDisbursementDate" class="lv-muted">{{'label.heading.notavailable' | translate}}</span></dd>
-                        </div>
-                        <div class="lv-info-row">
-                            <dt>{{'label.account.maturity.date' | translate}}</dt>
-                            <dd>{{loandetails.timeline.expectedMaturityDate | DateFormat}}</dd>
-                        </div>
-                        <div class="lv-info-row" ng-show="loandetails.numberOfRepayments">
-                            <dt>{{'label.heading.numberOfRepayments' | translate}}</dt>
-                            <dd>{{loandetails.numberOfRepayments | number:decimals}}</dd>
-                        </div>
-                    </dl>
+        <div class="lv-overview" ng-class="{'lv-overview--single': !loandetails.summary}">
+            <section class="vc-panel">
+                <h3 class="vc-panel-head"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> {{'label.heading.loanaccount' | translate}}</h3>
+                <div class="vc-info-row">
+                    <span class="vc-info-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.heading.loanpurpose' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.loanPurposeName}}<span ng-hide="loandetails.loanPurposeName" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></div>
                 </div>
-            </div>
-            <div class="col-sm-8" ng-show="loandetails.summary">
+                <div class="vc-info-row">
+                    <span class="vc-info-icon"><i class="fa-solid fa-shop" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.input.businesstype' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.businessType | codeValueLabel}}<span ng-hide="loandetails.businessType" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></div>
+                </div>
+                <div class="vc-info-row">
+                    <span class="vc-info-icon"><i class="fa-solid fa-tags" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.input.subbusinesstype' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.subBusinessType | codeValueLabel}}<span ng-hide="loandetails.subBusinessType" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></div>
+                </div>
+                <div class="vc-info-row">
+                    <span class="vc-info-icon"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.heading.currency' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.currency.name}} ({{loandetails.currency.code}})</div>
+                </div>
+                <div class="vc-info-row">
+                    <span class="vc-info-icon"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.heading.loanofficer' | translate}}</div>
+                    <div class="vc-info-value">
+                        <span ng-hide="loandetails.loanOfficerName" class="lv-muted">{{'label.unassigned' | translate}}</span>
+                        {{loandetails.loanOfficerName}}
+                        <a ng-show="loandetails.loanOfficerName" ng-click="clickEvent('unassignloanofficer', loandetails.id)" has-permission='REMOVELOANOFFICER_LOAN' class="lv-unassign"><i class="fa fa-times"></i></a>
+                    </div>
+                </div>
+                <div class="vc-info-row">
+                    <span class="vc-info-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.heading.externalid' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.externalId}}<span ng-hide="loandetails.externalId" class="lv-muted">{{'label.heading.notprovided' | translate}}</span></div>
+                </div>
+                <div class="vc-info-row">
+                    <span class="vc-info-icon"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.heading.proposedamount' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.currency.displaySymbol}} {{loandetails.proposedPrincipal | number:decimals}}</div>
+                </div>
+                <div class="vc-info-row" ng-show="showApprovedAmountBasedOnStatus()">
+                    <span class="vc-info-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.heading.approvedamount' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.currency.displaySymbol}} {{loandetails.approvedPrincipal | number:decimals}}</div>
+                </div>
+                <div class="vc-info-row" ng-show="showDisbursedAmountBasedOnStatus()">
+                    <span class="vc-info-icon"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.heading.disburseamount' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.currency.displaySymbol}} {{loandetails.principal | number:decimals}}</div>
+                </div>
+                <div class="vc-info-row">
+                    <span class="vc-info-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.heading.disbursementdate' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.timeline.actualDisbursementDate | DateFormat}}<span ng-hide="loandetails.timeline.actualDisbursementDate" class="lv-muted">{{'label.heading.notavailable' | translate}}</span></div>
+                </div>
+                <div class="vc-info-row">
+                    <span class="vc-info-icon"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.account.maturity.date' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.timeline.expectedMaturityDate | DateFormat}}</div>
+                </div>
+                <div class="vc-info-row" ng-show="loandetails.numberOfRepayments">
+                    <span class="vc-info-icon"><i class="fa-solid fa-list-ol" aria-hidden="true"></i></span>
+                    <div class="vc-info-label">{{'label.heading.numberOfRepayments' | translate}}</div>
+                    <div class="vc-info-value">{{loandetails.numberOfRepayments | number:decimals}}</div>
+                </div>
+            </section>
+            <div class="lv-overview-main" ng-show="loandetails.summary">
                 <div class="ui-card">
                     <div class="ui-card-head">
-                        <h3 class="ui-card-title">{{'label.heading.summary' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-table" aria-hidden="true"></i> {{'label.heading.summary' | translate}}</h3>
                     </div>
                     <div class="ui-card-body ui-card-body--flush">
                         <div class="ui-table-wrap">
@@ -306,7 +315,7 @@
         </div>
 
         <!-- ══════════════════ TAB NAV + CONTENT ══════════════════ -->
-        <div class="ui-card lv-tabs-card" ng-init="loanDetailUI = loanDetailUI || {}; loanDetailUI.tab = loanDetailUI.tab || 'repaymentschedule'">
+        <div class="lv-tabs-card" ng-init="loanDetailUI = loanDetailUI || {}; loanDetailUI.tab = loanDetailUI.tab || 'repaymentschedule'">
             <ul class="lv-tabs">
                 <li ng-class="{active: loanDetailUI.tab == 'repaymentschedule'}">
                     <a ng-click="loanDetailUI.tab = 'repaymentschedule'">
@@ -397,12 +406,12 @@
                 </li>
             </ul>
 
-            <div class="lv-tab-body">
+            <div class="ui-card lv-tab-body">
 
                 <!-- Repayment Schedule -->
                 <div ng-show="loanDetailUI.tab == 'repaymentschedule'">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.repaymentschedule' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-calendar-o" aria-hidden="true"></i> {{'label.heading.repaymentschedule' | translate}}</h3>
                         <div class="lv-pane-actions">
                             <button type="button" class="btn btn-default btn-sm" ng-click="viewKhmerSchedule()">
                                 <i class="fa fa-print"></i>&nbsp;{{'label.button.printkhmerschedule' | translate}}
@@ -485,7 +494,7 @@
                 <!-- Transactions -->
                 <div ng-show="loanDetailUI.tab == 'transactions' && loandetails.transactions">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.transactions' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-exchange" aria-hidden="true"></i> {{'label.heading.transactions' | translate}}</h3>
                         <div class="lv-pane-actions">
                             <label class="ui-check">
                                 <input type="checkbox" data-ng-model="hideAccrualTransactions">
@@ -551,7 +560,7 @@
                 <!-- Charges -->
                 <div ng-show="loanDetailUI.tab == 'charges' && chargeTableShow">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.charges' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-money" aria-hidden="true"></i> {{'label.heading.charges' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -600,7 +609,7 @@
                 <!-- Account Details -->
                 <div ng-show="loanDetailUI.tab == 'accountdetail'">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.accountdetail' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> {{'label.heading.accountdetail' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table lv-kv">
@@ -733,7 +742,7 @@
                 <!-- Original Schedule -->
                 <div ng-show="loanDetailUI.tab == 'originalschedule' && loandetails.originalSchedule">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.originalschedule' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-file-text-o" aria-hidden="true"></i> {{'label.heading.originalschedule' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -783,7 +792,7 @@
                 <!-- Future Schedule -->
                 <div ng-show="loanDetailUI.tab == 'futureschedule' && loandetails.repaymentSchedule.futurePeriods">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.futureschedule' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-clock-o" aria-hidden="true"></i> {{'label.heading.futureschedule' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -822,7 +831,7 @@
                 <!-- Collaterals -->
                 <div ng-show="loanDetailUI.tab == 'collaterals' && loandetails.collateral">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.loancollaterals' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-lock" aria-hidden="true"></i> {{'label.heading.loancollaterals' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -845,7 +854,7 @@
                 <!-- Pawned items (per-loan collateral) -->
                 <div ng-show="loanDetailUI.tab == 'pawnitems' && pawnItems.length > 0">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.onboarding.step.collateral' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-diamond" aria-hidden="true"></i> {{'label.heading.onboarding.step.collateral' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -876,7 +885,7 @@
                 <!-- Guarantors (active only; customers link to their client page) -->
                 <div ng-show="loanDetailUI.tab == 'guarantors' && guarantors.length > 0">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.onboarding.guarantors' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-shield" aria-hidden="true"></i> {{'label.heading.onboarding.guarantors' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -906,7 +915,7 @@
                 <!-- Co-borrowers -->
                 <div ng-show="loanDetailUI.tab == 'coborrowers' && coBorrowers.length > 0">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.onboarding.coborrowers' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-handshake-o" aria-hidden="true"></i> {{'label.heading.onboarding.coborrowers' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -931,7 +940,7 @@
                 <!-- Tranche Details -->
                 <div ng-show="loanDetailUI.tab == 'tranchedetails' && loandetails.multiDisburseLoan">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.tranchedetails' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-code-fork" aria-hidden="true"></i> {{'label.heading.tranchedetails' | translate}}</h3>
                         <div class="lv-pane-actions">
                             <a type="button" ng-show="showAddDeleteTrancheButtons('adddisbursedetails')" class="btn btn-default btn-sm"
                                href="#/loandisbursedetail/{{loandetails.id}}/adddisbursedetails">
@@ -990,7 +999,7 @@
                 <!-- Overdue Penalty Charges -->
                 <div ng-show="loanDetailUI.tab == 'overduecharges' && loandetails.overdueCharges.length > 0">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.overduepenalitycharge' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> {{'label.heading.overduepenalitycharge' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -1017,7 +1026,7 @@
                 <!-- Floating Interest Rates -->
                 <div ng-show="loanDetailUI.tab == 'floatingrates' && loandetails.isLoanProductLinkedToFloatingRate">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.floatinginterestrates' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-line-chart" aria-hidden="true"></i> {{'label.heading.floatinginterestrates' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -1040,7 +1049,7 @@
                 <!-- Loan Documents -->
                 <div ng-show="loanDetailUI.tab == 'loandocuments'">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.heading.loandocuments' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-folder-open-o" aria-hidden="true"></i> {{'label.heading.loandocuments' | translate}}</h3>
                         <div class="lv-pane-actions" data-ng-show="choice">
                             <a href="#/addloandocument/{{loandetails.id}}" class="btn btn-default btn-sm"><i class="fa fa-plus"></i>{{'label.button.upload' | translate}}</a>
                         </div>
@@ -1077,7 +1086,7 @@
                 <!-- Notes -->
                 <div ng-show="loanDetailUI.tab == 'notes'" has-permission='READ_LOANNOTE'>
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{ 'label.heading.notes' | translate }}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> {{ 'label.heading.notes' | translate }}</h3>
                     </div>
                     <form class="lv-note-form">
                         <div class="ui-field">
@@ -1104,7 +1113,7 @@
                 <!-- Standing Instructions -->
                 <div ng-show="loanDetailUI.tab == 'standinginstructions' && instructions.currentPageItems.length > 0">
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{'label.anchor.standinginstruction' | translate}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-repeat" aria-hidden="true"></i> {{'label.anchor.standinginstruction' | translate}}</h3>
                     </div>
                     <div class="ui-table-wrap">
                         <table class="ui-table">
@@ -1146,7 +1155,7 @@
                      ng-show="loanDetailUI.tab == 'dt_' + loandatatable.registeredTableName"
                      has-permission='READ_{{loandatatable.registeredTableName}}'>
                     <div class="lv-pane-head">
-                        <h3 class="ui-card-title">{{loandatatable.registeredTableName | prettifyDataTableColumn}}</h3>
+                        <h3 class="ui-card-title"><i class="fa fa-table" aria-hidden="true"></i> {{loandatatable.registeredTableName | prettifyDataTableColumn}}</h3>
                         <div data-ng-show="choice" class="lv-pane-actions">
                             <a ng-show="datatabledetails.isData" class="btn btn-danger-outline btn-sm"
                                has-permission='DELETE_{{loandatatable.registeredTableName}}'

@@ -1,23 +1,26 @@
-<div class="content-container ui-v2" ng-controller="ViewLoanChargeController">
+<div class="content-container ui-v2 cs-page vc-page" ng-controller="ViewLoanChargeController">
 
-	<div class="ui-page-head">
+	<nav class="ui-crumb">
+		<a href="#/richdashboard" class="ui-crumb-home" title="{{'label.anchor.home' | translate}}" aria-label="{{'label.anchor.home' | translate}}"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+		<span class="ui-crumb-sep">/</span>
+		<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
+		<span class="ui-crumb-sep">/</span>
+		<span>{{'label.anchor.viewcharge' | translate}}</span>
+	</nav>
+	<div class="ui-page-head ui-page-head--tile">
 		<div class="ui-page-head-main">
-			<nav class="ui-crumb">
-				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-				<span class="ui-crumb-sep">/</span>
-				<span>{{'label.anchor.viewcharge' | translate}}</span>
-			</nav>
-			<h1 class="ui-title">
-				{{charge.name}}
-				<span class="ui-pill ui-pill--danger" ng-show="charge.penalty">{{'label.heading.penalty' | translate}}</span>
-				<span class="ui-pill ui-pill--info" ng-hide="charge.penalty">{{'label.heading.fees' | translate}}</span>
-			</h1>
+			<span class="ui-head-tile"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i></span>
+			<div class="vc-title-row">
+				<h1 class="ui-title">{{charge.name}}</h1>
+				<span class="ui-pill ui-pill--danger" ng-show="charge.penalty"><i class="fa fa-circle vc-dot" aria-hidden="true"></i>{{'label.heading.penalty' | translate}}</span>
+				<span class="ui-pill ui-pill--info" ng-hide="charge.penalty"><i class="fa fa-circle vc-dot" aria-hidden="true"></i>{{'label.heading.fees' | translate}}</span>
+			</div>
 		</div>
 		<div class="ui-head-actions" ng-show="showEditButtons">
-			<a href="#/loan/{{loanId}}/editcharge/{{chargeId}}" class="btn btn-default btn-sm" has-permission='UPDATE_LOANCHARGE'>
+			<a href="#/loan/{{loanId}}/editcharge/{{chargeId}}" class="btn btn-default" has-permission='UPDATE_LOANCHARGE'>
 				<i class="fa fa-edit"></i> {{'label.button.edit' | translate}}
 			</a>
-			<button type="button" ng-click="deleteCharge()" class="btn btn-danger-outline btn-sm" has-permission='DELETE_LOANCHARGE'>
+			<button type="button" ng-click="deleteCharge()" class="btn btn-danger-outline" has-permission='DELETE_LOANCHARGE'>
 				<i class="fa fa-trash"></i> {{'label.button.delete' | translate}}
 			</button>
 		</div>
@@ -37,63 +40,60 @@
 		</div>
 	</script>
 
-	<div class="ui-summary">
-		<div class="ui-summary-item">
-			<span class="ui-summary-label">{{'label.heading.due' | translate}}</span>
-			<span class="ui-summary-value ui-num">{{charge.currency.displaySymbol}}&nbsp;{{charge.amount}}</span>
+	<div class="ui-kpis vc-kpis--auto">
+		<div class="ui-kpi vc-kpi">
+			<div class="vc-kpi-head"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.heading.due' | translate}}</span></div>
+			<span class="ui-kpi-value">{{charge.currency.displaySymbol}}&nbsp;{{charge.amount}}</span>
 		</div>
-		<div class="ui-summary-item">
-			<span class="ui-summary-label">{{'label.heading.paid' | translate}}</span>
-			<span class="ui-summary-value ui-num">{{charge.currency.displaySymbol}}&nbsp;{{charge.amountPaid}}</span>
+		<div class="ui-kpi vc-kpi">
+			<div class="vc-kpi-head"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.heading.paid' | translate}}</span></div>
+			<span class="ui-kpi-value">{{charge.currency.displaySymbol}}&nbsp;{{charge.amountPaid}}</span>
 		</div>
-		<div class="ui-summary-item">
-			<span class="ui-summary-label">{{'label.heading.waived' | translate}}</span>
-			<span class="ui-summary-value ui-num">{{charge.currency.displaySymbol}}&nbsp;{{charge.amountWaived}}</span>
+		<div class="ui-kpi vc-kpi">
+			<div class="vc-kpi-head"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.heading.waived' | translate}}</span></div>
+			<span class="ui-kpi-value">{{charge.currency.displaySymbol}}&nbsp;{{charge.amountWaived}}</span>
 		</div>
-		<div class="ui-summary-item">
-			<span class="ui-summary-label">{{'label.heading.outstanding' | translate}}</span>
-			<span class="ui-summary-value ui-num" ng-class="{'is-danger': charge.amountOutstanding > 0}">{{charge.currency.displaySymbol}}&nbsp;{{charge.amountOutstanding}}</span>
+		<div class="ui-kpi vc-kpi">
+			<div class="vc-kpi-head"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.heading.outstanding' | translate}}</span></div>
+			<span class="ui-kpi-value" ng-class="{'is-danger': charge.amountOutstanding > 0}">{{charge.currency.displaySymbol}}&nbsp;{{charge.amountOutstanding}}</span>
 		</div>
 	</div>
 
-	<div class="ui-card">
-		<div class="ui-card-head">
-			<h3 class="ui-card-title">{{'label.anchor.viewcharge' | translate}}</h3>
-		</div>
-		<div class="ui-card-body ui-card-body--flush">
-			<div class="ui-table-wrap">
-				<table class="ui-table">
-					<tbody>
-					<tr>
-						<th scope="row" class="width30">{{'label.heading.name' | translate}}</th>
-						<td>{{charge.name}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{'label.heading.chargetype' | translate}}</th>
-						<td>
-							<span ng-show="charge.penalty">{{'label.heading.penalty' | translate}}</span>
-							<span ng-hide="charge.penalty">{{'label.heading.fees' | translate}}</span>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row">{{'label.heading.currency' | translate}}</th>
-						<td>{{charge.currency.name}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{'label.heading.paymentdueat' | translate}}</th>
-						<td>{{charge.chargeTimeType.value}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{'label.heading.paymentdueasof' | translate}}</th>
-						<td>{{charge.dueDate | DateFormat}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{'label.heading.calculationtype' | translate}}</th>
-						<td>{{charge.chargeCalculationType.value}}</td>
-					</tr>
-					</tbody>
-				</table>
-			</div>
+	<div class="ui-card vc-profile">
+		<div class="vc-info">
+			<section class="vc-panel vc-panel--cols">
+				<h3 class="vc-panel-head"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> {{'label.anchor.viewcharge' | translate}}</h3>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-tag" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.name' | translate}}</div>
+					<div class="vc-info-value">{{charge.name}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.chargetype' | translate}}</div>
+					<div class="vc-info-value"><span ng-show="charge.penalty">{{'label.heading.penalty' | translate}}</span> <span ng-hide="charge.penalty">{{'label.heading.fees' | translate}}</span></div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.currency' | translate}}</div>
+					<div class="vc-info-value">{{charge.currency.name}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.paymentdueat' | translate}}</div>
+					<div class="vc-info-value">{{charge.chargeTimeType.value}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.paymentdueasof' | translate}}</div>
+					<div class="vc-info-value">{{charge.dueDate | DateFormat}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.calculationtype' | translate}}</div>
+					<div class="vc-info-value">{{charge.chargeCalculationType.value}}</div>
+				</div>
+			</section>
 		</div>
 	</div>
 

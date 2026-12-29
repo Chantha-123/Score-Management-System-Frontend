@@ -58,6 +58,7 @@
             });
 
             scope.cancel = function () {
+                route.reload(); // drops unsaved ticks
                 scope.isDisabled = true;
             };
 

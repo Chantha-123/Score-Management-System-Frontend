@@ -1,103 +1,125 @@
-<div class="content-container">
-    <div class="card">
-        <div class="content">
-            <div class="toolbar">
-                <h4>System</h4>
-            </div>
-            <br>
-            <div class="row">
-                <div class="col-sm-6 col-md-6">
-                    <div class="list-group">
-                        <a class="list-group-item" href="#/datatables" has-permission='READ_DATATABLE'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-table fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.managedatatables'
-                                | translate}}</h4>
+<div class="content-container ui-v2 cs-page hub-page">
 
-                            <p class="list-group-item-text">{{'label.addnewextrafieldstoanyentityintheformofdatatable' |
-                                translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/codes" has-permission='READ_CODE'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-list-ul fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.managecodes'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.codesareusedtodefinedropdownvalues' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/admin/roles" has-permission='READ_ROLE'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-key fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.manageroleandpermissions'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.defineormodifyrolesandassociatedpermissions' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/admin/viewmctasks" has-permission='READ_PERMISSION'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-sitemap fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.configuremakercheckertask'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.defineormodifymakercheckertasks' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/hooks" has-permission='READ_PERMISSION'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-anchor fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.managehooks'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.defineormodifyhooks' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/entitytoentitymapping" has-permission='READ_PERMISSION'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-road fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.entitytoentitymapping'
-                                | translate}}</h4>
-                            <p class="list-group-item-text">{{'label.definemappings' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/surveys" has-permission='READ_PERMISSION'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-file-text-o fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.managesurveys'
-                                | translate}}</h4>
-                            <p class="list-group-item-text">{{'label.managesurveys' | translate}}</p>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-md-6">
-                    <div class="list-group">
-                        <a class="list-group-item" href="#/audit" has-permission='READ_AUDIT'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-large fa fa-list-alt"></i>&nbsp;&nbsp;{{'label.anchor.audittrails'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.auditlogsofalltheactivities' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/reports" has-permission='READ_REPORT'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-large fa fa-file-word-o"></i>&nbsp;&nbsp;{{'label.anchor.managereports'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.addnewreportand' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/jobs" has-permission='READ_SCHEDULER'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-large fa fa-clock-o"></i>&nbsp;&nbsp;{{'label.anchor.schedulerjobs'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.scheduleajobmodifyjobs' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/global" has-permission='READ_CONFIGURATION'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-large fa fa-gears"></i>&nbsp;&nbsp;{{'label.anchor.configuration'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.globalconfigurationsand' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/accountnumberpreferences" has-permission='READ_PERMISSION'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-key fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.accountNumberPreferences'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.accountNumberPreferences' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/externalservices" has-permission='READ_CONFIGURATION'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-large fa fa-cog"></i>&nbsp;&nbsp;{{'label.anchor.externalServices'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.externalServices' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/twofactorconfig" has-permission='READ_CONFIGURATION'>
-                            <h4 class="list-group-item-heading"><i class="fa fa-key fa fa-cog"></i>&nbsp;&nbsp;{{'label.anchor.twofactorconfig'
-                                | translate}}</h4>
-
-                            <p class="list-group-item-text">{{'label.twofactorconfig' | translate}}</p>
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <!-- Page header -->
+    <div class="ui-page-head ui-page-head--tile">
+        <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>
+            <h1 class="ui-title">{{'label.anchor.system' | translate}}</h1>
         </div>
+    </div>
+
+    <div class="hub-grid">
+        <a class="hub-card" href="#/datatables" has-permission='READ_DATATABLE'>
+            <span class="hub-icon"><i class="fa-solid fa-table" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.managedatatables' | translate}}</span>
+                <span class="hub-desc">{{'label.addnewextrafieldstoanyentityintheformofdatatable' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/codes" has-permission='READ_CODE'>
+            <span class="hub-icon"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.managecodes' | translate}}</span>
+                <span class="hub-desc">{{'label.codesareusedtodefinedropdownvalues' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/admin/roles" has-permission='READ_ROLE'>
+            <span class="hub-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.manageroleandpermissions' | translate}}</span>
+                <span class="hub-desc">{{'label.defineormodifyrolesandassociatedpermissions' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/admin/viewmctasks" has-permission='READ_PERMISSION'>
+            <span class="hub-icon"><i class="fa-solid fa-user-check" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.configuremakercheckertask' | translate}}</span>
+                <span class="hub-desc">{{'label.defineormodifymakercheckertasks' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/hooks" has-permission='READ_PERMISSION'>
+            <span class="hub-icon"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.managehooks' | translate}}</span>
+                <span class="hub-desc">{{'label.defineormodifyhooks' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/entitytoentitymapping" has-permission='READ_PERMISSION'>
+            <span class="hub-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.entitytoentitymapping' | translate}}</span>
+                <span class="hub-desc">{{'label.definemappings' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/surveys" has-permission='READ_PERMISSION'>
+            <span class="hub-icon"><i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.managesurveys' | translate}}</span>
+                <span class="hub-desc">{{'label.managesurveys' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/audit" has-permission='READ_AUDIT'>
+            <span class="hub-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.audittrails' | translate}}</span>
+                <span class="hub-desc">{{'label.auditlogsofalltheactivities' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/reports" has-permission='READ_REPORT'>
+            <span class="hub-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.managereports' | translate}}</span>
+                <span class="hub-desc">{{'label.addnewreportand' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/jobs" has-permission='READ_SCHEDULER'>
+            <span class="hub-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.schedulerjobs' | translate}}</span>
+                <span class="hub-desc">{{'label.scheduleajobmodifyjobs' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/global" has-permission='READ_CONFIGURATION'>
+            <span class="hub-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.configuration' | translate}}</span>
+                <span class="hub-desc">{{'label.globalconfigurationsand' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/accountnumberpreferences" has-permission='READ_PERMISSION'>
+            <span class="hub-icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.accountNumberPreferences' | translate}}</span>
+                <span class="hub-desc">{{'label.accountNumberPreferences' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/externalservices" has-permission='READ_CONFIGURATION'>
+            <span class="hub-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.externalServices' | translate}}</span>
+                <span class="hub-desc">{{'label.externalServices' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/twofactorconfig" has-permission='READ_CONFIGURATION'>
+            <span class="hub-icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.twofactorconfig' | translate}}</span>
+                <span class="hub-desc">{{'label.twofactorconfig' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
     </div>
 </div>

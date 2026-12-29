@@ -25,6 +25,10 @@
             resourceFactory.familyMember.get({clientId:clientId,clientFamilyMemberId:familyMemberId},function(data)
             {
                     scope.formData=data;
+                // The API returns 0 when no gender is set
+                if (!data.genderId) {
+                    delete data.genderId;
+                }
 
                 if (data.dateOfBirth) {
                     var dobDate = dateFilter(data.dateOfBirth, scope.df);

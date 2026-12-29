@@ -1,9 +1,11 @@
 <div class="content-container" data-ng-controller="EntityToEntityMappingController">
-    <ul class="breadcrumb">
-        <li><a href="#/system">{{'label.anchor.system' | translate}}</a></li>
-        <li class="active">{{'label.anchor.entitytoentitymapping' | translate}}</li>
-    </ul>
-    <div class="card">
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{'label.anchor.entitytoentitymapping' | translate}}</h2>
+        <div>
+            <span class="ca-hero-chip"><i class="fa-solid fa-gears" aria-hidden="true"></i> <a href="#/system">{{'label.anchor.system' | translate}}</a></span>
+        </div>
+    </div>
+    <div class="ca-card">
         <div class="content">
             <table class="table">
                 <tbody>
@@ -16,95 +18,90 @@
                 <form name="entitymappings">
                     <fieldset>
 
-                        <div class="form-group ">
+                        <div class="clearfix">
                             <api-validate></api-validate>
                         <div ng-show="selectedMappingType == 1">
 
-                                <legend>{{'label.heading.officetoloanproducts' | translate}}</legend>
-                                <label class="control-label col-md-1">{{'label.office' | translate}}</label>
-                                <div class="col-md-4">
+                                <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{'label.heading.officetoloanproducts' | translate}}</div>
+                                <div class="ca-field-row">
+                                    <div class="ca-field-half"><label class="control-label">{{'label.office' | translate}}</label>
                                     <select chosen="offices" name="office" id="office" ng-model="formData.selectedFromId" class="form-control input-sm" data-ng-options="office.id as office.name for office in offices">
                                         <option class="displaynone" value="">--{{'label.menu.selectoffice' | translate}}--</option>
                                     </select>
                                 </div>
-
-                                <label class="control-label col-md-1">{{'loanproducts' | translate}}</label>
-                                <div class="col-md-4">
+                                    <div class="ca-field-half"><label class="control-label">{{'loanproducts' | translate}}</label>
                                     <select chosen="products" name="product" id="productId" ng-model="formData.selectedToId" class="form-control input-sm" data-ng-options="product.id as product.name for product in products">
                                         <option class="displaynone" value="">--{{'label.menu.selectloanproducts' | translate}}--</option>
                                     </select>
+                                </div>
                                 </div>
                         </div>
 
                             <div ng-show="selectedMappingType == 2">
 
-                                <legend>{{'label.heading.officetosavingsproducts' | translate}}</legend>
-                                <label class="control-label col-md-1">{{'label.office' | translate}}</label>
-                                <div class="col-md-4">
+                                <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{'label.heading.officetosavingsproducts' | translate}}</div>
+                                <div class="ca-field-row">
+                                    <div class="ca-field-half"><label class="control-label">{{'label.office' | translate}}</label>
                                     <select chosen="offices" name="office" id="offices" ng-model="formData.selectedFromId" class="form-control input-sm" data-ng-options="office.id as office.name for office in offices">
                                         <option class="displaynone" value="">--{{'label.menu.selectoffice' | translate}}--</option>
                                     </select>
                                 </div>
-
-                                <label class="control-label col-md-1">{{'savingproducts' | translate}}</label>
-                                <div class="col-md-4">
+                                    <div class="ca-field-half"><label class="control-label">{{'savingproducts' | translate}}</label>
                                     <select chosen="savingsproducts" name="savingsproduct" id="savingsproduct" ng-model="formData.selectedToId" class="form-control input-sm" data-ng-options="savingsproduct.id as savingsproduct.name for savingsproduct in savingsproducts">
                                         <option class="displaynone" value="">--{{'label.selectsavingproduct' | translate}}--</option>
                                     </select>
                                 </div>
+                                </div>
                             </div>
 
                             <div ng-show="selectedMappingType == 3">
-                                <legend>{{'label.heading.officetocharges' | translate}}</legend>
-                                <label class="control-label col-md-1">{{'label.office' | translate}}</label>
-                                <div class="col-md-4">
+                                <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{'label.heading.officetocharges' | translate}}</div>
+                                <div class="ca-field-row">
+                                    <div class="ca-field-half"><label class="control-label">{{'label.office' | translate}}</label>
                                     <select chosen="offices" name="office" id="offic" ng-model="formData.selectedFromId" class="form-control input-sm" data-ng-options="office.id as office.name for office in offices">
                                         <option class="displaynone" value="">--{{'label.menu.selectoffice' | translate}}--</option>
                                     </select>
                                 </div>
-
-                                <label class="control-label col-md-1">{{'charges' | translate}}</label>
-                                <div class="col-md-4">
+                                    <div class="ca-field-half"><label class="control-label">{{'charges' | translate}}</label>
                                     <select chosen="charges" name="charge" id="charges" ng-model="formData.selectedToId" class="form-control input-sm" data-ng-options="charge.id as charge.name for charge in charges">
                                         <option class="displaynone" value="">--{{'label.selectcharge' | translate}}--</option>
                                     </select>
                                 </div>
+                                </div>
                             </div>
 
                             <div ng-show="selectedMappingType == 4">
-                                <legend>{{'label.heading.roletoloanproducts' | translate}}</legend>
-                                <label class="control-label col-md-1">{{'label.input.roles' | translate}}</label>
-                                <div class="col-md-4">
+                                <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{'label.heading.roletoloanproducts' | translate}}</div>
+                                <div class="ca-field-row">
+                                    <div class="ca-field-half"><label class="control-label">{{'label.input.roles' | translate}}</label>
                                     <select chosen="roles" name="role" id="roleId" ng-model="formData.selectedFromId" class="form-control input-sm" data-ng-options="role.id as role.name for role in roles">
                                         <option class="displaynone" value="">--{{'label.input.selectroles' | translate}}--</option>
                                     </select>
                                 </div>
-
-                                <label class="control-label col-md-1">{{'loanproducts' | translate}}</label>
-                                <div class="col-md-4">
+                                    <div class="ca-field-half"><label class="control-label">{{'loanproducts' | translate}}</label>
                                     <select chosen="products" name="product" id="productsId" ng-model="formData.selectedToId" class="form-control input-sm" data-ng-options="product.id as product.name for product in products">
                                         <option class="displaynone" value="">--{{'label.menu.selectloanproducts' | translate}}--</option>
                                     </select>
                                 </div>
+                                </div>
                             </div>
 
                             <div ng-show="selectedMappingType == 5">
-                                <legend>{{'label.heading.roletosavingsproducts' | translate}}</legend>
-                                <label class="control-label col-md-1">{{'label.input.roles' | translate}}</label>
-                                <div class="col-md-4">
+                                <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{'label.heading.roletosavingsproducts' | translate}}</div>
+                                <div class="ca-field-row">
+                                    <div class="ca-field-half"><label class="control-label">{{'label.input.roles' | translate}}</label>
                                     <select chosen="roles" name="role" id="rolesId" ng-model="formData.selectedFromId" class="form-control input-sm" data-ng-options="role.id as role.name for role in roles">
                                         <option class="displaynone" value="">--{{'label.input.selectroles' | translate}}--</option>
                                     </select>
                                 </div>
-
-                                <label class="control-label col-md-1">{{'savingproducts' | translate}}</label>
-                                <div class="col-md-4">
+                                    <div class="ca-field-half"><label class="control-label">{{'savingproducts' | translate}}</label>
                                     <select chosen="savingsproducts" name="savingsproduct" id="savingproduct" ng-model="formData.selectedToId" class="form-control input-sm" data-ng-options="savingsproduct.id as savingsproduct.name for savingsproduct in savingsproducts">
                                         <option class="displaynone" value="">--{{'label.selectsavingproduct' | translate}}--</option>
                                     </select>
                                 </div>
+                                </div>
                             </div>
-                            <button class="btn btn-primary col-md-1" ng-click="showFilteredData()"><i class="fa fa-filter "></i>&nbsp;&nbsp;{{'label.button.filter' | translate}}</button>
+                            <div class="ca-form-actions"><button class="btn btn-primary" ng-click="showFilteredData()"><i class="fa fa-filter "></i>&nbsp;&nbsp;{{'label.button.filter' | translate}}</button></div>
 
                         </div>
 
@@ -251,49 +248,49 @@
 
                             <div ng-show="relId > 0">
                                 <br>
-                                <legend>{{'label.heading.addnewmap'| translate}}</legend>
+                                <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{'label.heading.addnewmap'| translate}}</div>
                                 <form name="entitymappings">
                                     <fieldset>
-                                        <div class="form-group ">
+                                        <div class="clearfix">
 
                                             <div ng-show="relId == 1">
                                                 <div class="form-group">
-                                                    <label class="control-label col-md-2">{{'label.office' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.office' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="offices" name="office" id="office" ng-model="addFormData.fromId" class="form-control" data-ng-options="office.id as office.name for office in offices">
                                                             <option class="displaynone" value="">--{{'label.menu.selectoffice' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'loanproducts' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'loanproducts' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="products" name="product" id="productId" ng-model="addFormData.toId" class="form-control" data-ng-options="product.id as product.name for product in products">
                                                             <option class="displaynone" value="">--{{'label.menu.selectloanproducts' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
                                             </div>
 
                                             <div ng-show="relId == 2">
 
                                                 <div class="form-group">
-                                                    <label class="control-label col-md-2">{{'label.office' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.office' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="offices" name="office" id="offices" ng-model="addFormData.fromId" class="form-control" data-ng-options="office.id as office.name for office in offices">
                                                             <option class="displaynone" value="">--{{'label.menu.selectoffice' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'savingproducts' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'savingproducts' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="savingsproducts" name="savingsproduct" id="savingsproduct" ng-model="addFormData.toId" class="form-control" data-ng-options="savingsproduct.id as savingsproduct.name for savingsproduct in savingsproducts">
                                                             <option class="displaynone" value="">--{{'label.selectsavingproduct' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                             </div>
@@ -301,41 +298,41 @@
                                             <div ng-show="relId == 3">
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'label.office' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.office' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="offices" name="office" id="offic" ng-model="addFormData.fromId" class="form-control" data-ng-options="office.id as office.name for office in offices">
                                                             <option class="displaynone" value="">--{{'label.menu.selectoffice' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'charges' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'charges' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="charges" name="charge" id="charges" ng-model="addFormData.toId" class="form-control" data-ng-options="charge.id as charge.name for charge in charges">
                                                             <option class="displaynone" value="">--{{'label.selectcharge' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
                                             </div>
 
                                             <div ng-show="relId == 4">
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'label.input.roles' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.input.roles' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="roles" name="role" id="roleId" ng-model="addFormData.fromId" class="form-control" data-ng-options="role.id as role.name for role in roles">
                                                             <option class="displaynone" value="">--{{'label.input.selectroles' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'loanproducts' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'loanproducts' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="products" name="product" id="productsId" ng-model="addFormData.toId" class="form-control" data-ng-options="product.id as product.name for product in products">
                                                             <option class="displaynone" value="">--{{'label.menu.selectloanproducts' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                             </div>
@@ -343,12 +340,12 @@
                                             <div ng-show="relId == 5">
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'label.input.roles' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.input.roles' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="roles" name="role" id="rolesId" ng-model="addFormData.fromId" class="form-control" data-ng-options="role.id as role.name for role in roles">
                                                             <option class="displaynone" value="">--{{'label.input.selectroles' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                                 <div class="form-group ">
@@ -357,27 +354,27 @@
                                                         <select chosen="savingsproducts" name="savingsproduct" id="savingproduct" ng-model="addFormData.toId" class="form-control" data-ng-options="savingsproduct.id as savingsproduct.name for savingsproduct in savingsproducts">
                                                             <option class="displaynone" value="">--{{'label.selectsavingproduct' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
                                             </div>
 
                                             <div class="form-group ">
-                                                <label class="control-label col-md-2">{{'label.input.startdate' | translate}}</label>
-                                                <div class="col-md-3">
+                                                <label class="control-label col-sm-2">{{'label.input.startdate' | translate}}</label>
+                                                <div class="col-sm-3">
                                                     <input id="startDate" type="text" name="startDate" datepicker-pop="dd MMMM yyyy"
                                                            ng-model="addFormData.startDate" is-open="opened1" max="restrictDate"  class="form-control"/>
-                                                </div><br><br>
+                                                </div>
                                             </div>
 
                                             <div class="form-group ">
-                                                <label class="control-label col-md-2">{{'label.input.enddate' | translate}}</label>
-                                                <div class="col-md-3">
+                                                <label class="control-label col-sm-2">{{'label.input.enddate' | translate}}</label>
+                                                <div class="col-sm-3">
                                                     <input id="endDate" type="text" name="endDate" datepicker-pop="dd MMMM yyyy"
                                                            ng-model="addFormData.endDate"  max="restrictDate"  class="form-control"/>
-                                                </div><br><br>
+                                                </div>
                                             </div>
 
-                                            <div class="col-md-offset-5">
+                                            <div class="ca-form-actions">
                                                 <a id="cancel" ng-click="cancelOperation()" class="btn btn-default">{{'label.button.cancel' | translate}}</a>
                                                 <button ng-click="submit(relId)" class="btn btn-primary" has-permission='CREATE_ENTITYMAPPING'>{{'label.button.save' | translate}}</button>
                                             </div>
@@ -396,49 +393,49 @@
                             <div ng-show="relId > 0">
                                 <br>
                                 <form name="entitymappings">
-                                    <legend>{{'label.heading.editmap'| translate}}</legend>
+                                    <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{'label.heading.editmap'| translate}}</div>
                                     <fieldset>
-                                        <div class="form-group ">
+                                        <div class="clearfix">
 
                                             <div ng-show="relId == 1">
 
                                                 <div class="form-group">
-                                                    <label class="control-label col-md-2">{{'label.office' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.office' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="offices" name="office" id="office" ng-model="editFormData.fromId" class="form-control" data-ng-options="office.id as office.name for office in offices">
                                                             <option class="displaynone" value="">--{{'label.menu.selectoffice' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'loanproducts' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'loanproducts' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="products" name="product" id="productId" ng-model="editFormData.toId" class="form-control" data-ng-options="product.id as product.name for product in products">
                                                             <option class="displaynone" value="">--{{'label.menu.selectloanproducts' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
                                             </div>
 
                                             <div ng-show="relId == 2">
 
                                                 <div class="form-group">
-                                                    <label class="control-label col-md-2">{{'label.office' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.office' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="offices" name="office" id="offices" ng-model="editFormData.fromId" class="form-control" data-ng-options="office.id as office.name for office in offices">
                                                             <option class="displaynone" value="">--{{'label.menu.selectoffice' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'savingproducts' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'savingproducts' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="savingsproducts" name="savingsproduct" id="savingsproduct" ng-model="editFormData.toId" class="form-control" data-ng-options="savingsproduct.id as savingsproduct.name for savingsproduct in savingsproducts">
                                                             <option class="displaynone" value="">--{{'label.selectsavingproduct' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                             </div>
@@ -446,41 +443,41 @@
                                             <div ng-show="relId == 3">
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'label.office' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.office' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="offices" name="office" id="offic" ng-model="editFormData.fromId" class="form-control" data-ng-options="office.id as office.name for office in offices">
                                                             <option class="displaynone" value="">--{{'label.menu.selectoffice' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'charges' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'charges' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="charges" name="charge" id="charges" ng-model="editFormData.toId" class="form-control" data-ng-options="charge.id as charge.name for charge in charges">
                                                             <option class="displaynone" value="">--{{'label.selectcharge' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
                                             </div>
 
                                             <div ng-show="relId == 4">
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'label.input.roles' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.input.roles' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="roles" name="role" id="roleId" ng-model="editFormData.fromId" class="form-control" data-ng-options="role.id as role.name for role in roles">
                                                             <option class="displaynone" value="">--{{'label.input.selectroles' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'loanproducts' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'loanproducts' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="products" name="product" id="productsId" ng-model="editFormData.toId" class="form-control" data-ng-options="product.id as product.name for product in products">
                                                             <option class="displaynone" value="">--{{'label.menu.selectloanproducts' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                             </div>
@@ -488,41 +485,41 @@
                                             <div ng-show="relId == 5">
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'label.input.roles' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'label.input.roles' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="roles" name="role" id="rolesId" ng-model="editFormData.fromId" class="form-control" data-ng-options="role.id as role.name for role in roles">
                                                             <option class="displaynone" value="">--{{'label.input.selectroles' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
 
                                                 <div class="form-group ">
-                                                    <label class="control-label col-md-2">{{'savingproducts' | translate}}</label>
+                                                    <label class="control-label col-sm-2">{{'savingproducts' | translate}}</label>
                                                     <div class="col-sm-3">
                                                         <select chosen="savingsproducts" name="savingsproduct" id="savingproduct" ng-model="editFormData.toId" class="form-control" data-ng-options="savingsproduct.id as savingsproduct.name for savingsproduct in savingsproducts">
                                                             <option class="displaynone" value="">--{{'label.selectsavingproduct' | translate}}--</option>
                                                         </select>
-                                                    </div><br><br>
+                                                    </div>
                                                 </div>
                                             </div>
 
                                             <div class="form-group ">
-                                                <label class="control-label col-md-2">{{'label.input.startdate' | translate}}</label>
+                                                <label class="control-label col-sm-2">{{'label.input.startdate' | translate}}</label>
                                                 <div class="col-sm-3">
                                                     <input id="startDate" type="text" name="startDate" datepicker-pop="dd MMMM yyyy"
                                                            ng-model="editFormData.startDate" is-open="opened1" max="restrictDate"  class="form-control"/>
-                                                </div><br><br>
+                                                </div>
                                             </div>
 
                                             <div class="form-group ">
-                                                <label class="control-label col-md-2">{{'label.input.enddate' | translate}}</label>
+                                                <label class="control-label col-sm-2">{{'label.input.enddate' | translate}}</label>
                                                 <div class="col-sm-3">
                                                     <input id="endDate" type="text" name="endDate" datepicker-pop="dd MMMM yyyy"
                                                            ng-model="editFormData.endDate"  max="restrictDate"  class="form-control"/>
-                                                </div><br><br>
+                                                </div>
                                             </div>
 
-                                            <div class="col-md-offset-5">
+                                            <div class="ca-form-actions">
                                                 <a id="cancel" ng-click="cancelOperation()" class="btn btn-default">{{'label.button.cancel' | translate}}</a>
                                                 <button ng-click="submitEdit(mapIdToEdit)" class="btn btn-primary" has-permission='CREATE_ENTITYMAPPING'>{{'label.button.save' | translate}}</button>
                                             </div>

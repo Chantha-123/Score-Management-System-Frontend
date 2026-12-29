@@ -1,13 +1,15 @@
 <div class="content-container" ng-controller="EditUserController">
-        <ul class="breadcrumb">
-            <li><a href="#/users">{{'label.anchor.users' | translate}}</a></li>
-            <li><a href="#/viewuser/{{userId}}">{{formData.firstname}}{{formData.lastname}}</a></li>
-            <li class="active">{{'label.anchor.edituser' | translate}}</li>
-        </ul>
-    <form name="edituserform" novalidate="" class="card form-horizontal well" rc-submit="submit()">
+        <div class="ca-page-hero">
+            <h2 class="ca-page-title">{{'label.anchor.edituser' | translate}}</h2>
+            <div>
+                <span class="ca-hero-chip"><i class="fa-solid fa-user" aria-hidden="true"></i> <a href="#/users">{{'label.anchor.users' | translate}}</a></span>
+                <span class="ca-hero-chip"><i class="fa-solid fa-user" aria-hidden="true"></i> <a href="#/viewuser/{{userId}}">{{formData.firstname}}{{formData.lastname}}</a></span>
+            </div>
+        </div>
+    <form name="edituserform" novalidate="" class="ca-card form-horizontal" rc-submit="submit()">
         <api-validate></api-validate>
         <fieldset>
-            <legend>{{'label.heading.edituser' | translate}}</legend>
+            <div class="ca-section-heading"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> {{'label.heading.edituser' | translate}}</div>
 
             <div class="form-group">
                 <label class="control-label col-sm-2" for="username">{{'label.input.username' | translate}}<span
@@ -120,7 +122,7 @@
                 </div>
             </div>
 
-            <div class="col-md-offset-3">
+            <div class="ca-form-actions">
                 <a id="cancel" href="#/viewuser/{{userId}}">
                     <button type="reset" class="btn btn-default">{{'label.button.cancel' | translate}}</button>
                 </a>

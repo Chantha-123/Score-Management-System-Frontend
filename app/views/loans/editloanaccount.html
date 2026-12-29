@@ -1,8 +1,9 @@
-<div class="content-container ui-v2 nl-page" ng-controller="EditLoanAccAppController">
+<div class="content-container ui-v2 nl-page cs-page cc-page fm-page ff-page" ng-controller="EditLoanAccAppController">
 
 	<!-- Page header -->
 	<div class="ui-page-head">
 		<div class="ui-page-head-main">
+			<span class="ui-head-tile"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></span>
 			<div class="ui-crumb">
 				<a href="#/groups" ng-show="groupName">{{'label.anchor.groups' | translate}}</a>
 				<span class="ui-crumb-sep" ng-show="groupName">/</span>
@@ -135,7 +136,7 @@
                         <!-- Savings Linkage -->
                         <div class="ui-section" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.linkAccountId == true && response.uiDisplayConfigurations.loanAccount.isHiddenField.createStandingInstruction == true">
                             <div class="ui-section-head" ng-show="loanaccountinfo">
-                                <h4 class="ui-section-title">{{ 'label.heading.savingsLinkage' | translate }}</h4>
+                                <h4 class="ui-section-title"><i class="fa-solid fa-piggy-bank" aria-hidden="true"></i> {{ 'label.heading.savingsLinkage' | translate }}</h4>
                             </div>
                             <div class="ui-grid" ng-show="loanaccountinfo" ng-hide="previewRepayment">
                                 <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.linkAccountId == true">
@@ -160,7 +161,7 @@
                         <!-- Terms -->
                         <div class="ui-section">
                             <div class="ui-section-head">
-                                <h4 class="ui-section-title">{{ 'label.heading.terms' | translate }}</h4>
+                                <h4 class="ui-section-title"><i class="fa-solid fa-file-contract" aria-hidden="true"></i> {{ 'label.heading.terms' | translate }}</h4>
                             </div>
                             <div class="ui-grid ui-grid-3">
                                 <div class="ui-field">
@@ -232,7 +233,7 @@
                         <!-- Tranche Details -->
                         <div class="ui-section" ng-show="multiDisburseLoan">
                             <div class="ui-section-head">
-                                <h4 class="ui-section-title">{{ 'label.heading.tranchedetails' | translate }}</h4>
+                                <h4 class="ui-section-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> {{ 'label.heading.tranchedetails' | translate }}</h4>
                             </div>
                             <div class="ui-grid">
                                 <div class="ui-field">
@@ -278,7 +279,7 @@
                         <!-- Rates Module -->
                         <div class="ui-section" ng-show="ratesEnabled">
                             <div class="ui-section-head">
-                                <h4 class="ui-section-title">{{ 'label.heading.rates' | translate }}</h4>
+                                <h4 class="ui-section-title"><i class="fa-solid fa-percent" aria-hidden="true"></i> {{ 'label.heading.rates' | translate }}</h4>
                             </div>
                             <div class="ui-grid">
                                 <div class="ui-field">
@@ -331,7 +332,7 @@
 
                                 <!-- Grace Periods -->
                                 <div class="ui-section-head">
-                                    <h4 class="ui-section-title">{{ 'label.input.grace' | translate }}</h4>
+                                    <h4 class="ui-section-title"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> {{ 'label.input.grace' | translate }}</h4>
                                 </div>
                                 <div class="ui-grid ui-grid-3">
                                     <div class="ui-field">
@@ -388,7 +389,7 @@
                         <!-- Interest -->
                         <div class="ui-section">
                             <div class="ui-section-head">
-                                <h4 class="ui-section-title">{{'label.heading.interest' | translate}}</h4>
+                                <h4 class="ui-section-title"><i class="fa-solid fa-percent" aria-hidden="true"></i> {{'label.heading.interest' | translate}}</h4>
                             </div>
 
                             <!-- Fixed rate -->
@@ -435,7 +436,7 @@
                         <!-- Amortization -->
                         <div class="ui-section">
                             <div class="ui-section-head">
-                                <h4 class="ui-section-title">{{'label.heading.amortization' | translate}}</h4>
+                                <h4 class="ui-section-title"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> {{'label.heading.amortization' | translate}}</h4>
                             </div>
                             <div class="ui-grid ui-grid-3">
                                 <div class="ui-field" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenField.amortizationType == true">
@@ -488,7 +489,7 @@
                         <!-- Interest Recalculation -->
                         <div class="ui-section" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.interestRecalculationSection == true">
                             <div class="ui-section-head">
-                                <h4 class="ui-section-title">
+                                <h4 class="ui-section-title"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
                                     {{ 'label.input.recalculateinterest' | translate }}
                                     <span class="ui-pill ui-pill--info">{{ loanaccountinfo.isInterestRecalculationEnabled | YesOrNo }}</span>
                                 </h4>
@@ -546,7 +547,7 @@
                         <!-- Charges -->
                         <div class="ui-section">
                             <div class="ui-section-head">
-                                <h4 class="ui-section-title">{{ 'label.heading.charges' | translate }}</h4>
+                                <h4 class="ui-section-title"><i class="fa-solid fa-coins" aria-hidden="true"></i> {{ 'label.heading.charges' | translate }}</h4>
                             </div>
                             <div class="ui-grid">
                                 <div class="ui-field">
@@ -616,7 +617,7 @@
                         <!-- Collaterals -->
                         <div class="ui-section" ng-hide="response.uiDisplayConfigurations.loanAccount.isHiddenSection.collateralSection == true">
                             <div class="ui-section-head">
-                                <h4 class="ui-section-title">{{ 'label.heading.collaterals' | translate }}</h4>
+                                <h4 class="ui-section-title"><i class="fa-solid fa-gem" aria-hidden="true"></i> {{ 'label.heading.collaterals' | translate }}</h4>
                             </div>
                             <div class="ui-grid ui-grid-3">
                                 <div class="ui-field">

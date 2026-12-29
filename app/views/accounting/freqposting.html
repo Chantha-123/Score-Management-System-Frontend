@@ -1,7 +1,8 @@
-<div class="content-container ui-v2 fp-page">
+<div class="content-container ui-v2 fp-page cs-page cc-page fm-page ff-page">
 
 	<div class="ui-page-head">
 		<div class="ui-page-head-main">
+			<span class="ui-head-tile"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
 			<nav class="ui-crumb" aria-label="Breadcrumb">
 				<a href="#/accounting">{{'label.anchor.accounting' | translate}}</a>
 				<span class="ui-crumb-sep" aria-hidden="true">/</span>
@@ -19,7 +20,7 @@
 				<!-- Rule selection ------------------------------------------------------------ -->
 				<div class="ui-section">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.transactiondetails' | translate}}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-receipt" aria-hidden="true"></i> {{'label.heading.transactiondetails' | translate}}</h4>
 					</div>
 					<div class="ui-grid">
 						<div class="ui-field">
@@ -59,7 +60,7 @@
 				<!-- Debit / credit lines -------------------------------------------------------- -->
 				<div class="ui-section">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{ 'label.input.affectedglentries' | translate }}<span class="ui-req" aria-hidden="true">*</span></h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-book" aria-hidden="true"></i> {{ 'label.input.affectedglentries' | translate }}<span class="ui-req" aria-hidden="true">*</span></h4>
 					</div>
 
 					<div class="ui-callout fp-template-note" role="note" data-ng-show="isTemplateRule()">
@@ -228,7 +229,7 @@
 				<!-- Payment details --------------------------------------------------------------- -->
 				<div class="ui-section">
 					<div class="fp-section-toggle">
-						<h4 class="ui-section-title">{{ 'label.heading.paymentdetails' | translate }}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> {{ 'label.heading.paymentdetails' | translate }}</h4>
 						<button type="button" id="clickToShow" class="btn btn-ghost btn-sm" ng-click="showPaymentDetails=!showPaymentDetails"
 								aria-controls="fpPaymentDetails" aria-expanded="{{showPaymentDetails ? 'true' : 'false'}}">
 							<i ng-show="showPaymentDetails" class="fa fa-chevron-up" aria-hidden="true"></i>

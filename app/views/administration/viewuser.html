@@ -1,8 +1,4 @@
-<div class="content-container" ng-controller="ViewUserController">
-    <ul class="breadcrumb">
-        <li><a href="#/users">{{'label.anchor.users' | translate}}</a></li>
-        <li class="active">{{user.firstname}}&nbsp;{{user.lastname}}</li>
-    </ul>
+<div class="content-container ui-v2 cs-page vc-page" ng-controller="ViewUserController">
     <script type="text/ng-template" id="password.html">
         <div class="modal-header silver">
             <h3 class="bolder">{{'label.heading.changepassword' | translate}}</h3>
@@ -40,65 +36,81 @@
             <api-validate></api-validate>
             <br>
             <button class="btn btn-default" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
-            <button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
+            <button class="btn btn-danger" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
         </div>
     </script>
-    <div class="card well">
-        <div class="pull-right">
-            <div class="form-group">
-                <a href="#/edituser/{{user.id}}" class="btn btn-primary" has-permission='UPDATE_USER'><i class="fa fa-edit "></i>
-                    {{'label.button.edit' | translate}}</a>
-                <button type="button" ng-click="deleteuser()" class="btn btn-danger" has-permission='DELETE_USER'>
-                    <i class="fa fa-trash-o"></i> {{'label.button.delete' | translate}}
-                </button>
-                <button type="button" class="btn btn-primary" data-ng-click="open()" has-permission='UPDATE_USER'><i class="fa fa-cog "></i>
-                    {{'label.button.changepassword' | translate}}
-                </button>
-            </div>
+
+    <!-- Page header -->
+    <nav class="ui-crumb">
+        <a href="#/users">{{'label.anchor.users' | translate}}</a>
+        <span class="ui-crumb-sep">/</span>
+        <span>{{user.firstname}}&nbsp;{{user.lastname}}</span>
+    </nav>
+    <div class="ui-page-head ui-page-head--tile">
+        <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span>
+            <h1 class="ui-title">{{user.firstname}}&nbsp;{{user.lastname}}</h1>
         </div>
-        <h3 class="bolder">{{user.firstname}}&nbsp;{{user.lastname}}</h3>
-        <div class="row">
-	        <div class="col-md-5">
-		        <table class="table table-bordered table-striped">
-		            <tr>
-		                <td>{{'label.heading.loginname' | translate}}:</td>
-		                <td>{{user.username}}</td>
-		            </tr>
-		            <tr>
-		                <td>{{'label.heading.firstname' | translate}}:</td>
-		                <td>{{user.firstname}}</td>
-		            </tr>
-		            <tr>
-		                <td>{{'label.heading.lastname' | translate}}:</td>
-		                <td>{{user.lastname}}</td>
-		            </tr>
-		            <tr>
-		                <td>{{'label.heading.email' | translate}}:</td>
-		                <td>{{user.email}}</td>
-		            </tr>
-		            <tr>
-		                <td>{{'label.heading.office' | translate}}:</td>
-		                <td>{{user.officeName}}</td>
-		            </tr>
-		            <tr data-ng-show="user.staff">
-		                <td>{{'label.heading.staff' | translate}}:</td>
-		                <td>{{user.staff.displayName}}</td>
-		            </tr>
-		            <tr>
-		                <td valign="top">{{'label.heading.roles' | translate}}:</td>
-		                <td>
-		                    <table>
-		                        <tr ng-repeat="role in user.selectedRoles">
-		                            <td>
-		                                <span>{{role.name}}</span>
-		                            </td>
-		                        </tr>
-		                    </table>
-		                </td>
-		            </tr>
-		        </table>
-			</div>
-		</div>
+        <div class="ui-head-actions">
+            <button type="button" class="btn btn-default" data-ng-click="open()" has-permission='UPDATE_USER'>
+                <i class="fa-solid fa-key" aria-hidden="true"></i> {{'label.button.changepassword' | translate}}
+            </button>
+            <button type="button" ng-click="deleteuser()" class="btn btn-danger-outline" has-permission='DELETE_USER'>
+                <i class="fa-solid fa-trash-can" aria-hidden="true"></i> {{'label.button.delete' | translate}}
+            </button>
+            <a href="#/edituser/{{user.id}}" class="btn btn-primary" has-permission='UPDATE_USER'>
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> {{'label.button.edit' | translate}}
+            </a>
+        </div>
+    </div>
+
+    <div class="ui-card vc-profile">
+        <div class="vc-info vc-info--wide">
+            <section class="vc-panel">
+                <h2 class="vc-panel-head"><i class="fa-solid fa-user" aria-hidden="true"></i> {{'label.heading.personalinfo' | translate}}</h2>
+                <div>
+                    <div class="vc-info-row">
+                        <span class="vc-info-icon"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i></span>
+                        <span class="vc-info-label">{{'label.heading.loginname' | translate}}</span>
+                        <span class="vc-info-value vc-keep-case">{{user.username}}</span>
+                    </div>
+                    <div class="vc-info-row">
+                        <span class="vc-info-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+                        <span class="vc-info-label">{{'label.heading.firstname' | translate}}</span>
+                        <span class="vc-info-value">{{user.firstname}}</span>
+                    </div>
+                    <div class="vc-info-row">
+                        <span class="vc-info-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+                        <span class="vc-info-label">{{'label.heading.lastname' | translate}}</span>
+                        <span class="vc-info-value">{{user.lastname}}</span>
+                    </div>
+                    <div class="vc-info-row">
+                        <span class="vc-info-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                        <span class="vc-info-label">{{'label.heading.email' | translate}}</span>
+                        <span class="vc-info-value vc-keep-case">{{user.email}}</span>
+                    </div>
+                </div>
+            </section>
+            <section class="vc-panel">
+                <h2 class="vc-panel-head"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> {{'label.heading.assignment' | translate}}</h2>
+                <div>
+                    <div class="vc-info-row">
+                        <span class="vc-info-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+                        <span class="vc-info-label">{{'label.heading.office' | translate}}</span>
+                        <span class="vc-info-value">{{user.officeName}}</span>
+                    </div>
+                    <div class="vc-info-row" data-ng-show="user.staff">
+                        <span class="vc-info-icon"><i class="fa-solid fa-id-badge" aria-hidden="true"></i></span>
+                        <span class="vc-info-label">{{'label.heading.staff' | translate}}</span>
+                        <span class="vc-info-value">{{user.staff.displayName}}</span>
+                    </div>
+                    <div class="vc-info-row">
+                        <span class="vc-info-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+                        <span class="vc-info-label">{{'label.heading.roles' | translate}}</span>
+                        <span class="vc-info-value vc-keep-case"><span class="ui-pill ui-pill--info vc-role" ng-repeat="role in user.selectedRoles">{{role.name}}</span></span>
+                    </div>
+                </div>
+            </section>
+        </div>
     </div>
 </div>
-          

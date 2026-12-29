@@ -1,24 +1,17 @@
 <div class="content-container" ng-controller="CreateShareAccountController">
-    <ul class="breadcrumb">
-        <li ng-show="groupName">
-            <a href="#/viewgroup/{{groupId}}">
-                <strong>'{{groupName}}'</strong>
-            </a>
-        </li>
-        <li ng-show="clientName">
-            <a href="#/viewclient/{{clientId}}">
-                <strong>'{{clientName}}'</strong>
-            </a>
-        </li>
-        <li class="active">{{'label.anchor.sharesapplication' | translate}}</li>
-    </ul>
-    <wizard current-step="step" on-finish="submit()" class="card well">
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{'label.anchor.sharesapplication' | translate}}</h2>
+        <div>
+            <span class="ca-hero-chip" ng-show="groupName"><i class="fa-solid fa-list" aria-hidden="true"></i> <a href="#/viewgroup/{{groupId}}"><strong>'{{groupName}}'</strong></a></span>
+            <span class="ca-hero-chip" ng-show="clientName"><i class="fa-solid fa-user" aria-hidden="true"></i> <a href="#/viewclient/{{clientId}}"><strong>'{{clientName}}'</strong></a></span>
+        </div>
+    </div>
+    <wizard current-step="step" on-finish="submit()" class="ca-card">
         <wz-step wz-title="{{'label.heading.details'| translate}}">
             <form name="Details" novalidate="" ng-submit="goNext(Details)" class="form-inline">
                 <fieldset>
                     <api-validate></api-validate>
                     <!--<h3>{{'label.heading.details' | translate}}</h3>-->
-                    <hr>
                     <table class="" style="border-spacing: 10px; border-collapse: separate">
                         <tr>
                             <td class="width14">
@@ -55,13 +48,12 @@
                             </td>
                         </tr>
                     </table>
-                    <hr>
-                    <button class="btn btn-default pull-left" wz-previous disabled ng-hide="disabled"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    <div class="ca-form-actions">
+                        <button class="btn btn-default pull-left" wz-previous disabled ng-hide="disabled"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit" ng-hide="disabled">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
+                        <button class="btn btn-default" ng-hide="!disabled" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
+                        <button class="btn btn-primary" type="submit" ng-hide="disabled">Next&nbsp;&nbsp;<i class="fa fa-arrow-right"></i>
                     </button>
-                    <div class="col-sm-offset-6">
-                    <button class="btn btn-warning" ng-hide="!disabled" ng-click="cancel()">{{'label.button.cancel' | translate}}</button>
                     </div>
                 </fieldset>
             </form>
@@ -71,7 +63,6 @@
                 <fieldset>
                     <api-validate></api-validate>
                     <!--<h3>{{ 'label.heading.terms' | translate }}</h3>-->
-                    <hr>
                     <div ng-show="data">
                         <table class="width100" style="border-spacing: 10px; border-collapse: separate">
                             <tr>
@@ -202,13 +193,14 @@
 
                         </table>
                     </div>
-                    <hr>
-                    <button class="btn btn-default pull-left" wz-previous>
+                    <div class="ca-form-actions">
+                        <button class="btn btn-default pull-left" wz-previous>
                         <i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;
+                        <button class="btn btn-primary" type="submit">Next&nbsp;&nbsp;
                         <i class="fa fa-arrow-right"></i>
                     </button>
+                    </div>
                 </fieldset>
             </form>
         </wz-step>
@@ -217,7 +209,6 @@
                 <fieldset>
                     <api-validate></api-validate>
                     <!--<h3>{{ 'label.heading.charges' | translate }}</h3>-->
-                    <hr>
                     <div class="form-group">
                         <div class="col-sm-3">
                             <select ng-model="chargeId" ng-options="charge.id as charge.name for charge in chargeOptions|filter:data.currency.code:strict"
@@ -259,14 +250,14 @@
                             </td>
                         </tr>
                     </table>
-                    <br>
-                    <hr>
-                    <button class="btn btn-default pull-left" wz-previous>
+                    <div class="ca-form-actions">
+                        <button class="btn btn-default pull-left" wz-previous>
                         <i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
                     </button>
-                    <button class="btn btn-default pull-right" type="submit">Next&nbsp;&nbsp;
+                        <button class="btn btn-primary" type="submit">Next&nbsp;&nbsp;
                         <i class="fa fa-arrow-right"></i>
                     </button>
+                    </div>
                 </fieldset>
             </form>
         </wz-step>
@@ -275,7 +266,6 @@
                 <fieldset>
                     <api-validate></api-validate>
                     <!--<h3>Review</h3>-->
-                    <hr>
                     <table width="100%">
                         <tr class="bottomborder">
                             <td colspan="7">
@@ -371,21 +361,15 @@
                         </tr>
                     </table>
 
-                    <br>
-                    <br>
-                    <div class="col-md-offset-6">
-                        <button id="cancel" ng-click="cancel()" class="btn btn-warning">{{ 'label.button.cancel' | translate }}
+                    <div class="ca-form-actions">
+                        <button class="btn btn-default pull-left" wz-previous>
+                        <i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
+                    </button>
+                        <button id="cancel" ng-click="cancel()" class="btn btn-default">{{ 'label.button.cancel' | translate }}
                         </button>
                         <button id="save" wz-next class="btn btn-primary" ng-show="data" has-permission='CREATE_SHAREACCOUNT' type="submit">{{ 'label.button.save' | translate }}
                         </button>
                     </div>
-                    <hr>
-                    <button class="btn btn-default pull-left" wz-previous>
-                        <i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Previous
-                    </button>
-                    <button class="btn btn-default pull-right" disabled>Next&nbsp;&nbsp;
-                        <i class="fa fa-arrow-right"></i>
-                    </button>
                 </fieldset>
             </form>
         </wz-step>

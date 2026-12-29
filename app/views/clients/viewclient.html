@@ -1,4 +1,4 @@
-<div class="content-container ui-v2 vc-page" ng-controller="ViewClientController">
+<div class="content-container ui-v2 cs-page vc-page" ng-controller="ViewClientController">
 
 	<script type="text/ng-template" id="deleteClient.html">
 		<div class="modal-header silver">
@@ -160,36 +160,38 @@
 	</script>
 
 	<!-- ══════════════════ PAGE HEADER ══════════════════ -->
-	<div class="ui-page-head">
+	<nav class="ui-crumb">
+		<a href="#/richdashboard" class="ui-crumb-home" title="{{'label.anchor.home' | translate}}" aria-label="{{'label.anchor.home' | translate}}"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+		<span class="ui-crumb-sep">/</span>
+		<a href="#/clients">{{'label.anchor.clients' | translate}}</a>
+		<span class="ui-crumb-sep">/</span>
+		<span>{{'label.heading.clientprofile' | translate}}</span>
+	</nav>
+	<div class="ui-page-head ui-page-head--tile">
 		<div class="ui-page-head-main">
-			<nav class="ui-crumb">
-				<a href="#/clients">{{'label.anchor.clients' | translate}}</a>
-				<span class="ui-crumb-sep">/</span>
-				<span>{{client.displayName}}</span>
-			</nav>
-			<h1 class="ui-title">
-				<span>{{client.displayName}}</span>
+			<span class="ui-head-tile"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+			<div class="vc-title-row">
+				<h1 class="ui-title">{{client.displayName}}</h1>
 				<span class="ui-pill"
 					ng-class="{
 						'ui-pill--success': client.status.code == 'clientStatusType.active',
 						'ui-pill--warning': client.status.code == 'clientStatusType.pending',
-						'ui-pill--muted':   client.status.code == 'clientStatusType.closed' || client.status.code == 'clientStatusType.withdraw',
-						'ui-pill--danger':  client.status.code == 'clientStatusType.rejected',
+						'ui-pill--muted':   client.status.code == 'clientStatusType.withdraw',
+						'ui-pill--danger':  client.status.code == 'clientStatusType.closed' || client.status.code == 'clientStatusType.rejected',
 						'ui-pill--info':    client.status.code == 'clientStatusType.transfer.in.progress' || client.status.code == 'clientStatusType.transfer.on.hold'
 					}">
 					<i class="fa fa-circle vc-dot" aria-hidden="true"></i>{{client.status.value}}
 				</span>
 				<span class="ui-pill ui-pill--muted" ng-if="client.subStatus.description">{{client.subStatus.description}}</span>
-			</h1>
+			</div>
 			<p class="ui-subtitle vc-meta">
-				<span><i class="fa fa-tag" aria-hidden="true"></i> {{'label.heading.clientno' | translate}}: <strong>{{client.accountNo}}</strong></span>
-				<span ng-show="client.externalId"><i class="fa fa-barcode" aria-hidden="true"></i> {{'label.input.externalid' | translate}}: <strong>{{client.externalId}}</strong></span>
-				<span ng-show="client.staffName"><i class="fa fa-user" aria-hidden="true"></i> {{'label.input.staff' | translate}}: <strong>{{client.staffName}}</strong></span>
-				<span ng-show="client.officeName"><i class="fa fa-building-o" aria-hidden="true"></i> {{client.officeName}}</span>
+				<span><i class="fa-solid fa-user" aria-hidden="true"></i> {{'label.heading.clientid.short' | translate}} : <strong>{{client.accountNo}}</strong></span>
+				<span ng-show="client.externalId"><i class="fa-solid fa-id-card" aria-hidden="true"></i> {{'label.heading.refcid' | translate}} : <strong>{{client.externalId}}</strong></span>
+				<span ng-show="client.officeName"><i class="fa-solid fa-building" aria-hidden="true"></i> <strong>{{client.officeName}}</strong></span>
 			</p>
 		</div>
 		<div class="ui-head-actions">
-			<!-- status-dependent actions (models/clientStatus.js); entries flagged inMore are listed under "More" -->
+			<!-- status-dependent actions (models/clientStatus.js); entries flagged inMore are not shown -->
 			<a href="{{button.href}}/{{client.id}}/{{button.subhref}}" class="btn" ng-class="button.btnClass"
 			   has-permission='{{button.taskPermissionName}}' ng-repeat="button in buttonsArray.singlebuttons" ng-if="!button.inMore">
 				<i class="{{button.icon}}"></i> {{button.name | translate}}
@@ -198,88 +200,23 @@
 			   data-ng-show="client.active" has-permission='CREATE_LOAN'>
 				<i class="fa fa-magic"></i> {{"label.button.onboarding.newloanwizard" | translate}}
 			</a>
-			<span uib-dropdown ng-show="buttonsArray.options" class="btn-group" on-toggle="toggled(open)">
-				<button type="button" uib-dropdown-toggle class="btn btn-default">
-					<i class="fa fa-ellipsis-h"></i> {{ 'label.button.more' | translate}} <span class="caret"></span>
-				</button>
-				<ul class="dropdown-menu dropdown-menu-right vc-more-menu" uib-dropdown-menu role="menu">
-					<li ng-repeat="button in buttonsArray.singlebuttons" ng-if="button.inMore"
-						ng-class="{'vc-menu-danger': button.btnClass == 'btn-danger-outline'}">
-						<a href="{{button.href}}/{{client.id}}/{{button.subhref}}" has-permission='{{button.taskPermissionName}}'>{{button.name | translate}}</a>
-					</li>
-					<li data-ng-show="updateDefaultSavings">
-						<a href="#/client/{{client.id}}/updatedefaultaccount" has-permission='UPDATESAVINGSACCOUNT_CLIENT'>{{"label.button.updatedefaultsavings" | translate}}</a>
-					</li>
-					<li data-ng-show="client.staffId">
-						<a data-ng-click="unassignStaffCenter()" has-permission='UNASSIGNSTAFF_CLIENT'>{{"label.button.unassignstaff" | translate}}</a>
-					</li>
-					<li ng-repeat="button in buttonsArray.options">
-						<a href="#/clientscreenreport/{{client.id}}"
-						   has-permission='{{button.taskPermissionName}}' ng-show="client.status.value!='Transfer on hold'">{{'label.'+ button.name | translate}}</a>
-					</li>
-					<li>
-						<a data-ng-click="uploadSig()" has-permission='CREATE_CLIENTIMAGE' ng-show="client.status.value!='Transfer on hold'">{{'label.button.uploadsig' | translate}}</a>
-					</li>
-					<li>
-						<a data-ng-click="deleteSig()" has-permission='DELETE_CLIENTIMAGE'>{{'label.button.deletesig' | translate}}</a>
-					</li>
-					<li data-ng-show="clientAccounts.savingsAccounts">
-						<a data-ng-click="viewstandinginstruction()" has-permission='CREATE_STANDINGINSTRUCTION'>{{'label.button.viewstandinginstruction' | translate}}</a>
-					</li>
-					<li data-ng-show="clientAccounts.savingsAccounts">
-						<a data-ng-click="createstandinginstruction()" has-permission='READ_STANDINGINSTRUCTION' ng-show="client.status.value!='Transfer on hold'">{{'label.button.createstandinginstruction' | translate}}</a>
-					</li>
-					<li data-ng-show="client.status.value=='Active'">
-						<a href="#/createshareaccount/{{client.id}}" has-permission='CREATE_SHAREACCOUNT'>{{'label.button.newshareaccount' | translate}}</a>
-					</li>
-					<li data-ng-show="client.status.value=='Active'">
-						<a href="#/createclientcollateral/{{client.id}}" has-permission='CREATE_CLIENT_COLLATERAL_PRODUCT'>{{'label.button.createcollateral' | translate}}</a>
-					</li>
-					<li data-ng-show="client.status.value=='Active'">
-						<a href="#/newclientfixeddepositaccount/{{client.id}}" has-permission='CREATE_FIXEDDEPOSITACCOUNT'>{{'label.newfixeddepositaccount' | translate}}</a>
-					</li>
-					<li data-ng-show="client.status.value=='Active'">
-						<a href="#/newclientrecurringdepositaccount/{{client.id}}" has-permission='CREATE_RECURRINGDEPOSITACCOUNT'>{{'label.newrecurringdepositaccount' | translate}}</a>
-					</li>
-					<li>
-						<a ng-href="#{{pathToChargeOverview()}}" has-permission='READ_CLIENTCHARGE'>{{'label.button.chargesoverview' | translate}}</a>
-					</li>
-					<li>
-						<a href="#/clients/survey/{{client.id}}">{{'label.survey' | translate}}</a>
-					</li>
-					<li>
-						<a href="#/selfservice/createuser/{{client.id}}">{{'label.createselfserviceuser' | translate}}</a>
-					</li>
-					<li class="divider" role="separator" ng-show="client.status.value=='Pending'"></li>
-					<li class="vc-menu-danger">
-						<a data-ng-click="deleteClient()"
-						   data-ng-show="client.status.value=='Pending'" has-permission='DELETE_CLIENT'>
-							<i class="fa fa-trash-o"></i> {{"label.button.delete" | translate}}
-						</a>
-					</li>
-				</ul>
-			</span>
+			<button type="button" class="btn btn-danger-outline" data-ng-click="deleteClient()"
+				data-ng-show="client.status.value=='Pending'" has-permission='DELETE_CLIENT'>
+				<i class="fa fa-trash-o"></i> {{"label.button.delete" | translate}}
+			</button>
 		</div>
 	</div>
 
 	<!-- ══════════════════ KPI TILES ══════════════════ -->
+	<!-- Savings figures and the loan cycle are listed under Performance History in the profile card -->
 	<div class="ui-kpis">
-		<div class="ui-kpi">
-			<div class="ui-kpi-label">{{'label.numofactiveloans' | translate}}</div>
+		<div class="ui-kpi vc-kpi">
+			<div class="vc-kpi-head"><i class="fa-solid fa-coins" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.input.activeloans' | translate}}</span></div>
 			<div class="ui-kpi-value">{{client.ClientSummary.activeLoans || 0}}</div>
-			<div class="ui-kpi-note">{{'label.heading.numofloancycle' | translate}} #{{client.ClientSummary.loanCycle || 0}}</div>
 		</div>
-		<div class="ui-kpi">
-			<div class="ui-kpi-label">{{'label.lastloanamount' | translate}}</div>
-			<div class="ui-kpi-value">{{client.ClientSummary.lastLoanAmount | number}}</div>
-		</div>
-		<div class="ui-kpi">
-			<div class="ui-kpi-label">{{'label.numofactivesavings' | translate}}</div>
-			<div class="ui-kpi-value">{{client.ClientSummary.activeSavings || 0}}</div>
-		</div>
-		<div class="ui-kpi" ng-repeat="t in totalAllSavingsAccountsBalanceBasedOnCurrency">
-			<div class="ui-kpi-label">{{'label.totalsavings' | translate}} ({{t.code}})</div>
-			<div class="ui-kpi-value">{{t.totalSavings | number}}</div>
+		<div class="ui-kpi vc-kpi">
+			<div class="vc-kpi-head"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> <span class="ui-kpi-label">{{'label.lastloanamount' | translate}}</span></div>
+			<div class="ui-kpi-value">{{(client.ClientSummary.lastLoanAmount | number) || '–'}}</div>
 		</div>
 	</div>
 
@@ -858,95 +795,138 @@
 				<!-- ── SIDE COLUMN: Profile Card ── -->
 				<div class="vc-side">
 					<div class="ui-card vc-profile">
+						<!-- Photo, name, status, signature -->
 						<div class="vc-profile-top">
-							<div class="vc-avatar-wrap">
-								<img ng-hide="client.imagePresent" ng-src="./images/client-image-placeholder.png" alt="Avatar">
-								<img class="vc-zoom" ng-show="client.imagePresent" ng-src="{{image}}" alt="Avatar" data-ng-click="showPicture()" title="{{'label.zoom' | translate}}">
+							<div class="vc-photo">
+								<div class="vc-avatar-wrap">
+									<img ng-hide="client.imagePresent" ng-src="./images/client-image-placeholder.png" alt="Avatar">
+									<img class="vc-zoom" ng-show="client.imagePresent" ng-src="{{image}}" alt="Avatar" data-ng-click="showPicture()" title="{{'label.zoom' | translate}}">
+								</div>
+								<div class="vc-photo-btns">
+									<button type="button" class="btn btn-default btn-xs" data-ng-click="uploadPic()" has-permission='CREATE_CLIENTIMAGE' uib-tooltip="{{'label.button.uploadpic' | translate}}"><i class="fa fa-upload"></i></button>
+									<button type="button" class="btn btn-default btn-xs" data-ng-click="capturePic()" has-permission='CREATE_CLIENTIMAGE' uib-tooltip="{{'label.button.capturepic' | translate}}"><i class="fa fa-camera"></i></button>
+									<button type="button" class="btn btn-danger-outline btn-xs" ng-show="client.imagePresent" data-ng-click="deletePic()" has-permission='DELETE_CLIENTIMAGE' uib-tooltip="{{'label.button.deletepic' | translate}}"><i class="fa fa-trash-o"></i></button>
+								</div>
 							</div>
-							<div class="vc-photo-btns">
-								<button type="button" class="btn btn-default btn-xs" data-ng-click="uploadPic()" has-permission='CREATE_CLIENTIMAGE' uib-tooltip="{{'label.button.uploadpic' | translate}}"><i class="fa fa-upload"></i></button>
-								<button type="button" class="btn btn-default btn-xs" data-ng-click="capturePic()" has-permission='CREATE_CLIENTIMAGE' uib-tooltip="{{'label.button.capturepic' | translate}}"><i class="fa fa-camera"></i></button>
-								<button type="button" class="btn btn-danger-outline btn-xs" ng-show="client.imagePresent" data-ng-click="deletePic()" has-permission='DELETE_CLIENTIMAGE' uib-tooltip="{{'label.button.deletepic' | translate}}"><i class="fa fa-trash-o"></i></button>
-							</div>
-							<div>
-								<a ng-show="signature_url"  class="btn btn-ghost btn-sm" data-ng-click="showSignature()"><i class="fa fa-pencil"></i> {{'label.showClientSignature' | translate}}</a>
-								<a ng-hide="signature_url"  class="btn btn-ghost btn-sm" data-ng-click="showWithoutSignature()"><i class="fa fa-pencil"></i> {{'label.showClientSignature' | translate}}</a>
+							<div class="vc-ident">
+								<h2 class="vc-ident-name">{{client.displayName}}</h2>
+								<span class="ui-pill"
+									ng-class="{
+										'ui-pill--success': client.status.code == 'clientStatusType.active',
+										'ui-pill--warning': client.status.code == 'clientStatusType.pending',
+										'ui-pill--muted':   client.status.code == 'clientStatusType.withdraw',
+										'ui-pill--danger':  client.status.code == 'clientStatusType.closed' || client.status.code == 'clientStatusType.rejected',
+										'ui-pill--info':    client.status.code == 'clientStatusType.transfer.in.progress' || client.status.code == 'clientStatusType.transfer.on.hold'
+									}">
+									<i class="fa fa-circle vc-dot" aria-hidden="true"></i>{{client.status.value}}
+								</span>
+								<p class="vc-ident-meta">
+									<span><i class="fa-solid fa-user" aria-hidden="true"></i> {{'label.heading.clientid.short' | translate}} : {{client.accountNo}}</span>
+									<span ng-show="client.officeName"><i class="fa-solid fa-building" aria-hidden="true"></i> {{client.officeName}}</span>
+								</p>
+								<a ng-show="signature_url" class="btn btn-default vc-sign-btn" data-ng-click="showSignature()"><i class="fa fa-pencil"></i> {{'label.showClientSignature' | translate}}</a>
+								<a ng-hide="signature_url" class="btn btn-default vc-sign-btn" data-ng-click="showWithoutSignature()"><i class="fa fa-pencil"></i> {{'label.showClientSignature' | translate}}</a>
 							</div>
 						</div>
+
+						<!-- Read-only values. Group, staff-member and savings rows appear only when they apply. -->
 						<div class="vc-info">
-							<div class="vc-info-row">
-								<div class="vc-info-label">{{ 'label.input.activationdate' | translate }}</div>
-								<div class="vc-info-value">
-									<span>{{client.timeline.activatedOnDate | DateFormat}}</span>
-									<span data-ng-hide="client.timeline.activatedOnDate">{{ 'label.notactivated' | translate }}</span>
+							<section class="vc-panel">
+								<h3 class="vc-panel-head"><i class="fa-solid fa-id-card" aria-hidden="true"></i> {{'label.heading.clientinformation' | translate}}</h3>
+								<div class="vc-info-row">
+									<span class="vc-info-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.activationdate' | translate}}</div>
+									<div class="vc-info-value"><span>{{client.timeline.activatedOnDate | DateFormat}}</span><span data-ng-hide="client.timeline.activatedOnDate">{{'label.notactivated' | translate}}</span></div>
 								</div>
-							</div>
-							<div class="vc-info-row">
-								<div class="vc-info-label">{{ 'label.heading.memberof' | translate }}</div>
-								<div class="vc-info-value">
-									<span data-ng-hide="client.groups">{{ 'label.unassigned' | translate }}</span>
-									<span ng-repeat="group in client.groups"><a href="#/viewgroup/{{group.id}}">{{group.name}}</a><span ng-show="!$last"> | </span></span>
+								<div class="vc-info-row" data-ng-show="client.status.value=='Closed'">
+									<span class="vc-info-icon"><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.heading.closedate' | translate}}</div>
+									<div class="vc-info-value">{{client.timeline.closedOnDate | DateFormat}}</div>
 								</div>
-							</div>
-							<div class="vc-info-row">
-								<div class="vc-info-label">{{ 'label.input.isStaff' | translate }}</div>
-								<div class="vc-info-value">{{client.isStaff}}</div>
-							</div>
-							<div class="vc-info-row" data-ng-show="client.firstnameKh || client.lastnameKh">
-								<div class="vc-info-label">{{ 'label.input.namekh' | translate }}</div>
-								<div class="vc-info-value" lang="km">{{client.lastnameKh}} {{client.firstnameKh}}</div>
-							</div>
-							<div class="vc-info-row" data-ng-show="client.mobileNo">
-								<div class="vc-info-label">{{ 'label.input.mobilenumber' | translate }}</div>
-								<div class="vc-info-value">{{client.mobileNo}}</div>
-							</div>
-							<div class="vc-info-row" data-ng-show="client.gender.name">
-								<div class="vc-info-label">{{ 'label.input.gender' | translate }}</div>
-								<div class="vc-info-value">{{client.gender.name}}</div>
-							</div>
-							<div class="vc-info-row" data-ng-show="client.education.name">
-								<div class="vc-info-label">{{ 'label.input.education' | translate }}</div>
-								<div class="vc-info-value">{{client.education | codeValueLabel}}</div>
-							</div>
-							<div class="vc-info-row" data-ng-show="client.maritalStatus.name">
-								<div class="vc-info-label">{{ 'label.input.maritalstatus' | translate }}</div>
-								<div class="vc-info-value">{{client.maritalStatus | codeValueLabel}}</div>
-							</div>
-							<div class="vc-info-row" data-ng-show="client.dateOfBirth">
-								<div class="vc-info-label">{{ 'label.input.dateofbirth' | translate }}</div>
-								<div class="vc-info-value">{{client.dateOfBirth | DateFormat}}</div>
-							</div>
-							<div class="vc-info-row" data-ng-show="client.dateOfBirth">
-								<div class="vc-info-label">{{ 'label.input.age' | translate }}</div>
-								<div class="vc-info-value">{{client.dateOfBirth | ageFromDob}}</div>
-							</div>
-							<div class="vc-info-row" data-ng-show="client.status.value=='Closed'">
-								<div class="vc-info-label">{{ 'label.heading.closedate' | translate }}</div>
-								<div class="vc-info-value">{{client.timeline.closedOnDate | DateFormat}}</div>
-							</div>
-
-							<div class="vc-info-head">{{ 'label.heading.performancehistory' | translate }}</div>
-
-							<div class="vc-info-row">
-								<div class="vc-info-label">{{ 'label.heading.numofloancycle' | translate }}</div>
-								<div class="vc-info-value num">{{client.ClientSummary.loanCycle}}</div>
-							</div>
-							<div class="vc-info-row">
-								<div class="vc-info-label">{{ 'label.lastloanamount' | translate }}</div>
-								<div class="vc-info-value num">{{client.ClientSummary.lastLoanAmount|number}}</div>
-							</div>
-							<div class="vc-info-row">
-								<div class="vc-info-label">{{ 'label.numofactiveloans' | translate }}</div>
-								<div class="vc-info-value num">{{client.ClientSummary.activeLoans}}</div>
-							</div>
-							<div class="vc-info-row" ng-repeat="t in totalAllSavingsAccountsBalanceBasedOnCurrency">
-								<div class="vc-info-label">{{ 'label.totalsavings' | translate }} ({{t.code}})</div>
-								<div class="vc-info-value num">{{t.totalSavings|number}}</div>
-							</div>
-							<div class="vc-info-row">
-								<div class="vc-info-label">{{ 'label.numofactivesavings' | translate }}</div>
-								<div class="vc-info-value num">{{client.ClientSummary.activeSavings}}</div>
-							</div>
+								<div class="vc-info-row">
+									<span class="vc-info-icon"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.staff' | translate}}</div>
+									<div class="vc-info-value">{{client.staffName || '–'}}</div>
+								</div>
+								<div class="vc-info-row">
+									<span class="vc-info-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.fullnameen.short' | translate}}</div>
+									<div class="vc-info-value">{{client.displayName}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.firstnameKh || client.lastnameKh">
+									<span class="vc-info-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.fullnamekh.short' | translate}}</div>
+									<div class="vc-info-value" lang="km">{{client.lastnameKh}} {{client.firstnameKh}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.mobileNo">
+									<span class="vc-info-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.mobilenumber' | translate}}</div>
+									<div class="vc-info-value">{{client.mobileNo}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.gender.name">
+									<span class="vc-info-icon"><i class="fa-solid fa-venus-mars" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.gender' | translate}}</div>
+									<div class="vc-info-value">{{client.gender.name}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.education.name">
+									<span class="vc-info-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.education' | translate}}</div>
+									<div class="vc-info-value">{{client.education | codeValueLabel}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.maritalStatus.name">
+									<span class="vc-info-icon"><i class="fa-solid fa-ring" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.maritalstatus' | translate}}</div>
+									<div class="vc-info-value">{{client.maritalStatus | codeValueLabel}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.dateOfBirth">
+									<span class="vc-info-icon"><i class="fa-solid fa-cake-candles" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.dateofbirth' | translate}}</div>
+									<div class="vc-info-value">{{client.dateOfBirth | DateFormat}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.dateOfBirth">
+									<span class="vc-info-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.age' | translate}}</div>
+									<div class="vc-info-value">{{client.dateOfBirth | ageFromDob}} {{'label.heading.ageyears' | translate}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.isStaff">
+									<span class="vc-info-icon"><i class="fa-solid fa-user-check" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.isStaff' | translate}}</div>
+									<div class="vc-info-value">{{'label.input.true' | translate}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.groups.length">
+									<span class="vc-info-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.heading.memberof' | translate}}</div>
+									<div class="vc-info-value"><span ng-repeat="group in client.groups"><a href="#/viewgroup/{{group.id}}">{{group.name}}</a><span ng-show="!$last"> | </span></span></div>
+								</div>
+							</section>
+							<section class="vc-panel">
+								<h3 class="vc-panel-head"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> {{'label.heading.performancehistory' | translate}}</h3>
+								<div class="vc-info-row">
+									<span class="vc-info-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.heading.cycle.short' | translate}}</div>
+									<div class="vc-info-value">{{client.ClientSummary.loanCycle || 0}}</div>
+								</div>
+								<div class="vc-info-row">
+									<span class="vc-info-icon"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.lastloanamount' | translate}}</div>
+									<div class="vc-info-value">{{(client.ClientSummary.lastLoanAmount | number) || '–'}}</div>
+								</div>
+								<div class="vc-info-row">
+									<span class="vc-info-icon"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.input.activeloans' | translate}}</div>
+									<div class="vc-info-value">{{client.ClientSummary.activeLoans || 0}}</div>
+								</div>
+								<div class="vc-info-row" data-ng-show="client.ClientSummary.activeSavings > 0">
+									<span class="vc-info-icon"><i class="fa-solid fa-piggy-bank" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.numofactivesavings' | translate}}</div>
+									<div class="vc-info-value">{{client.ClientSummary.activeSavings}}</div>
+								</div>
+								<div class="vc-info-row" ng-repeat="t in totalAllSavingsAccountsBalanceBasedOnCurrency">
+									<span class="vc-info-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
+									<div class="vc-info-label">{{'label.totalsavings' | translate}} ({{t.code}})</div>
+									<div class="vc-info-value">{{t.totalSavings | number}}</div>
+								</div>
+							</section>
 						</div>
 					</div>
 				</div>
@@ -965,7 +945,7 @@
 				<div class="ui-card" ng-repeat="address in addresses">
 					<div class="ui-card-head">
 						<h3 class="ui-card-title">
-							{{address.addressType}}
+							<i class="fa fa-map-marker" aria-hidden="true"></i> {{address.addressType}}
 							<span class="ui-pill" ng-class="{'ui-pill--success': address.isActive, 'ui-pill--muted': !address.isActive}">
 								{{(address.isActive ? 'label.active' : 'label.inactive') | translate}}
 							</span>
@@ -1006,8 +986,8 @@
 				</div>
 				<div class="ui-card" ng-repeat="family in families">
 					<div class="ui-card-head">
-						<h3 class="ui-card-title">
-							{{family.firstName}} {{family.lastName}}
+						<h3 class="ui-card-title vc-keep-case">
+							<i class="fa fa-user" aria-hidden="true"></i> {{family.firstName}} {{family.lastName}}
 							<span class="ui-pill ui-pill--info">{{family.relationship}}</span>
 						</h3>
 						<span class="vc-card-actions">

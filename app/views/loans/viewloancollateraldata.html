@@ -1,34 +1,38 @@
-<div class="content-container ui-v2" ng-controller="ViewLoanCollateralDataController">
+<div class="content-container ui-v2 cs-page vc-page" ng-controller="ViewLoanCollateralDataController">
 
-	<div class="ui-page-head">
+	<nav class="ui-crumb">
+		<a href="#/richdashboard" class="ui-crumb-home" title="{{'label.anchor.home' | translate}}" aria-label="{{'label.anchor.home' | translate}}"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+		<span class="ui-crumb-sep">/</span>
+		<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
+		<span class="ui-crumb-sep">/</span>
+		<span>{{'label.heading.viewcollateral' | translate}}</span>
+	</nav>
+	<div class="ui-page-head ui-page-head--tile">
 		<div class="ui-page-head-main">
-			<nav class="ui-crumb">
-				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-				<span class="ui-crumb-sep">/</span>
-				<span>{{'label.heading.viewcollateral' | translate}}</span>
-			</nav>
-			<h1 class="ui-title">{{'label.heading.viewcollateral' | translate}}</h1>
+			<span class="ui-head-tile"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>
+			<div class="vc-title-row">
+				<h1 class="ui-title">{{'label.heading.viewcollateral' | translate}}</h1>
+			</div>
 		</div>
 	</div>
 
 	<loan-summary-strip loan-id="loanId"></loan-summary-strip>
 
-	<div class="ui-card">
-		<div class="ui-card-body ui-card-body--flush">
-			<div class="ui-table-wrap">
-				<table class="ui-table">
-					<tbody>
-					<tr>
-						<th scope="row" class="width30">{{'label.heading.id' | translate}}</th>
-						<td>{{collateral.collateralId}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{'label.heading.quantity' | translate}}</th>
-						<td><span class="ui-num">{{collateral.quantity}}</span></td>
-					</tr>
-					</tbody>
-				</table>
-			</div>
+	<div class="ui-card vc-profile">
+		<div class="vc-info">
+			<section class="vc-panel vc-panel--cols">
+				<h3 class="vc-panel-head"><i class="fa-solid fa-gem" aria-hidden="true"></i> {{'label.heading.details' | translate}}</h3>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.id' | translate}}</div>
+					<div class="vc-info-value">{{collateral.collateralId}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.quantity' | translate}}</div>
+					<div class="vc-info-value"><span class="ui-num">{{collateral.quantity}}</span></div>
+				</div>
+			</section>
 		</div>
 	</div>
 

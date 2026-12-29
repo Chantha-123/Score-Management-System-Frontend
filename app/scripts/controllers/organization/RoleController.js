@@ -7,6 +7,7 @@
             };
 
             scope.RolesPerPage = 15;
+            scope.currentPage = 1; // kept in step by dir-paginate, used for the row numbers
             resourceFactory.roleResource.getAllRoles({}, function (data) {
                 scope.roles = data;
             });

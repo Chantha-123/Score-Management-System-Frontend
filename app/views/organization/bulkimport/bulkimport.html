@@ -1,100 +1,144 @@
-<div class="content-container">
+<div class="content-container ui-v2 cs-page hub-page">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.anchor.bulkimport' | translate}}</h2>
-		<div>
-			<span class="ca-hero-chip"><i class="fa fa-cogs"></i>
-				<a href="#/organization">{{'label.anchor.organization' | translate}}</a>
-			</span>
-		</div>
-	</div>
-
-	<div class="ca-card">
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-upload"></i> {{'label.anchor.bulkimport' | translate}}
-		</div>
-	<div class="row">
-    <div class="col-sm-6 col-md-6">
-        <div class="list-group">
-            <a class="list-group-item" href="#/bulkimportoffices" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-building icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importoffices'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportusers" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-user-plus icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importusers'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportgroup" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-group icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importgroups'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportloanaccounts" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-money icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importloanaccounts'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportsavingsaccounts" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-money icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importsavingsaccounts'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportfixeddepositaccounts" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-money icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importfdaccounts'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportrecurringdeposits" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-money icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importrdaccounts'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportcoa" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-money icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importcoa'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportshareaccounts" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-arrow-right icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importshareaccounts'
-                    | translate}}</h4>
-            </a>
+    <!-- Page header -->
+    <nav class="ui-crumb">
+        <a href="#/organization">{{'label.anchor.organization' | translate}}</a>
+        <span class="ui-crumb-sep">/</span>
+        <span>{{'label.anchor.bulkimport' | translate}}</span>
+    </nav>
+    <div class="ui-page-head ui-page-head--tile">
+        <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-upload" aria-hidden="true"></i></span>
+            <h1 class="ui-title">{{'label.anchor.bulkimport' | translate}}</h1>
         </div>
     </div>
-    <div class="col-sm-6 col-md-6">
-        <div class="list-group">
-            <a class="list-group-item" href="#/bulkimportemployees" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-android icon-large"></i>&nbsp;&nbsp;{{'label.anchor.employees '
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportclients" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-user icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importclients'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportcenters" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-user icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importcenters'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportloanrepayments" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-arrow-right icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importloanrepayments'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportsavingsaccountstransactions" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-arrow-right icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importsavingstransactions'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportfixeddeposittransactions" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-arrow-right icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importfdtransactions'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportrecurringdepositstransactions" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-arrow-right icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importrdtransactions'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportjournalentries" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-arrow-right icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importjournalentries'
-                    | translate}}</h4>
-            </a>
-            <a class="list-group-item" href="#/bulkimportguarantor" has-permission='READ_OFFICE'>
-                <h4 class="list-group-item-heading"><i class="icon-arrow-right icon-large"></i>&nbsp;&nbsp;{{'label.anchor.importguarantor'
-                    | translate}}</h4>
-            </a>
-        </div>
-    </div>
-	</div><!-- /.ca-card -->
 
+    <div class="hub-grid">
+        <a class="hub-card" href="#/bulkimportoffices" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importoffices' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportusers" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importusers' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportgroup" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importgroups' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportloanaccounts" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importloanaccounts' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportsavingsaccounts" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-piggy-bank" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importsavingsaccounts' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportfixeddepositaccounts" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-vault" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importfdaccounts' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportrecurringdeposits" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-rotate" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importrdaccounts' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportcoa" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importcoa' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportshareaccounts" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importshareaccounts' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportemployees" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-id-badge" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.employees' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportclients" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importclients' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportcenters" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importcenters' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportloanrepayments" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importloanrepayments' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportsavingsaccountstransactions" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importsavingstransactions' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportfixeddeposittransactions" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-money-bill-trend-up" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importfdtransactions' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportrecurringdepositstransactions" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importrdtransactions' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportjournalentries" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importjournalentries' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimportguarantor" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.importguarantor' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+    </div>
 </div>

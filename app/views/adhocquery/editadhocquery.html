@@ -1,15 +1,17 @@
-<div class="col-md-12" ng-controller="EditAdHocQueryController">
+<div class="content-container" ng-controller="EditAdHocQueryController">
     <div>
-        <ul class="breadcrumb">
-            <li><a href="#/adhocquery">{{'label.anchor.adhoc' | translate}}</a></li>
-            <li><a href="#/viewadhocquery/{{adHocId}}">{{formData.name}}</a></li>
-            <li class="active">{{'label.heading.editadhocquery' | translate}}</li>
-        </ul>
+        <div class="ca-page-hero">
+            <h2 class="ca-page-title">{{'label.heading.editadhocquery' | translate}}</h2>
+            <div>
+                <span class="ca-hero-chip"><i class="fa-solid fa-list" aria-hidden="true"></i> <a href="#/adhocquery">{{'label.anchor.adhoc' | translate}}</a></span>
+                <span class="ca-hero-chip"><i class="fa-solid fa-list" aria-hidden="true"></i> <a href="#/viewadhocquery/{{adHocId}}">{{formData.name}}</a></span>
+            </div>
+        </div>
     </div>
-    <form name="editadhocqueryform" novalidate="" class="form-horizontal well" rc-submit="submit()">
+    <form name="editadhocqueryform" novalidate="" class="ca-card form-horizontal" rc-submit="submit()">
         <api-validate></api-validate>
         <fieldset>
- 	        <legend>Edit AdHocQuery<!-- {{'label.heading.createglaccount' | translate}} --></legend>
+ 	        <div class="ca-section-heading"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit AdHocQuery<!-- {{'label.heading.createglaccount' | translate}} --></div>
 	        <div class="form-group">
 	            <label class="control-label col-sm-2" >{{'label.input.name' | translate}}
 	            </label>
@@ -92,7 +94,7 @@
 	            </div>
 	        </div>
 
-            <div class="col-md-offset-3">
+            <div class="ca-form-actions">
                 <a id="cancel" href="#/viewadhocquery/{{adHocId}}">
                     <button type="reset" class="btn btn-default">{{'label.button.cancel' | translate}}</button>
                 </a>

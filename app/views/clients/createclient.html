@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<div class="content-container ui-v2 cc-page" ng-controller="CreateClientController">
+<div class="content-container ui-v2 cs-page cc-page" ng-controller="CreateClientController">
 
 	<!-- Page header -->
-	<div class="ui-page-head">
+	<nav class="ui-crumb">
+		<a href="#/richdashboard" class="ui-crumb-home" title="{{'label.anchor.home' | translate}}" aria-label="{{'label.anchor.home' | translate}}"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+		<span class="ui-crumb-sep">/</span>
+		<a href="#/clients" ng-if="!groupid">{{'label.anchor.clients' | translate}}</a>
+		<a href="#/groups" ng-if="groupid">{{'label.anchor.groups' | translate}}</a>
+		<span class="ui-crumb-sep" ng-if="groupid">/</span>
+		<a href="#/viewgroup/{{groupid}}" ng-if="groupid">{{'label.anchor.viewgroup' | translate}}</a>
+		<span class="ui-crumb-sep">/</span>
+		<span>{{'label.anchor.createclient' | translate}}</span>
+	</nav>
+	<div class="ui-page-head ui-page-head--tile">
 		<div class="ui-page-head-main">
-			<div class="ui-crumb">
-				<a href="#/clients" ng-if="!groupid">{{'label.anchor.clients' | translate}}</a>
-				<a href="#/groups" ng-if="groupid">{{'label.anchor.groups' | translate}}</a>
-				<span class="ui-crumb-sep" ng-if="groupid">/</span>
-				<a href="#/viewgroup/{{groupid}}" ng-if="groupid">{{'label.anchor.viewgroup' | translate}}</a>
-				<span class="ui-crumb-sep">/</span>
-				<span>{{'label.anchor.createclient' | translate}}</span>
-			</div>
+			<span class="ui-head-tile"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
 			<h1 class="ui-title">{{'label.anchor.createclient' | translate}}</h1>
 		</div>
 	</div>
@@ -30,16 +33,14 @@
 						<!-- ══ Assignment ══ -->
 						<div class="ui-section">
 							<div class="ui-section-head">
-								<h4 class="ui-section-title">{{ 'label.heading.assignment' | translate}}</h4>
+								<h4 class="ui-section-title"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> {{'label.heading.assignment' | translate}}</h4>
 							</div>
-							<div class="ui-grid ui-grid-3">
+							<div class="cc-split">
 								<div class="ui-field">
-									<label>
-										{{'label.input.office' | translate}} <span ng-show="forceOffice == null" class="required">*</span>
-									</label>
+									<label for="officeId">{{'label.input.office' | translate}}<span ng-show="forceOffice == null" class="required">*</span></label>
 									<div ng-show="forceOffice == null">
 										<select id="officeId" ng-model="formData.officeId" class="form-control"
-												ng-options="office.id as office.name for office in offices" value="{{office.id}}"
+												ng-options="office.id as office.name for office in offices"
 												ng-change="changeOffice(formData.officeId)"></select>
 									</div>
 									<div ng-show="forceOffice != null">
@@ -47,10 +48,10 @@
 									</div>
 								</div>
 								<div class="ui-field">
-									<label>{{'label.input.staff' | translate}}</label>
+									<label for="staffId">{{'label.input.staff' | translate}}</label>
 									<select id="staffId" ng-model="formData.staffId" class="form-control"
-											ng-options="staff.id as staff.displayName for staff in staffs" value="{{staff.id}}">
-										<option value="">--{{'label.menu.selectloanofficer' | translate}}--</option>
+											ng-options="staff.id as staff.displayName for staff in staffs">
+										<option value="">-- {{'label.menu.selectloanofficer' | translate}} --</option>
 									</select>
 								</div>
 							</div>
@@ -59,208 +60,190 @@
 						<!-- ══ Identity ══ -->
 						<div class="ui-section">
 							<div class="ui-section-head">
-								<h4 class="ui-section-title">{{'label.heading.identity' | translate}}</h4>
+								<h4 class="ui-section-title"><i class="fa-solid fa-id-card" aria-hidden="true"></i> {{'label.heading.identity' | translate}}</h4>
 							</div>
-
-							<div class="ui-grid">
+							<div class="cc-split">
 								<div class="ui-field form-group" ng-class="{'has-error': createclientform.firstname.$invalid && createclientform.firstname.$dirty}">
-									<label>{{ 'label.input.firstnameen' | translate }}<span class="required">*</span></label>
-									<input type="text" id="firstname" name="firstname" ng-model="formData.firstname"
-										   class="form-control" required ng-pattern="/(^[A-z])[A-z.'-]*/" late-Validate />
+									<label for="firstname">{{'label.input.firstnameen' | translate}}<span class="required">*</span></label>
+									<input type="text" id="firstname" name="firstname" ng-model="formData.firstname" class="form-control" ng-pattern="/(^[A-z])[A-z.'-]*/" required late-Validate />
 									<span ng-show="createclientform.firstname.$invalid && createclientform.firstname.$dirty">
-										<small class="error" ng-show="createclientform.firstname.$error.pattern">
-											{{'validation.msg.client.name.cannot.start.specialchar.ornumber' | translate}}
-										</small>
+										<small class="error" ng-show="createclientform.firstname.$error.pattern">{{'validation.msg.client.name.cannot.start.specialchar.ornumber' | translate}}</small>
 									</span>
 									<form-validate valattributeform="createclientform" valattribute="firstname" />
 								</div>
 								<div class="ui-field form-group" ng-class="{'has-error': createclientform.lastname.$invalid && createclientform.lastname.$dirty}">
-									<label>{{'label.input.lastnameen' | translate}}<span class="required">*</span></label>
-									<input type="text" id="lastname" name="lastname" ng-model="formData.lastname"
-										   class="form-control" ng-pattern="/(^[A-z])[A-z.'-]*/" required late-Validate />
+									<label for="lastname">{{'label.input.lastnameen' | translate}}<span class="required">*</span></label>
+									<input type="text" id="lastname" name="lastname" ng-model="formData.lastname" class="form-control" ng-pattern="/(^[A-z])[A-z.'-]*/" required late-Validate />
 									<span ng-show="createclientform.lastname.$invalid && createclientform.lastname.$dirty">
-										<small class="error" ng-show="createclientform.lastname.$error.pattern">
-											{{'validation.msg.client.name.cannot.start.specialchar.ornumber' | translate}}
-										</small>
+										<small class="error" ng-show="createclientform.lastname.$error.pattern">{{'validation.msg.client.name.cannot.start.specialchar.ornumber' | translate}}</small>
 									</span>
 									<form-validate valattributeform="createclientform" valattribute="lastname" />
 								</div>
 								<div class="ui-field">
-									<label>{{'label.input.firstnamekh' | translate}}</label>
-									<input type="text" id="firstnameKh" name="firstnameKh" ng-model="formData.firstnameKh"
-										   class="form-control" maxlength="100" lang="km" />
+									<label for="firstnameKh">{{'label.input.firstnamekh' | translate}}</label>
+									<input type="text" id="firstnameKh" name="firstnameKh" ng-model="formData.firstnameKh" class="form-control" maxlength="100" lang="km" />
 								</div>
 								<div class="ui-field">
-									<label>{{'label.input.lastnamekh' | translate}}</label>
-									<input type="text" id="lastnameKh" name="lastnameKh" ng-model="formData.lastnameKh"
-										   class="form-control" maxlength="100" lang="km" />
-								</div>
-								<div class="ui-field cc-check-cell">
-									<label class="ui-check" for="isStaff">
-										<input type="checkbox" id="isStaff" ng-model="formData.isStaff">
-										{{ 'label.input.isStaff' | translate }}
-									</label>
+									<label for="lastnameKh">{{'label.input.lastnamekh' | translate}}</label>
+									<input type="text" id="lastnameKh" name="lastnameKh" ng-model="formData.lastnameKh" class="form-control" maxlength="100" lang="km" />
 								</div>
 							</div>
-
 						</div>
 
-						<!-- ══ Personal Details ══ -->
+						<!-- ══ Personal details ══ -->
 						<div class="ui-section">
 							<div class="ui-section-head">
-								<h4 class="ui-section-title">{{'label.heading.personaldetails' | translate}}</h4>
+								<h4 class="ui-section-title"><i class="fa-solid fa-user" aria-hidden="true"></i> {{'label.heading.personaldetails' | translate}}</h4>
 							</div>
-
-							<div class="ui-grid">
-								<div class="ui-field">
-									<label>{{'label.input.dateofbirth' | translate}}</label>
-									<input id="dateofbirth" type="text" name="dateofbirth" datepicker-pop="dd MMMM yyyy"
-										   ng-model="first.dateOfBirth" is-open="opened1" min="'1900-01-01'" max="restrictDate" class="form-control" />
+							<div class="cc-split">
+								<div class="cc-col">
+									<div class="ui-field cc-side">
+										<label for="genderId">{{'label.input.gender' | translate}}</label>
+										<select id="genderId" ng-model="formData.genderId" class="form-control"
+												ng-options="gender.id as gender.name for gender in genderOptions">
+											<option value="">-- {{'label.menu.gender' | translate}} --</option>
+										</select>
+									</div>
+									<div class="ui-field cc-side">
+										<label for="clientMaritalStatusId">{{'label.input.maritalstatus' | translate}}</label>
+										<select id="clientMaritalStatusId" ng-model="formData.maritalStatusId" class="form-control"
+												ng-options="m.id as (m | codeValueLabel) for m in clientMaritalStatusOptions">
+											<option value="">-- {{'label.input.maritalstatus' | translate}} --</option>
+										</select>
+									</div>
+									<div class="ui-field cc-side">
+										<label for="isStaff">{{'label.input.isStaff' | translate}}</label>
+										<input type="checkbox" id="isStaff" class="cc-check" ng-model="formData.isStaff">
+									</div>
 								</div>
-								<div class="ui-field">
-									<label>{{'label.input.age' | translate}}</label>
-									<input type="text" class="form-control" readonly tabindex="-1" value="{{first.dateOfBirth | ageFromDob}}" />
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.gender' | translate}}</label>
-									<select id="genderId" ng-model="formData.genderId" class="form-control"
-											ng-options="gender.id as gender.name for gender in genderOptions" value="{{gender.id}}">
-										<option value="">--{{'label.menu.gender' | translate}}--</option>
-									</select>
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.education' | translate}}</label>
-									<select id="educationId" ng-model="formData.educationId" class="form-control"
-											ng-options="e.id as (e | codeValueLabel) for e in educationOptions">
-										<option value="">--{{'label.input.education' | translate}}--</option>
-									</select>
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.maritalstatus' | translate}}</label>
-									<select id="clientMaritalStatusId" ng-model="formData.maritalStatusId" class="form-control"
-											ng-options="m.id as (m | codeValueLabel) for m in clientMaritalStatusOptions">
-										<option value="">--{{'label.input.maritalstatus' | translate}}--</option>
-									</select>
-								</div>
-								<div class="ui-field form-group" ng-class="{'has-error': createclientform.mobileNo.$invalid && createclientform.mobileNo.$dirty}">
-									<label>{{'label.input.mobilenumber' | translate}}</label>
-									<input type="text" id="mobileNo" name="mobileNo" ng-model="formData.mobileNo"
-										   ng-pattern="/^[0-9]+$/" class="form-control" />
-									<span ng-show="createclientform.mobileNo.$invalid && createclientform.mobileNo.$dirty">
-										<small class="error" ng-show="createclientform.mobileNo.$error.pattern">
-											{{'label.mustbenumeric' | translate}}
-										</small>
-									</span>
-								</div>
-								<div class="ui-field">
-									<label>{{'label.input.externalid' | translate}}</label>
-									<input type="text" id="externalId" name="externalId" ng-model="formData.externalId" class="form-control" />
+								<div class="cc-col">
+									<div class="cc-pair cc-pair--ruled">
+										<div class="ui-field">
+											<label for="dateofbirth">{{'label.input.dateofbirth' | translate}}</label>
+											<input id="dateofbirth" type="text" name="dateofbirth" datepicker-pop="dd MMMM yyyy"
+												   ng-model="first.dateOfBirth" is-open="opened1" min="'1900-01-01'" max="restrictDate" class="form-control" />
+										</div>
+										<div class="ui-field">
+											<label for="age">{{'label.input.age' | translate}}</label>
+											<input type="text" id="age" class="form-control" readonly tabindex="-1" value="{{first.dateOfBirth | ageFromDob}}" />
+										</div>
+									</div>
+									<div class="cc-pair">
+										<div class="ui-field">
+											<label for="educationId">{{'label.input.education' | translate}}</label>
+											<select id="educationId" ng-model="formData.educationId" class="form-control"
+													ng-options="e.id as (e | codeValueLabel) for e in educationOptions">
+												<option value="">-- {{'label.input.education' | translate}} --</option>
+											</select>
+										</div>
+										<div class="ui-field form-group" ng-class="{'has-error': createclientform.mobileNo.$invalid && createclientform.mobileNo.$dirty}">
+											<label for="mobileNo">{{'label.input.mobilenumber' | translate}}</label>
+											<input type="text" id="mobileNo" name="mobileNo" ng-model="formData.mobileNo" class="form-control" ng-pattern="/^[0-9]+$/" />
+											<span ng-show="createclientform.mobileNo.$invalid && createclientform.mobileNo.$dirty">
+												<small class="error" ng-show="createclientform.mobileNo.$error.pattern">{{'label.mustbenumeric' | translate}}</small>
+											</span>
+										</div>
+									</div>
 								</div>
 							</div>
+						</div>
 
+						<!-- ══ Ref. CID: heading doubles as the field label ══ -->
+						<div class="ui-section cc-inline">
+							<label class="ui-section-title" for="externalId"><i class="fa-solid fa-id-card" aria-hidden="true"></i> {{'label.heading.refcid' | translate}}</label>
+							<input type="text" id="externalId" name="externalId" ng-model="formData.externalId" class="form-control" />
 						</div>
 
 						<!-- ══ Dates / activation ══ -->
 						<div class="ui-section">
 							<div class="ui-section-head">
-								<h4 class="ui-section-title">{{'label.heading.dates' | translate}}</h4>
+								<h4 class="ui-section-title"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> {{'label.heading.dates' | translate}}</h4>
 							</div>
-							<div class="ui-grid">
+							<div class="cc-split">
+								<div class="cc-col">
+									<div class="ui-field cc-side">
+										<label for="submittedon">{{'label.input.submittedon' | translate}}</label>
+										<input id="submittedon" type="text" name="submittedon" datepicker-pop="dd MMMM yyyy"
+											   ng-model="first.submitondate" is-open="opened1" min="'2000-01-01'" max="restrictDate" class="form-control" />
+									</div>
+									<div class="ui-field cc-side" ng-show="choice == 1">
+										<label for="activationDate">{{'label.input.activationdate' | translate}}<span class="required">*</span></label>
+										<input id="activationDate" type="text" name="activationdate" datepicker-pop="dd MMMM yyyy"
+											   ng-model="first.date" is-open="opened" min="'2000-01-01'" max="restrictDate" class="form-control" />
+									</div>
+								</div>
+								<div class="cc-col">
+									<div has-permission="ACTIVATE_CLIENT">
+										<label class="ui-check" for="activeCheckbox">
+											<input id="activeCheckbox" type="checkbox" ng-model="formData.active" data-ng-change="setChoice()">
+											{{'label.input.active' | translate}}
+										</label>
+									</div>
+									<div ng-show="showSavingOptions">
+										<label class="ui-check" for="opensavingsproduct">
+											<input id="opensavingsproduct" type="checkbox" ng-model="savings.opensavingsproduct"
+												   ng-true-value="true" ng-false-value="false">
+											{{'label.input.opensavingsproduct' | translate}}
+										</label>
+										<select id="savingsProductId" ng-show="savings.opensavingsproduct" ng-model="formData.savingsProductId"
+												ng-options="savingProduct.id as savingProduct.name for savingProduct in savingproducts" class="form-control">
+											<option value="">-- {{'label.menu.selectsavingproduct' | translate}} --</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- ══ Address ══ -->
+						<div class="ui-section">
+							<div class="ui-section-head">
+								<h4 class="ui-section-title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{'label.heading.address' | translate}}</h4>
+								<button type="button" class="btn btn-ghost btn-xs" ng-click="clearLivingAddress()">
+									<i class="fa fa-times"></i> {{'label.button.clear' | translate}}
+								</button>
+							</div>
+							<div class="cc-four">
 								<div class="ui-field">
-									<label>{{'label.input.submittedon' | translate}}</label>
-									<input id="submittedon" type="text" name="submittedon" datepicker-pop="dd MMMM yyyy"
-										   ng-model="first.submitondate" is-open="opened1" min="'2000-01-01'" max="restrictDate" class="form-control" />
+									<label>{{'label.input.province' | translate}}</label>
+									<select chosen="geoProvinces" ng-model="living.provinceId" class="form-control"
+											ng-options="x.id as x.nameEng for x in geoProvinces"
+											ng-change="onLivingProvinceChange()">
+										<option value="">-- {{'label.input.province' | translate}} --</option>
+									</select>
 								</div>
-								<div class="ui-field cc-check-cell" has-permission="ACTIVATE_CLIENT">
-									<label class="ui-check" for="activeCheckbox">
-										<input id="activeCheckbox" type="checkbox" ng-model="formData.active" data-ng-change="setChoice()">
-										{{'label.input.active' | translate}}
-									</label>
+								<div class="ui-field">
+									<label>{{'label.input.district' | translate}}</label>
+									<select chosen="living.districts" ng-model="living.districtId" class="form-control"
+											ng-options="x.id as x.nameEng for x in living.districts"
+											ng-change="onLivingDistrictChange()"
+											ng-disabled="!living.provinceId">
+										<option value="">-- {{'label.input.district' | translate}} --</option>
+									</select>
 								</div>
-								<div class="ui-field" ng-show="choice == 1">
-									<label>{{'label.input.activationdate' | translate}}<span class="required">*</span></label>
-									<input id="activationDate" type="text" name="activationdate" datepicker-pop="dd MMMM yyyy"
-										   ng-model="first.date" is-open="opened" min="'2000-01-01'" max="restrictDate" class="form-control" />
+								<div class="ui-field">
+									<label>{{'label.input.commune' | translate}}</label>
+									<select chosen="living.communes" ng-model="living.communeId" class="form-control"
+											ng-options="x.id as x.nameEng for x in living.communes"
+											ng-change="onLivingCommuneChange()"
+											ng-disabled="!living.districtId">
+										<option value="">-- {{'label.input.commune' | translate}} --</option>
+									</select>
 								</div>
-							</div>
-							<div class="ui-grid" ng-show="showSavingOptions">
-								<div class="ui-field cc-check-cell">
-									<label class="ui-check" for="opensavingsproduct">
-										<input id="opensavingsproduct" type="checkbox" ng-model="savings.opensavingsproduct"
-											   ng-true-value="true" ng-false-value="false">
-										{{ 'label.input.opensavingsproduct' | translate }}
-									</label>
-								</div>
-								<div ng-show="savings.opensavingsproduct" class="ui-field">
-									<select id="savingsProductId" ng-model="formData.savingsProductId"
-											ng-options="savingProduct.id as savingProduct.name for savingProduct in savingproducts"
-											value="{{savingProduct.id}}" class="form-control">
-										<option value="">--{{'label.menu.selectsavingproduct' | translate}}--</option>
+								<div class="ui-field">
+									<label>{{'label.input.village' | translate}}</label>
+									<select chosen="living.villages" ng-model="living.villageId" class="form-control"
+											ng-options="x.id as x.nameEng for x in living.villages"
+											ng-disabled="!living.communeId">
+										<option value="">-- {{'label.input.village' | translate}} --</option>
 									</select>
 								</div>
 							</div>
 						</div>
 
-						<!-- ══ Geographic Address ══ -->
-						<div class="ui-section">
-							<div class="ui-section-head">
-								<h4 class="ui-section-title">{{'label.heading.address' | translate}}</h4>
-							</div>
-
-							<!-- Living Address -->
-							<div class="cc-sub">
-								<div class="cc-sub-head">
-									<span class="cc-sub-title"><i class="fa fa-home"></i> {{'label.heading.onboarding.livingaddress' | translate}}</span>
-									<span class="cc-sub-actions">
-										<button type="button" class="btn btn-ghost btn-sm" ng-click="clearLivingAddress()">
-											<i class="fa fa-times"></i> {{'label.button.clear' | translate}}
-										</button>
-									</span>
-								</div>
-								<div class="cc-sub-body ui-grid">
-									<div class="ui-field">
-										<label>{{'label.input.province' | translate}}</label>
-										<select chosen="geoProvinces" ng-model="living.provinceId" class="form-control"
-												ng-options="p.id as p.nameEng for p in geoProvinces"
-												ng-change="onLivingProvinceChange()">
-											<option value="">--{{'label.input.province' | translate}}--</option>
-										</select>
-									</div>
-									<div class="ui-field">
-										<label>{{'label.input.district' | translate}}</label>
-										<select chosen="living.districts" ng-model="living.districtId" class="form-control"
-												ng-options="d.id as d.nameEng for d in living.districts"
-												ng-change="onLivingDistrictChange()"
-												ng-disabled="!living.provinceId">
-											<option value="">--{{'label.input.district' | translate}}--</option>
-										</select>
-									</div>
-									<div class="ui-field">
-										<label>{{'label.input.commune' | translate}}</label>
-										<select chosen="living.communes" ng-model="living.communeId" class="form-control"
-												ng-options="c.id as c.nameEng for c in living.communes"
-												ng-change="onLivingCommuneChange()"
-												ng-disabled="!living.districtId">
-											<option value="">--{{'label.input.commune' | translate}}--</option>
-										</select>
-									</div>
-									<div class="ui-field">
-										<label>{{'label.input.village' | translate}}</label>
-										<select chosen="living.villages" ng-model="living.villageId" class="form-control"
-												ng-options="v.id as v.nameEng for v in living.villages"
-												ng-disabled="!living.communeId">
-											<option value="">--{{'label.input.village' | translate}}--</option>
-										</select>
-									</div>
-								</div>
-							</div>
-
-						</div>
-
 						<!-- ══ Fineract Address (optional) ══ -->
 						<div class="ui-section" ng-show="enableAddress">
 							<div class="ui-section-head">
-								<h4 class="ui-section-title">{{ 'label.input.address' | translate }}</h4>
+								<h4 class="ui-section-title"><i class="fa-solid fa-map" aria-hidden="true"></i> {{ 'label.input.address' | translate }}</h4>
 							</div>
 
 							<div ng-repeat="addr in addressArray" class="cc-sub">
@@ -368,7 +351,7 @@
 					<!-- ══ Sticky Actions ══ -->
 					<div class="ui-form-foot ui-form-foot--sticky">
 						<a id="cancel" ng-href="{{cancel}}" class="btn btn-default">
-							{{'label.button.cancel' | translate}}
+							<i class="fa-solid fa-xmark"></i> {{'label.button.cancel' | translate}}
 						</a>
 						<button ng-if="noOfTabs > 1" id="save1" class="btn btn-primary" wz-next>
 							{{'label.button.proceed' | translate}} <i class="fa fa-arrow-right"></i>
@@ -455,7 +438,7 @@
 
 					<div class="ui-form-foot ui-form-foot--sticky">
 						<a id="cancel2" ng-href="{{cancel}}" class="btn btn-default">
-							{{'label.button.cancel' | translate}}
+							<i class="fa-solid fa-xmark"></i> {{'label.button.cancel' | translate}}
 						</a>
 						<button ng-if="!$last" id="save4" class="btn btn-primary" wz-next>
 							{{'label.button.proceed' | translate}} <i class="fa fa-arrow-right"></i>

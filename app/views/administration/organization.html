@@ -1,142 +1,199 @@
-<div class="content-container">
-    <div class="card">
-        <div class="content">
-            <div class="toolbar">
-                <h5>Organization</h5>
-            </div>
-            <br>
-            <div class="row">
-                <div class="col-sm-6 col-md-6">
-                    <div class="list-group">
-                        <a class="list-group-item" href="#/offices" has-permission='READ_OFFICE'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-building fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.manageoffices'
-                                | translate}}</h5>
+<div class="content-container ui-v2 cs-page hub-page">
 
-                            <p class="list-group-item-text">{{'label.addnewofficeormodifyordeactivateofficeormodifyofficeheirarchy'
-                                | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/holidays" has-permission='READ_HOLIDAY'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-calendar fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.manageholidays'
-                                | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.defineholidaysforoffices' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/employees" has-permission='READ_STAFF'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-user fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.manageemployees'
-                                | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.aemployeerepresentsloanofficerswithnoaccesstosystem' |
-                                translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/provinces" has-permission='READ_PROVINCE'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-map-marker fa fa-large"></i>&nbsp;&nbsp;Manage Provinces</h5>
-                            <p class="list-group-item-text">Define provinces, districts, communes, and villages for location management.</p>
-                        </a>
-                        <a class="list-group-item" href="#/districts" has-permission='READ_DISTRICT'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-map-marker fa fa-large"></i>&nbsp;&nbsp;Manage Districts</h5>
-                            <p class="list-group-item-text">Manage districts within each province.</p>
-                        </a>
-                        <a class="list-group-item" href="#/communes" has-permission='READ_COMMUNE'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-map-marker fa fa-large"></i>&nbsp;&nbsp;Manage Communes</h5>
-                            <p class="list-group-item-text">Manage communes within each district.</p>
-                        </a>
-                        <a class="list-group-item" href="#/villages" has-permission='READ_VILLAGE'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-map-marker fa fa-large"></i>&nbsp;&nbsp;Manage Villages</h5>
-                            <p class="list-group-item-text">Manage villages within each commune.</p>
-                        </a>
-                        <!-- <a class="list-group-item" href="#/standinginstructions/history" has-permission='READ_STANDINGINSTRUCTION'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-book fa fa-large"></i>&nbsp;&nbsp;
-                                {{'label.anchor.standinginstruction.history' | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.view.standinginstructions.history.logging' |
-                                translate}}</p>
-                        </a> -->
-                     <!--   <a class="list-group-item" href="#/advsearch">
-                            <h5 class="list-group-item-heading"><i class="fa fa-large fa fa-money"></i>&nbsp;&nbsp;
-                                {{'label.anchor.fund.mapping' | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.view.advance.search.fund.mapping' |
-                                translate}}</p>
-                        </a>-->
-                        <!-- <a class="list-group-item" href="#/passwordpreferences" has-permission='READ_PASSWORD_VALIDATION_POLICY'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-lock fa fa-large"></i>&nbsp;&nbsp;
-                                {{'label.anchor.passwordPreferences' | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.view.passwordPreferences' |
-                                translate}}</p>
-                        </a> -->
-                        <!-- <a class="list-group-item" href="#/viewallprovisionings" has-permission='VIEW_PROVISIONS'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-pencil fa fa-large"></i>&nbsp;&nbsp;
-                                {{'label.anchor.createprovisioningcriteria' | translate}}</h5>
-                            <p class="list-group-item-text">{{'label.view.createprovisioningcriteria' | translate}}</p>
-                        </a> -->
-                        <!-- <a class="list-group-item" href="#/entitydatatablechecks" has-permission='READ_ENTITY_DATATABLE_CHECK'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-check fa fa-large"></i>&nbsp;&nbsp;
-                                {{'label.anchor.entitydatatablechecks' | translate}}</h5>
-                            <p class="list-group-item-text">{{'label.view.entitydatatablechecks' | translate}}</p>
-                        </a> -->
-                        <!-- <a class="list-group-item" href="#/adhocquery" has-permission='VIEW_ADHOC'>
-                            <h5 class="list-group-item-heading"><i class="icon-large icon-double-angle-right"></i>&nbsp;&nbsp;
-                                {{'label.anchor.adhoc' | translate}}</h5>
-                            <p class="list-group-item-text">{{'label.view.adhocs' | translate}}</p>
-                       </a> -->
-                    </div>
-                </div>
-                <div class="col-sm-6 col-md-6">
-                    <div class="list-group">
-                        <a class="list-group-item" href="#/currconfig" has-permission='READ_CURRENCY'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-large fa fa-cogs"></i>&nbsp;&nbsp;{{'label.anchor.currencyconfig'
-                                | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.currenciesavailableacrossorganizationfordifferentproducts' |
-                                translate}}</p>
-                        </a>
-                        <!-- <a class="list-group-item" href="#/managefunds" has-permission='READ_FUND'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-large fa fa-money"></i>&nbsp;&nbsp;{{'label.anchor.managefunds'
-                                | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.fundsareassociatedwithloans' | translate}}</p>
-                        </a> -->
-                        <a class="list-group-item" href="#/bulkloan" has-permission='BULKREASSIGN_LOAN'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-money fa fa-large"></i>&nbsp;&nbsp;{{
-                                'label.anchor.bulkloanreassignment' | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.easywaytoreassignalltheloanfromonelotoanotherlo' |
-                                translate}}</p>
-                        </a>
-                        <!-- <a class="list-group-item" href="#/tellers" has-permission='READ_TELLER'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-money fa fa-large"></i>&nbsp;&nbsp;
-                                {{'label.anchor.tellercashmanagement' | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.view.tellercashmanagement' |
-                                translate}}</p>
-                        </a> -->
-                        <a class="list-group-item" href="#/workingdays" has-permission='READ_WORKINGDAYS'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-calendar fa fa-large"></i>&nbsp;&nbsp;
-                                {{'label.anchor.workingDays' | translate}}</h5>
-
-                            <p class="list-group-item-text">{{'label.view.workingDays' |
-                                translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/viewpaymenttype" has-permission='READ_PAYMENTTYPE'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-dollar fa fa-large"></i>&nbsp;&nbsp;
-                                {{'label.anchor.paymentTypes' | translate}}</h5>
-                            <p class="list-group-item-text">{{'label.view.paymentTypes' |
-                                translate}}</p>
-                        </a>
-                        <!-- <a class="list-group-item" href="#/smscampaigns" has-permission='VIEW_SMSCAMPAIGNS'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-envelope fa fa-large"></i>&nbsp;&nbsp;
-                                {{'label.anchor.smscampaings' | translate}}</h5>
-                            <p class="list-group-item-text">{{'label.view.smscampaigns' | translate}}</p>
-                        </a>
-                        <a class="list-group-item" href="#/bulkimport" has-permission='VIEW_BULKIMPORT'>
-                            <h5 class="list-group-item-heading"><i class="fa fa-upload fa fa-large"></i>&nbsp;&nbsp;
-                                {{'label.anchor.bulkimport' | translate}}</h5>
-                            <p class="list-group-item-text">{{'label.view.bulkimport' | translate}}</p>
-                        </a> -->
-                    </div>
-                </div>
-            </div>
+    <!-- Page header -->
+    <div class="ui-page-head ui-page-head--tile">
+        <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+            <h1 class="ui-title">{{'label.anchor.organization' | translate}}</h1>
         </div>
+    </div>
+
+    <div class="hub-grid">
+        <a class="hub-card" href="#/offices" has-permission='READ_OFFICE'>
+            <span class="hub-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.manageoffices' | translate}}</span>
+                <span class="hub-desc">{{'label.addnewofficeormodifyordeactivateofficeormodifyofficeheirarchy' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/holidays" has-permission='READ_HOLIDAY'>
+            <span class="hub-icon"><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.manageholidays' | translate}}</span>
+                <span class="hub-desc">{{'label.defineholidaysforoffices' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/employees" has-permission='READ_STAFF'>
+            <span class="hub-icon"><i class="fa-solid fa-id-badge" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.manageemployees' | translate}}</span>
+                <span class="hub-desc">{{'label.aemployeerepresentsloanofficerswithnoaccesstosystem' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/provinces" has-permission='READ_PROVINCE'>
+            <span class="hub-icon"><i class="fa-solid fa-map" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">Manage Provinces</span>
+                <span class="hub-desc">Define provinces, districts, communes, and villages for location management.</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/districts" has-permission='READ_DISTRICT'>
+            <span class="hub-icon"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">Manage Districts</span>
+                <span class="hub-desc">Manage districts within each province.</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/communes" has-permission='READ_COMMUNE'>
+            <span class="hub-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">Manage Communes</span>
+                <span class="hub-desc">Manage communes within each district.</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/villages" has-permission='READ_VILLAGE'>
+            <span class="hub-icon"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">Manage Villages</span>
+                <span class="hub-desc">Manage villages within each commune.</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <!-- Switched off
+        <a class="hub-card" href="#/standinginstructions/history" has-permission='READ_STANDINGINSTRUCTION'>
+            <span class="hub-icon"><i class="fa-solid fa-book" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.standinginstruction.history' | translate}}</span>
+                <span class="hub-desc">{{'label.view.standinginstructions.history.logging' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <!-- Switched off
+        <a class="hub-card" href="#/advsearch">
+            <span class="hub-icon"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.fund.mapping' | translate}}</span>
+                <span class="hub-desc">{{'label.view.advance.search.fund.mapping' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <!-- Switched off
+        <a class="hub-card" href="#/passwordpreferences" has-permission='READ_PASSWORD_VALIDATION_POLICY'>
+            <span class="hub-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.passwordPreferences' | translate}}</span>
+                <span class="hub-desc">{{'label.view.passwordPreferences' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <!-- Switched off
+        <a class="hub-card" href="#/viewallprovisionings" has-permission='VIEW_PROVISIONS'>
+            <span class="hub-icon"><i class="fa-solid fa-pencil" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.createprovisioningcriteria' | translate}}</span>
+                <span class="hub-desc">{{'label.view.createprovisioningcriteria' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <!-- Switched off
+        <a class="hub-card" href="#/entitydatatablechecks" has-permission='READ_ENTITY_DATATABLE_CHECK'>
+            <span class="hub-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.entitydatatablechecks' | translate}}</span>
+                <span class="hub-desc">{{'label.view.entitydatatablechecks' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <!-- Switched off
+        <a class="hub-card" href="#/adhocquery" has-permission='VIEW_ADHOC'>
+            <span class="hub-icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.adhoc' | translate}}</span>
+                <span class="hub-desc">{{'label.view.adhocs' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <a class="hub-card" href="#/currconfig" has-permission='READ_CURRENCY'>
+            <span class="hub-icon"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.currencyconfig' | translate}}</span>
+                <span class="hub-desc">{{'label.currenciesavailableacrossorganizationfordifferentproducts' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <!-- Switched off
+        <a class="hub-card" href="#/managefunds" has-permission='READ_FUND'>
+            <span class="hub-icon"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.managefunds' | translate}}</span>
+                <span class="hub-desc">{{'label.fundsareassociatedwithloans' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <a class="hub-card" href="#/bulkloan" has-permission='BULKREASSIGN_LOAN'>
+            <span class="hub-icon"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.bulkloanreassignment' | translate}}</span>
+                <span class="hub-desc">{{'label.easywaytoreassignalltheloanfromonelotoanotherlo' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <!-- Switched off
+        <a class="hub-card" href="#/tellers" has-permission='READ_TELLER'>
+            <span class="hub-icon"><i class="fa-solid fa-cash-register" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.tellercashmanagement' | translate}}</span>
+                <span class="hub-desc">{{'label.view.tellercashmanagement' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <a class="hub-card" href="#/workingdays" has-permission='READ_WORKINGDAYS'>
+            <span class="hub-icon"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.workingDays' | translate}}</span>
+                <span class="hub-desc">{{'label.view.workingDays' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/viewpaymenttype" has-permission='READ_PAYMENTTYPE'>
+            <span class="hub-icon"><i class="fa-solid fa-credit-card" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.paymentTypes' | translate}}</span>
+                <span class="hub-desc">{{'label.view.paymentTypes' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <!-- Switched off
+        <a class="hub-card" href="#/smscampaigns" has-permission='VIEW_SMSCAMPAIGNS'>
+            <span class="hub-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.smscampaings' | translate}}</span>
+                <span class="hub-desc">{{'label.view.smscampaigns' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/bulkimport" has-permission='VIEW_BULKIMPORT'>
+            <span class="hub-icon"><i class="fa-solid fa-upload" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.bulkimport' | translate}}</span>
+                <span class="hub-desc">{{'label.view.bulkimport' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
     </div>
 </div>

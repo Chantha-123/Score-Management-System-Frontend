@@ -1,19 +1,24 @@
-<div class="content-container ui-v2" ng-controller="ViewLoanCollateralController">
+<div class="content-container ui-v2 cs-page vc-page" ng-controller="ViewLoanCollateralController">
 
-	<div class="ui-page-head">
+	<nav class="ui-crumb">
+		<a href="#/richdashboard" class="ui-crumb-home" title="{{'label.anchor.home' | translate}}" aria-label="{{'label.anchor.home' | translate}}"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+		<span class="ui-crumb-sep">/</span>
+		<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
+		<span class="ui-crumb-sep">/</span>
+		<span>{{'label.heading.viewcollateral' | translate}}</span>
+	</nav>
+	<div class="ui-page-head ui-page-head--tile">
 		<div class="ui-page-head-main">
-			<nav class="ui-crumb">
-				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-				<span class="ui-crumb-sep">/</span>
-				<span>{{'label.heading.viewcollateral' | translate}}</span>
-			</nav>
-			<h1 class="ui-title">{{collateral.type.name}}</h1>
+			<span class="ui-head-tile"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>
+			<div class="vc-title-row">
+				<h1 class="ui-title">{{collateral.type.name}}</h1>
+			</div>
 		</div>
 		<div class="ui-head-actions" data-ng-show="showEditButtons">
-			<a href="#/loan/{{loanId}}/editcollateral/{{collateralId}}" class="btn btn-default btn-sm" has-permission='UPDATE_COLLATERAL'>
+			<a href="#/loan/{{loanId}}/editcollateral/{{collateralId}}" class="btn btn-default" has-permission='UPDATE_COLLATERAL'>
 				<i class="fa fa-edit"></i> {{'label.button.edit' | translate}}
 			</a>
-			<button type="button" ng-click="deleteCollateral()" class="btn btn-danger-outline btn-sm" has-permission='DELETE_COLLATERAL'>
+			<button type="button" ng-click="deleteCollateral()" class="btn btn-danger-outline" has-permission='DELETE_COLLATERAL'>
 				<i class="fa fa-trash"></i> {{'label.button.delete' | translate}}
 			</button>
 		</div>
@@ -33,33 +38,31 @@
 		</div>
 	</script>
 
-	<div class="ui-card">
-		<div class="ui-card-head">
-			<h3 class="ui-card-title">{{'label.heading.viewcollateral' | translate}}</h3>
-		</div>
-		<div class="ui-card-body ui-card-body--flush">
-			<div class="ui-table-wrap">
-				<table class="ui-table">
-					<tbody>
-					<tr>
-						<th scope="row" class="width30">{{'label.heading.name' | translate}}</th>
-						<td>{{collateral.type.name}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{'label.heading.description' | translate}}</th>
-						<td>{{collateral.description}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{'label.heading.currency' | translate}}</th>
-						<td>{{collateral.currency.name}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{'label.heading.value' | translate}}</th>
-						<td><span class="ui-num">{{collateral.currency.displaySymbol}}&nbsp;&nbsp;{{collateral.value}}</span></td>
-					</tr>
-					</tbody>
-				</table>
-			</div>
+	<div class="ui-card vc-profile">
+		<div class="vc-info">
+			<section class="vc-panel vc-panel--cols">
+				<h3 class="vc-panel-head"><i class="fa-solid fa-gem" aria-hidden="true"></i> {{'label.heading.viewcollateral' | translate}}</h3>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-tag" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.name' | translate}}</div>
+					<div class="vc-info-value">{{collateral.type.name}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-align-left" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.description' | translate}}</div>
+					<div class="vc-info-value vc-keep-case">{{collateral.description}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.currency' | translate}}</div>
+					<div class="vc-info-value">{{collateral.currency.name}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.value' | translate}}</div>
+					<div class="vc-info-value"><span class="ui-num">{{collateral.currency.displaySymbol}}&nbsp;&nbsp;{{collateral.value}}</span></div>
+				</div>
+			</section>
 		</div>
 	</div>
 

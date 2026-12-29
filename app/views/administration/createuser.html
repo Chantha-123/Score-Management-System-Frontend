@@ -1,13 +1,15 @@
 <div class="content-container">
-    <ul class="breadcrumb">
-        <li><a href="#/users">{{'label.anchor.users' | translate}}</a></li>
-        <li class="active">{{'label.anchor.createuser' | translate}}</li>
-    </ul>
-	<form name="createuserform" novalidate="" class="card form-horizontal well" ng-controller="CreateUserController"
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{'label.anchor.createuser' | translate}}</h2>
+        <div>
+            <span class="ca-hero-chip"><i class="fa-solid fa-user" aria-hidden="true"></i> <a href="#/users">{{'label.anchor.users' | translate}}</a></span>
+        </div>
+    </div>
+	<form name="createuserform" novalidate="" class="ca-card form-horizontal" ng-controller="CreateUserController"
 	      rc-submit="submit()">
 	    <api-validate></api-validate>
 	    <fieldset>
-	        <legend>{{'label.heading.createuser' | translate}}</legend>
+	        <div class="ca-section-heading"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> {{'label.heading.createuser' | translate}}</div>
 	        <div class="form-group">
 	            <label class="control-label col-sm-2" for="username">{{'label.input.username' | translate}}<span
 	                    class="required">*</span></label>
@@ -186,7 +188,7 @@
 				</div>
 			</div>
 
-	        <div class="col-md-offset-3">
+	        <div class="ca-form-actions">
 	            <a id="cancel" href="#/users" class="btn btn-default">{{'label.button.cancel' | translate}}</a>
 	            <button id="save" type="submit" class="btn btn-primary" has-permission='CREATE_USER'>{{'label.button.save' | translate}}</button>
 	        </div>

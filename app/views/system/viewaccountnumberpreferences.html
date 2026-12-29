@@ -1,8 +1,10 @@
 <div class="content-container" data-ng-controller="ViewAccountNumberPreferencesController">
-    <ul class="breadcrumb">
-        <li><a href="#/accountnumberpreferences">{{'label.anchor.accountNumberPreferences' | translate}}</a></li>
-        <li class="active">{{'label.anchor.viewAccountNumberPreferences' | translate}}</li>
-    </ul>
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{'label.anchor.viewAccountNumberPreferences' | translate}}</h2>
+        <div>
+            <span class="ca-hero-chip"><i class="fa-solid fa-list" aria-hidden="true"></i> <a href="#/accountnumberpreferences">{{'label.anchor.accountNumberPreferences' | translate}}</a></span>
+        </div>
+    </div>
     <script type="text/ng-template" id="deletepreferences.html">
         <div class="modal-header silver">
             <h3 class="bolder">{{'label.heading.deletePreferences' | translate}}</h3>
@@ -14,17 +16,14 @@
             <button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
         </div>
     </script>
-    <div class="card">
+    <div class="ca-card">
         <div class="content">
-            <div class="toolbar">
-                <h4>{{'label.heading.viewAccountNumberPreferences' | translate}}</h4>
-            </div>
-            <br/>
+            <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{'label.heading.viewAccountNumberPreferences' | translate}}</div>
             <form name="viewprefform" novalidate="" class="form-horizontal" rc-submit="submit()">
                 <api-validate></api-validate>
                 <fieldset>
                     <div class="form-group">
-                        <label class="col-sm-2">{{'label.input.accountType' | translate}}<span class="required">*</span></label>
+                        <label class="control-label col-sm-2">{{'label.input.accountType' | translate}}<span class="required">*</span></label>
                         <div class="col-sm-3">
                             {{accountType}}
                         </div>
@@ -40,21 +39,21 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="col-sm-2">{{'label.input.addPrefix' | translate}}</label>
+                        <label class="control-label col-sm-2">{{'label.input.addPrefix' | translate}}</label>
 
                         <div class="col-sm-3">
                             <input id="activeCheckbox" type="checkbox" ng-model="addPrefix"  ng-disabled="true">
                         </div>
                     </div>
                     <div class="form-group" ng-show="addPrefix">
-                        <label class="col-sm-2">{{'label.input.prefixField' | translate}}</label>
+                        <label class="control-label col-sm-2">{{'label.input.prefixField' | translate}}</label>
                         <div class="col-sm-3">{{prefixType}}</div>
                     </div>
                     <div class="form-group" ng-show="addCharacter">
-                        <label class="col-sm-2">{{'label.input.prefixcharacter' | translate}}</label>
+                        <label class="control-label col-sm-2">{{'label.input.prefixcharacter' | translate}}</label>
                         <div class="col-sm-3">{{prefixCharacter}}</div>
                     </div>
-                    <div class="col-md-offset-5">
+                    <div class="ca-form-actions">
                         <button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{'label.button.back' | translate}}</button>
                     </div>
                 </fieldset>

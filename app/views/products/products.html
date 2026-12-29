@@ -1,68 +1,109 @@
-<div class="content-container">
+<div class="content-container ui-v2 cs-page hub-page">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">{{'label.anchor.products' | translate}}</h2>
-	</div>
+    <!-- Page header -->
+    <div class="ui-page-head ui-page-head--tile">
+        <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-box" aria-hidden="true"></i></span>
+            <h1 class="ui-title">{{'label.anchor.products' | translate}}</h1>
+        </div>
+    </div>
 
-	<div class="ca-card">
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-cube"></i> {{'label.anchor.products' | translate}}
-		</div>
-		<div class="row">
-			<div class="col-md-6 col-sm-6">
-				<div class="list-group">
-					<a class="list-group-item" href="#/loanproducts" has-permission='READ_LOANPRODUCT'>
-						<h4 class="list-group-item-heading"><i class="fa fa-tags fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.loanproducts' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.addnewloanproductor' | translate}}</p>
-					</a>
-					<!-- <a class="list-group-item" href="#/savingproducts" has-permission='READ_SAVINGSPRODUCT'>
-						<h4 class="list-group-item-heading"><i class="fa fa-large fa fa-briefcase"></i>&nbsp;&nbsp;{{'label.anchor.savingproducts' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.addnewsavingproductor' | translate}}</p>
-					</a> -->
-					<!-- <a class="list-group-item" href="#/shareproducts" has-permission='READ_SHAREPRODUCT'>
-						<h4 class="list-group-item-heading"><i class="fa fa-large fa fa-briefcase"></i>&nbsp;&nbsp;{{'label.anchor.shareproducts' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.addnewshareproductor' | translate}}</p>
-					</a> -->
-					<!-- <a class="list-group-item" href="#/rates" has-permission='READ_RATE'>
-						<h4 class="list-group-item-heading"><i class="fa fa-bar-chart-o fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.rates' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.rates' | translate}}</p>
-					</a> -->
-					<a class="list-group-item" href="#/collaterals" has-permission='READ_COLLATERAL_PRODUCT'>
-						<h4 class="list-group-item-heading"><i class="fa fa-lock fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.collaterals' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.collaterals' | translate}}</p>
-					</a>
-				</div>
-			</div>
-			<div class="col-md-6 col-sm-6">
-				<div class="list-group">
-					<a class="list-group-item" href="#/charges" has-permission='READ_CHARGE'>
-						<h4 class="list-group-item-heading"><i class="fa fa-money fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.charges' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.definecharges' | translate}}</p>
-					</a>
-					<!-- <a class="list-group-item" href="#/productmix" has-permission='READ_PRODUCTMIX'>
-						<h4 class="list-group-item-heading"><i class="fa fa-large fa fa-random"></i>&nbsp;&nbsp;{{'label.anchor.productsmix' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.definesrulesfortakingmul' | translate}}</p>
-					</a>
-					<a class="list-group-item" href="#/fixeddepositproducts" has-permission='READ_FIXEDDEPOSITPRODUCT'>
-						<h4 class="list-group-item-heading"><i class="fa fa-large fa fa-briefcase"></i>&nbsp;&nbsp;{{'label.anchor.fixeddepositproducts' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.fixeddepositproduct.def' | translate}}</p>
-					</a>
-					<a class="list-group-item" href="#/recurringdepositproducts" has-permission='READ_RECURRINGDEPOSITPRODUCT'>
-						<h4 class="list-group-item-heading"><i class="fa fa-large fa fa-briefcase"></i>&nbsp;&nbsp;{{'label.anchor.recurringdepositproducts' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.recurringdepositproduct.def' | translate}}</p>
-					</a>
-					<a class="list-group-item" href="#/taxconfiguration" has-permission='READ_TAXGROUP'>
-						<h4 class="list-group-item-heading"><i class="fa fa-cogs fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.managetaxconfigurations' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.view.taxconfiguration' | translate}}</p>
-					</a>
-					<a class="list-group-item" href="#/floatingrates" has-permission='READ_FLOATINGRATE'>
-						<h4 class="list-group-item-heading"><i class="fa fa-money fa fa-large"></i>&nbsp;&nbsp;{{'label.anchor.floatingrates' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.definefloatingrates' | translate}}</p>
-					</a> -->
-				</div>
-			</div>
-		</div>
-	</div><!-- /.ca-card -->
-
+    <div class="hub-grid">
+        <a class="hub-card" href="#/loanproducts" has-permission='READ_LOANPRODUCT'>
+            <span class="hub-icon"><i class="fa-solid fa-tags" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.loanproducts' | translate}}</span>
+                <span class="hub-desc">{{'label.addnewloanproductor' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <!-- Switched off
+        <a class="hub-card" href="#/savingproducts" has-permission='READ_SAVINGSPRODUCT'>
+            <span class="hub-icon"><i class="fa-solid fa-piggy-bank" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.savingproducts' | translate}}</span>
+                <span class="hub-desc">{{'label.addnewsavingproductor' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <!-- Switched off
+        <a class="hub-card" href="#/shareproducts" has-permission='READ_SHAREPRODUCT'>
+            <span class="hub-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.shareproducts' | translate}}</span>
+                <span class="hub-desc">{{'label.addnewshareproductor' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <!-- Switched off
+        <a class="hub-card" href="#/rates" has-permission='READ_RATE'>
+            <span class="hub-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.rates' | translate}}</span>
+                <span class="hub-desc">{{'label.rates' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <a class="hub-card" href="#/collaterals" has-permission='READ_COLLATERAL_PRODUCT'>
+            <span class="hub-icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.collaterals' | translate}}</span>
+                <span class="hub-desc">{{'label.collaterals' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/charges" has-permission='READ_CHARGE'>
+            <span class="hub-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.charges' | translate}}</span>
+                <span class="hub-desc">{{'label.definecharges' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <!-- Switched off
+        <a class="hub-card" href="#/productmix" has-permission='READ_PRODUCTMIX'>
+            <span class="hub-icon"><i class="fa-solid fa-shuffle" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.productsmix' | translate}}</span>
+                <span class="hub-desc">{{'label.definesrulesfortakingmul' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/fixeddepositproducts" has-permission='READ_FIXEDDEPOSITPRODUCT'>
+            <span class="hub-icon"><i class="fa-solid fa-vault" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.fixeddepositproducts' | translate}}</span>
+                <span class="hub-desc">{{'label.fixeddepositproduct.def' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/recurringdepositproducts" has-permission='READ_RECURRINGDEPOSITPRODUCT'>
+            <span class="hub-icon"><i class="fa-solid fa-rotate" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.recurringdepositproducts' | translate}}</span>
+                <span class="hub-desc">{{'label.recurringdepositproduct.def' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/taxconfiguration" has-permission='READ_TAXGROUP'>
+            <span class="hub-icon"><i class="fa-solid fa-percent" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.managetaxconfigurations' | translate}}</span>
+                <span class="hub-desc">{{'label.view.taxconfiguration' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/floatingrates" has-permission='READ_FLOATINGRATE'>
+            <span class="hub-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.anchor.floatingrates' | translate}}</span>
+                <span class="hub-desc">{{'label.definefloatingrates' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+    </div>
 </div>

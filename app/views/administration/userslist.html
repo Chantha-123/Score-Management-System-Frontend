@@ -1,41 +1,66 @@
-<div class="content-container" ng-controller="UserListController">
-    <ul class="breadcrumb">
-        <li class="active">{{'label.anchor.users' | translate}}</li>
-    </ul>
-    <div class="card">
-        <div class="toolbar">
-            <h4>Users</h4>
+<div class="content-container ui-v2 clients-page" ng-controller="UserListController">
+
+    <!-- Page header -->
+    <div class="ui-page-head ui-page-head--tile">
+        <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span>
+            <h1 class="ui-title">{{'label.anchor.users' | translate}}</h1>
         </div>
-        <br>
-        <div class="content">
-            <div class="row">
-                <div class="col-sm-10 col-md-10">
-                    <input ng-model="filterText" type="text" ng-keyup="onFilter()" class="span marginbottom0px form-control" placeholder="{{'label.input.filterbyname' | translate}}">
-                </div>
-                <div class="col-sm-2 col-md-2">
-                    <a href="#/createuser" class="btn btn-primary pull-right" has-permission='CREATE_USER'><i class="fa fa-plus "></i>&nbsp;&nbsp;{{'label.button.createuser' | translate}}</a>
-                </div>
-            </div>
+        <div class="ui-head-actions">
+            <a href="#/createuser" class="btn btn-primary" has-permission='CREATE_USER'>
+                <i class="fa fa-plus"></i> {{'label.button.createuser' | translate}}
+            </a>
         </div>
-        <hr/>
-        <table class="table">
-            <thead>
-            <tr class="graybg">
-                <th>{{'label.heading.firstname' | translate}}</th>
-                <th>{{'label.heading.lastname' | translate}}</th>
-                <th>{{'label.heading.email' | translate}}</th>
-                <th>{{'label.heading.office' | translate}}</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr class="pointer-main" dir-paginate="user in users | orderBy:'firstname':reverse  | filter:filterText |  itemsPerPage: UsersPerPage">
-                <td class="pointer" data-ng-click="routeTo(user.id)">{{user.firstname}}</td>
-                <td class="pointer" data-ng-click="routeTo(user.id)">{{user.lastname}}</td>
-                <td class="pointer" data-ng-click="routeTo(user.id)">{{user.email}}</td>
-                <td class="pointer" data-ng-click="routeTo(user.id)">{{user.officeName}}</td>
-            </tr>
-            </tbody>
-        </table>
-        <dir-pagination-controls boundary-links="true" template-url="bower_components/angular-utils-pagination/dirPagination.tpl.html">
+    </div>
+
+    <!-- Filter -->
+    <div class="cp-search-form">
+        <div class="cp-input-wrap cp-input-grow">
+            <i class="fa fa-filter cp-input-icon"></i>
+            <input ng-model="filterText" type="text" class="cp-input"
+                   placeholder="{{'label.input.filterbyname.short' | translate}}"
+                   aria-label="{{'label.input.filterbyname.short' | translate}}">
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="ui-card">
+        <div class="ui-table-wrap">
+            <table class="ui-table">
+                <thead>
+                <tr>
+                    <th class="cp-th-no">{{'label.heading.rowno' | translate}}</th>
+                    <th>{{'label.heading.firstname' | translate}}</th>
+                    <th>{{'label.heading.lastname' | translate}}</th>
+                    <th>{{'label.heading.email' | translate}}</th>
+                    <th>{{'label.heading.office' | translate}}</th>
+                    <th class="cp-th-arrow"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="cp-row" data-ng-click="routeTo(user.id)"
+                    dir-paginate="user in users | orderBy:'firstname':reverse | filter:filterText | itemsPerPage: UsersPerPage"
+                    current-page="currentPage">
+                    <td class="cp-td-num">{{(currentPage - 1) * UsersPerPage + $index + 1}}</td>
+                    <td>
+                        <div class="cp-td-name">
+                            <span class="cp-avatar">{{user.firstname.charAt(0).toUpperCase()}}</span>
+                            <span class="cp-name-text">{{user.firstname}}</span>
+                        </div>
+                    </td>
+                    <td>{{user.lastname}}</td>
+                    <td>{{user.email || '–'}}</td>
+                    <td>{{user.officeName}}</td>
+                    <td class="cp-td-arrow"><i class="fa fa-chevron-right"></i></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cp-pagination-wrap">
+            <dir-pagination-controls align="center" boundary-links="true"
+                                     template-url="bower_components/angular-utils-pagination/dirPagination.tpl.html">
+            </dir-pagination-controls>
+        </div>
     </div>
 </div>

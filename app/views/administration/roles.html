@@ -1,41 +1,73 @@
-<div class="content-container">
-    <ul class="breadcrumb">
-        <li><a href="#/system">{{'label.anchor.system' | translate}}</a></li>
-        <li class="active">{{'label.anchor.viewroles' | translate}}</li>
-    </ul>
-	<div class="card" data-ng-controller="RoleController">
-		<div class="content">
-	    	<div class="toolbar"></div>
-	    	<br>
-	    	<div class="row">
-		        <div class="col-md-6">
-		            <input ng-autofocus="true" ng-model="filterText" type="text" ng-keyup="onFilter()" class="form-control" placeholder="{{'label.input.filterbyname' | translate}}">
-		        </div>
-		        <div class="col-md-6">
-		            <a href="#/admin/addrole" class="btn btn-primary pull-right" has-permission='CREATE_ROLE'><i class="fa fa-plus "></i> {{'label.button.addrole' | translate}}</a>
-		        </div>
-		    </div>
-		    <hr/>
-		    <table class="table">
-		        <thead>
-		        <tr class="graybg">
-		            <th>{{'label.heading.name' | translate}}</th>
-		            <th>{{'label.heading.description' | translate}}</th>
-					<th>{{'label.heading.status' | translate}}</th>
-		        </tr>
-		        </thead>
-		        <tbody>
-		        <tr class="pointer-main" dir-paginate="role in roles | orderBy:'name':reverse | filter:filterText | itemsPerPage: RolesPerPage">
-		            <td class="pointer" data-ng-click="routeTo(role.id)">{{role.name}}</td>
-		            <td class="pointer" data-ng-click="routeTo(role.id)">{{role.description}}</td>
-					<td class="pointer" data-ng-click="routeTo(role.id)">
-						<div ng-if="!isRoleEnable(role.disabled)">{{'label.heading.enabledrole' | translate }}</div>
-						<div ng-if="isRoleEnable(role.disabled)">{{'label.heading.disabled' | translate }}</div>
-					</td>
-		        </tr>
-		        </tbody>
-		    </table>
-	    </div>
-        <dir-pagination-controls boundary-links="true" template-url="bower_components/angular-utils-pagination/dirPagination.tpl.html"></dir-pagination-controls>
-	</div>
+<div class="content-container ui-v2 clients-page" data-ng-controller="RoleController">
+
+    <!-- Page header -->
+    <nav class="ui-crumb">
+        <a href="#/system">{{'label.anchor.system' | translate}}</a>
+        <span class="ui-crumb-sep">/</span>
+        <span>{{'label.heading.roles' | translate}}</span>
+    </nav>
+    <div class="ui-page-head ui-page-head--tile">
+        <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+            <h1 class="ui-title">{{'label.heading.roles' | translate}}</h1>
+        </div>
+        <div class="ui-head-actions">
+            <a href="#/admin/addrole" class="btn btn-primary" has-permission='CREATE_ROLE'>
+                <i class="fa fa-plus"></i> {{'label.button.addrole' | translate}}
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="cp-search-form">
+        <div class="cp-input-wrap cp-input-grow">
+            <i class="fa fa-filter cp-input-icon"></i>
+            <input ng-autofocus="true" ng-model="filterText" type="text" ng-keyup="onFilter()" class="cp-input"
+                   placeholder="{{'label.input.filterbyname.short' | translate}}"
+                   aria-label="{{'label.input.filterbyname.short' | translate}}">
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="ui-card">
+        <div class="ui-table-wrap">
+            <table class="ui-table">
+                <thead>
+                <tr>
+                    <th class="cp-th-no">{{'label.heading.rowno' | translate}}</th>
+                    <th>{{'label.heading.name' | translate}}</th>
+                    <th>{{'label.heading.description' | translate}}</th>
+                    <th>{{'label.heading.status' | translate}}</th>
+                    <th class="cp-th-arrow"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="cp-row" data-ng-click="routeTo(role.id)"
+                    dir-paginate="role in roles | orderBy:'name':reverse | filter:filterText | itemsPerPage: RolesPerPage"
+                    current-page="currentPage">
+                    <td class="cp-td-num">{{(currentPage - 1) * RolesPerPage + $index + 1}}</td>
+                    <td>
+                        <div class="cp-td-name">
+                            <span class="cp-avatar">{{role.name.charAt(0).toUpperCase()}}</span>
+                            <span class="cp-name-text">{{role.name}}</span>
+                        </div>
+                    </td>
+                    <td>{{role.description}}</td>
+                    <td>
+                        <!-- isRoleEnable returns the flag it is given, so it is true for a disabled role -->
+                        <span class="cp-badge statusactive" ng-if="!isRoleEnable(role.disabled)">{{'label.heading.enabledrole' | translate}}</span>
+                        <span class="cp-badge statusclosed" ng-if="isRoleEnable(role.disabled)">{{'label.heading.disabled' | translate}}</span>
+                    </td>
+                    <td class="cp-td-arrow"><i class="fa fa-chevron-right"></i></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cp-pagination-wrap">
+            <dir-pagination-controls align="center" boundary-links="true"
+                                     template-url="bower_components/angular-utils-pagination/dirPagination.tpl.html">
+            </dir-pagination-controls>
+        </div>
+    </div>
 </div>

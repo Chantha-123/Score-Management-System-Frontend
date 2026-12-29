@@ -1,68 +1,107 @@
-<div class="content-container">
+<div class="content-container ui-v2 cs-page hub-page">
 
-	<!-- Hero -->
-	<div class="ca-page-hero">
-		<h2 class="ca-page-title">Accounting</h2>
-	</div>
+    <!-- Page header -->
+    <div class="ui-page-head ui-page-head--tile">
+        <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
+            <h1 class="ui-title">{{'label.anchor.accounting' | translate}}</h1>
+        </div>
+    </div>
 
-	<div class="ca-card">
-		<div class="ca-section-heading" style="margin-top:0;">
-			<i class="fa fa-book"></i> Accounting
-		</div>
-		<div class="row">
-			<div class="col-sm-6">
-				<div class="list-group">
-					<a class="list-group-item" href="#/accounting_rules" has-permission='READ_ACCOUNTINGRULE'>
-						<h4 class="list-group-item-heading"><i class="fa fa-lock fa-large"></i>&nbsp;&nbsp;{{'label.heading.accountingrules' | translate}}</h4>
-						<p class="list-group-item-text">{{ 'label.listsallaccountingrules' | translate}}</p>
-					</a>
-					<a class="list-group-item" href="#/freqposting" has-permission='CREATE_JOURNALENTRY'>
-						<h4 class="list-group-item-heading"><i class="fa fa-repeat fa-large"></i>&nbsp;&nbsp;{{'label.heading.frequentpostings' | translate}}</h4>
-						<p class="list-group-item-text">{{'label.thesearepredefinedpostings' | translate}}</p>
-					</a>
-					<a class="list-group-item" href="#/journalentry" has-permission='CREATE_JOURNALENTRY'>
-						<h4 class="list-group-item-heading"><i class="fa fa-plus fa-large"></i>&nbsp;&nbsp;{{'label.heading.addjournalentries' | translate}}</h4>
-						<p class="list-group-item-text">{{ 'label.manualjournalentrytransactionsrecordedinajournal' | translate}}</p>
-					</a>
-					<a class="list-group-item" href="#/searchtransaction" has-permission='READ_JOURNALENTRY'>
-						<h4 class="list-group-item-heading"><i class="fa fa-search fa-large"></i>&nbsp;&nbsp;{{'label.heading.searchjournalentries' | translate}}</h4>
-						<p class="list-group-item-text">{{ 'label.advancesearchoptionforjournalentries' | translate}}</p>
-					</a>
-					<!-- <a class="list-group-item" href="#/financialactivityaccountmappings" has-permission='READ_FINANCIALACTIVITYACCOUNT'>
-						<h4 class="list-group-item-heading"><i class="fa fa-random fa-large"></i>&nbsp;&nbsp;{{'label.heading.financialactivity.accountmappings' | translate}}</h4>
-						<p class="list-group-item-text">{{ 'label.listof.financialactivity.accountmappings' | translate}}</p>
-					</a> -->
-					<!-- <a class="list-group-item" href="#/openingbalances" has-permission='READ_JOURNALENTRY'>
-						<h4 class="list-group-item-heading"><i class="fa fa-dollar fa-large"></i>&nbsp;&nbsp;{{'label.heading.define.openingbalances' | translate}}</h4>
-						<p class="list-group-item-text">{{ 'label.define.openingbalances' | translate}}</p>
-					</a> -->
-				</div>
-			</div>
-			<div class="col-sm-6">
-				<div class="list-group">
-					<a class="list-group-item" href="#/accounting_coa" has-permission='READ_GLACCOUNT'>
-						<h4 class="list-group-item-heading"><i class="fa fa-sitemap fa-large"></i>&nbsp;&nbsp;{{'label.heading.chartofaccounts' | translate}}</h4>
-						<p class="list-group-item-text">{{ 'label.listoftheaccountsusedbytheorganization' | translate}}</p>
-					</a>
-					<a class="list-group-item" href="#/accounts_closure" has-permission='READ_GLCLOSURE'>
-						<h4 class="list-group-item-heading"><i class="fa fa-folder fa-large"></i>&nbsp;&nbsp;{{'label.heading.closingentries' | translate}}</h4>
-						<p class="list-group-item-text">{{ 'label.journalentriesmadeattheendofanaccountingperiod' | translate}}</p>
-					</a>
-					<a class="list-group-item" href="#/run_periodic_accrual" has-permission='EXECUTE_PERIODICACCRUALACCOUNTING'>
-						<h4 class="list-group-item-heading"><i class="fa fa-cog fa-large"></i>&nbsp;&nbsp;{{'label.heading.execute.periodic.accounting' | translate}}</h4>
-						<p class="list-group-item-text">{{ 'label.execute.periodic.accounting' | translate}}</p>
-					</a>
-					<!-- <a class="list-group-item" href="#/viewprovisioningentries" has-permission='VIEW_PROVISIONING_ENTRIES'>
-						<h4 class="list-group-item-heading"><i class="fa fa-cog fa-large"></i>&nbsp;&nbsp;{{'label.heading.create.provisioning.entries' | translate}}</h4>
-						<p class="list-group-item-text">{{ 'label.create.provisioning.entries' | translate}}</p>
-					</a> -->
-					<a class="list-group-item" href="#/spotrates">
-						<h4 class="list-group-item-heading"><i class="fa fa-exchange fa-large"></i>&nbsp;&nbsp;Daily Spot Rates</h4>
-						<p class="list-group-item-text">Manage daily spot rates, buying rates, and selling rates by branch</p>
-					</a>
-				</div>
-			</div>
-		</div>
-	</div><!-- /.ca-card -->
-
+    <div class="hub-grid">
+        <a class="hub-card" href="#/accounting_rules" has-permission='READ_ACCOUNTINGRULE'>
+            <span class="hub-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.accountingrules' | translate}}</span>
+                <span class="hub-desc">{{'label.listsallaccountingrules' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/freqposting" has-permission='CREATE_JOURNALENTRY'>
+            <span class="hub-icon"><i class="fa-solid fa-repeat" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.frequentpostings' | translate}}</span>
+                <span class="hub-desc">{{'label.thesearepredefinedpostings' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/journalentry" has-permission='CREATE_JOURNALENTRY'>
+            <span class="hub-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.addjournalentries' | translate}}</span>
+                <span class="hub-desc">{{'label.manualjournalentrytransactionsrecordedinajournal' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/searchtransaction" has-permission='READ_JOURNALENTRY'>
+            <span class="hub-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.searchjournalentries' | translate}}</span>
+                <span class="hub-desc">{{'label.advancesearchoptionforjournalentries' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <!-- Switched off
+        <a class="hub-card" href="#/financialactivityaccountmappings" has-permission='READ_FINANCIALACTIVITYACCOUNT'>
+            <span class="hub-icon"><i class="fa-solid fa-shuffle" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.financialactivity.accountmappings' | translate}}</span>
+                <span class="hub-desc">{{'label.listof.financialactivity.accountmappings' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <!-- Switched off
+        <a class="hub-card" href="#/openingbalances" has-permission='READ_JOURNALENTRY'>
+            <span class="hub-icon"><i class="fa-solid fa-dollar-sign" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.define.openingbalances' | translate}}</span>
+                <span class="hub-desc">{{'label.define.openingbalances' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <a class="hub-card" href="#/accounting_coa" has-permission='READ_GLACCOUNT'>
+            <span class="hub-icon"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.chartofaccounts' | translate}}</span>
+                <span class="hub-desc">{{'label.listoftheaccountsusedbytheorganization' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/accounts_closure" has-permission='READ_GLCLOSURE'>
+            <span class="hub-icon"><i class="fa-solid fa-folder-closed" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.closingentries' | translate}}</span>
+                <span class="hub-desc">{{'label.journalentriesmadeattheendofanaccountingperiod' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <a class="hub-card" href="#/run_periodic_accrual" has-permission='EXECUTE_PERIODICACCRUALACCOUNTING'>
+            <span class="hub-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.execute.periodic.accounting' | translate}}</span>
+                <span class="hub-desc">{{'label.execute.periodic.accounting' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        <!-- Switched off
+        <a class="hub-card" href="#/viewprovisioningentries" has-permission='VIEW_PROVISIONING_ENTRIES'>
+            <span class="hub-icon"><i class="fa-solid fa-gear" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">{{'label.heading.create.provisioning.entries' | translate}}</span>
+                <span class="hub-desc">{{'label.create.provisioning.entries' | translate}}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+        -->
+        <a class="hub-card" href="#/spotrates">
+            <span class="hub-icon"><i class="fa-solid fa-right-left" aria-hidden="true"></i></span>
+            <span class="hub-text">
+                <span class="hub-title">Daily Spot Rates</span>
+                <span class="hub-desc">Manage daily spot rates, buying rates, and selling rates by branch</span>
+            </span>
+            <i class="fa-solid fa-chevron-right hub-arrow" aria-hidden="true"></i>
+        </a>
+    </div>
 </div>

@@ -1,13 +1,18 @@
-<div class="content-container ui-v2" ng-controller="ListGuarantorController">
+<div class="content-container ui-v2 cs-page vc-page" ng-controller="ListGuarantorController">
 
-	<div class="ui-page-head">
+	<nav class="ui-crumb">
+		<a href="#/richdashboard" class="ui-crumb-home" title="{{'label.anchor.home' | translate}}" aria-label="{{'label.anchor.home' | translate}}"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+		<span class="ui-crumb-sep">/</span>
+		<a href="#/viewloanaccount/{{loandetails.id}}">{{'label.anchor.viewloanaccount' | translate}}</a>
+		<span class="ui-crumb-sep">/</span>
+		<span>{{'label.anchor.guarantordetails' | translate}}</span>
+	</nav>
+	<div class="ui-page-head ui-page-head--tile">
 		<div class="ui-page-head-main">
-			<nav class="ui-crumb">
-				<a href="#/viewloanaccount/{{loandetails.id}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-				<span class="ui-crumb-sep">/</span>
-				<span>{{'label.anchor.guarantordetails' | translate}}</span>
-			</nav>
-			<h1 class="ui-title">{{'label.anchor.guarantordetails' | translate}}</h1>
+			<span class="ui-head-tile"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+			<div class="vc-title-row">
+				<h1 class="ui-title">{{'label.anchor.guarantordetails' | translate}}</h1>
+			</div>
 		</div>
 	</div>
 
@@ -102,63 +107,57 @@
 		</div>
 	</script>
 
-	<div class="ui-card">
-		<div class="ui-card-head">
-			<h3 class="ui-card-title">{{loandetails.loanProductName}} (#{{loandetails.accountNo}})</h3>
-		</div>
-		<div class="ui-card-body">
-			<div class="ui-summary">
-				<div class="ui-summary-item">
-					<span class="ui-summary-label">{{'label.heading.disbursementdate' | translate}}</span>
-					<span class="ui-summary-value">{{loandetails.timeline.actualDisbursementDate | DateFormat}}
-						<span data-ng-hide="loandetails.timeline.actualDisbursementDate">{{'label.heading.notavailable' | translate}}</span>
-					</span>
+	<div class="ui-card vc-profile">
+		<div class="vc-info">
+			<section class="vc-panel vc-panel--cols">
+				<h3 class="vc-panel-head"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> {{loandetails.loanProductName}} (#{{loandetails.accountNo}})</h3>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.disbursementdate' | translate}}</div>
+					<div class="vc-info-value">{{loandetails.timeline.actualDisbursementDate | DateFormat}} <span data-ng-hide="loandetails.timeline.actualDisbursementDate">{{'label.heading.notavailable' | translate}}</span></div>
 				</div>
-				<div class="ui-summary-item">
-					<span class="ui-summary-label">{{'label.heading.currency' | translate}}</span>
-					<span class="ui-summary-value">{{loandetails.currency.name}}</span>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.currency' | translate}}</div>
+					<div class="vc-info-value">{{loandetails.currency.name}}</div>
 				</div>
-				<div class="ui-summary-item">
-					<span class="ui-summary-label">{{'label.heading.loanofficer' | translate}}</span>
-					<span class="ui-summary-value">
-						<span data-ng-hide="loandetails.loanOfficerName">{{'label.unassigned' | translate}}</span>
-						{{loandetails.loanOfficerName}}&nbsp;
-						<span ng-show="loandetails.loanOfficerName">
-							<a ng-click="clickEvent('unassignloanofficer', loandetails.id)"><i class="fa fa-times"></i></a>
-						</span>
-					</span>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.loanofficer' | translate}}</div>
+					<div class="vc-info-value"><span data-ng-hide="loandetails.loanOfficerName">{{'label.unassigned' | translate}}</span> {{loandetails.loanOfficerName}}&nbsp; <span ng-show="loandetails.loanOfficerName"> <a ng-click="clickEvent('unassignloanofficer', loandetails.id)"><i class="fa fa-times"></i></a> </span></div>
 				</div>
-				<div class="ui-summary-item">
-					<span class="ui-summary-label">{{'label.heading.externalid' | translate}}</span>
-					<span class="ui-summary-value">{{loandetails.externalId}}</span>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.externalid' | translate}}</div>
+					<div class="vc-info-value">{{loandetails.externalId}}</div>
 				</div>
-				<div class="ui-summary-item">
-					<span class="ui-summary-label">{{'label.heading.loanpurpose' | translate}}</span>
-					<span class="ui-summary-value">{{loandetails.loanPurposeName}}
-						<span data-ng-hide="loandetails.loanPurposeName">{{'label.heading.notprovided' | translate}}</span>
-					</span>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.loanpurpose' | translate}}</div>
+					<div class="vc-info-value">{{loandetails.loanPurposeName}} <span data-ng-hide="loandetails.loanPurposeName">{{'label.heading.notprovided' | translate}}</span></div>
 				</div>
-				<div class="ui-summary-item">
-					<span class="ui-summary-label">{{'label.heading.approvedamount' | translate}}</span>
-					<span class="ui-summary-value ui-num">{{loandetails.approvedPrincipal | number}}</span>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.approvedamount' | translate}}</div>
+					<div class="vc-info-value">{{loandetails.approvedPrincipal | number}}</div>
 				</div>
-				<div class="ui-summary-item">
-					<span class="ui-summary-label">{{'label.heading.disburseamount' | translate}}</span>
-					<span class="ui-summary-value ui-num">{{loandetails.principal | number}}</span>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.disburseamount' | translate}}</div>
+					<div class="vc-info-value">{{loandetails.principal | number}}</div>
 				</div>
-				<div class="ui-summary-item">
-					<span class="ui-summary-label">{{'label.heading.arrearsby' | translate}}</span>
-					<span class="ui-summary-value ui-num" ng-class="{'is-danger': loandetails.summary.totalOverdue > 0}">{{loandetails.summary.totalOverdue | number}}
-						<span data-ng-hide="loandetails.summary.totalOverdue>=0">{{'label.heading.notprovided' | translate}}</span>
-					</span>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{'label.heading.arrearsby' | translate}}</div>
+					<div class="vc-info-value"><span ng-class="{'is-danger': loandetails.summary.totalOverdue >0}">{{loandetails.summary.totalOverdue | number}} <span data-ng-hide="loandetails.summary.totalOverdue>=0">{{'label.heading.notprovided' | translate}}</span></span></div>
 				</div>
-			</div>
+			</section>
 		</div>
 	</div>
 
 	<div class="ui-card" ng-show="guarantorDetails">
 		<div class="ui-card-head">
-			<h3 class="ui-card-title">{{'label.anchor.guarantordetails' | translate}}</h3>
+			<h3 class="ui-card-title"><i class="fa fa-shield" aria-hidden="true"></i> {{'label.anchor.guarantordetails' | translate}}</h3>
 			<label class="ui-check">
 				<input type="checkbox" data-ng-model="hideDeletedGuarantors" ng-true-value="true" ng-false-value="" ng-checked="isHideDeletedGuarantorsCheckboxChecked" ng-change="updateCheckBoxStatus()">
 				{{'label.input.hide.deleted.guarantor' | translate }}
@@ -192,7 +191,7 @@
 						<td class="num">{{guarantorfund.amount | number}}</td>
 						<td class="num">{{guarantorfund.amountRemaining | number}}</td>
 						<td><span class="ui-pill" ng-class="guarantorfund.status.code == 'guarantorFundStatusType.active' ? 'ui-pill--success' : 'ui-pill--muted'">{{guarantorfund.status.code | translate}}</span></td>
-						<td class="text-right" style="white-space: nowrap;">
+						<td class="text-right vc-row-actions">
 							<button class="btn btn-ghost btn-xs" data-ng-click="showDetails($parent.$index,$index)" title="{{'label.button.view' | translate}}"><i class="fa fa-eye"></i></button>
 							<a has-permission='READ_SAVINGSACCOUNT' id="viewtransactions"
 							   href="#/viewguarantortransactions/{{guarantorfund.savingsAccount.id}}/{{guarantorfund.id}}/listguarantors/{{guarantor.loanId}}"
@@ -212,7 +211,7 @@
 						<td>&nbsp;</td>
 						<td data-ng-show="guarantor.status"><span class="ui-pill ui-pill--success">{{'guarantorFundStatusType.active' | translate}}</span></td>
 						<td data-ng-hide="guarantor.status"><span class="ui-pill ui-pill--muted">{{'guarantorFundStatusType.deleted' | translate}}</span></td>
-						<td class="text-right" style="white-space: nowrap;">
+						<td class="text-right vc-row-actions">
 							<button class="btn btn-ghost btn-xs" data-ng-click="showDetails($index,null)" title="{{'label.button.view' | translate}}"><i class="fa fa-eye"></i></button>
 							<a data-ng-show="guarantor.status && guarantor.guarantorType.id == 3 && guarantor.id"
 							   href="#/editguarantor/{{guarantor.id}}/{{guarantor.loanId}}" class="btn btn-ghost btn-xs" title="{{'label.button.edit' | translate}}"><i class="fa fa-edit"></i></a>

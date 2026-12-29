@@ -1,8 +1,8 @@
 <div class="content-container" ng-controller="CollectionSheetController">
-	<ul class="breadcrumb">
-	    <li class="active">{{'label.button.collectionsheet' | translate}}</li>
-	</ul>
-	<div class="card">
+	<div class="ca-page-hero">
+	    <h2 class="ca-page-title">{{'label.button.collectionsheet' | translate}}</h2>
+	</div>
+	<div class="ca-card">
 		<div class="content">
 				<form name="collectionsheetform" novalidate class="form-horizontal">
 				<api-validate></api-validate>
@@ -222,10 +222,9 @@
 				    <br>
 				</div>
 				<div ng-hide="noData" ng-show="collectionsheetdata" class="col-sm-3 col-md-3 paddedtop10">
-				    <strong><h4 style="background-color: #D6D6C2">{{'label.heading.totalduecollections' | translate}}</h4>
-				    </strong>
+				    <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{'label.heading.totalduecollections' | translate}}</div>
 
-				    <div class="templatekeys" style="background-color:#8585FF!important"
+				    <div class="templatekeys"
 				         ng-repeat="loanDueTotalCollection in totalDueCollection">
 				        {{loanDueTotalCollection.dueAmount | number}}&nbsp;&nbsp;
 				        {{loanDueTotalCollection.currencySymbol}}
@@ -265,7 +264,7 @@
 			        </table>
 			    </div>
 				<div class="col-sm-12 col-md-12 paddedtop10">
-				    <div class="col-md-offset-3 paddedtop">
+				    <div class="ca-form-actions">
 				        <a  ng-href="#/home" id="cancel" type="reset" class="btn btn-default" >{{'label.button.cancel' |
 				            translate}}
 				        </a>

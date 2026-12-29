@@ -1,9 +1,15 @@
 <div class="content-container">
-  <form name="creategadhocqueryform" novalidate="" class="card form-horizontal well"
+  <div class="ca-page-hero">
+      <h2 class="ca-page-title">{{'label.heading.createadhocquery' | translate}}</h2>
+      <div>
+          <span class="ca-hero-chip"><i class="fa-solid fa-list" aria-hidden="true"></i> <a href="#/adhocquery">{{'label.anchor.adhoc' | translate}}</a></span>
+      </div>
+  </div>
+  <form name="creategadhocqueryform" novalidate="" class="ca-card form-horizontal"
 	      ng-controller="CreateAdHocQueryController" rc-submit="submit()">
 		<api-validate></api-validate>
 	    <fieldset>
-	        <legend>{{'label.heading.createadhocquery' | translate}}</legend>
+	        <div class="ca-section-heading"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> {{'label.heading.createadhocquery' | translate}}</div>
 	        <div class="form-group">
 	            <label class="control-label col-sm-2" >{{'label.input.name' | translate}}
 	            </label>
@@ -87,7 +93,7 @@
 	        </div>
 	
 	
-	        <div class="col-md-offset-5">
+	        <div class="ca-form-actions">
 	            <a id="cancel" href="#/adhocquery" class="btn btn-default">{{'label.button.cancel' | translate}}</a>
 	            <button id="save" type="submit" class="btn btn-primary" has-permission='CREATE_USER'>{{'label.button.save' | translate}} </button>
 	        </div>

@@ -1,21 +1,22 @@
-<div ng-controller="MapCreditBureauToLpController">
+<div class="content-container" ng-controller="MapCreditBureauToLpController">
     <div>
-        <ul class="breadcrumb">
-            <li><a href="#/system">{{'label.anchor.system' | translate}}</a></li>
-            <li><a href="#/externalservices">{{'label.anchor.externalServices' | translate}}</a></li>
-            <li class="active">{{'label.anchor.mapcblp' | translate}}</li>
-        </ul>
+        <div class="ca-page-hero">
+            <h2 class="ca-page-title">{{'label.anchor.mapcblp' | translate}}</h2>
+            <div>
+                <span class="ca-hero-chip"><i class="fa-solid fa-gears" aria-hidden="true"></i> <a href="#/system">{{'label.anchor.system' | translate}}</a></span>
+                <span class="ca-hero-chip"><i class="fa-solid fa-list" aria-hidden="true"></i> <a href="#/externalservices">{{'label.anchor.externalServices' | translate}}</a></span>
+            </div>
+        </div>
 
     </div>
 
         <api-validate></api-validate>
         <fieldset>
 
-            <legend>{{ 'label.anchor.mapcblp' | translate }}</legend>
+            <div class="ca-card">
+            <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{ 'label.anchor.mapcblp' | translate }}</div>
 
-            <div class="card">
-
-                <form name="MapCreditBureauToLpController" novalidate="" class="form-horizontal well" ng-submit="submit()">
+                <form name="MapCreditBureauToLpController" novalidate="" class="form-horizontal" ng-submit="submit()">
 
             <div class="form-group">
                 <div class="control-label col-sm-2">
@@ -69,7 +70,7 @@
                 </div>
             </div>
 
-            <div class="col-md-offset-3">
+            <div class="ca-form-actions">
                 <a id="cancel" ng-href="#/externalservicesCB/CreditBureau" class="btn btn-default">{{'label.button.cancel' | translate}}</a>
 
                 <button id="save" type="submit" ng-disabled="!MapCreditBureauToLpController.$valid" has-permission='UPDATE_EXTERNALSERVICES' class="btn btn-primary">{{

@@ -1,7 +1,8 @@
-<div class="content-container ui-v2 lf-page" ng-controller="GuarantorController">
+<div class="content-container ui-v2 lf-page cs-page cc-page fm-page ff-page" ng-controller="GuarantorController">
 
 	<div class="ui-page-head">
 		<div class="ui-page-head-main">
+			<span class="ui-head-tile"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></span>
 			<nav class="ui-crumb">
 				<a href="#/viewloanaccount/{{loanId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
 				<span class="ui-crumb-sep">/</span>
@@ -20,7 +21,7 @@
 
 				<div class="ui-section">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{ 'label.heading.assignment' | translate }}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> {{ 'label.heading.assignment' | translate }}</h4>
 					</div>
 					<div class="ui-grid">
 						<div class="ui-field ui-span-all">
@@ -44,7 +45,7 @@
 				<div class="lf-switch" data-ng-switch on="temp">
 					<div class="ui-section" data-ng-switch-when="true">
 						<div class="ui-section-head">
-							<h4 class="ui-section-title">{{ 'label.input.name' | translate }}</h4>
+							<h4 class="ui-section-title"><i class="fa-solid fa-user" aria-hidden="true"></i> {{ 'label.input.name' | translate }}</h4>
 						</div>
 						<div class="ui-grid">
 							<div class="ui-field">
@@ -68,7 +69,7 @@
 
 					<div class="ui-section" data-ng-switch-when="false">
 						<div class="ui-section-head">
-							<h4 class="ui-section-title">{{ 'label.heading.personaldetails' | translate }}</h4>
+							<h4 class="ui-section-title"><i class="fa-solid fa-user" aria-hidden="true"></i> {{ 'label.heading.personaldetails' | translate }}</h4>
 						</div>
 						<div class="ui-grid">
 							<div class="ui-field">
@@ -124,7 +125,7 @@
 				<!-- Client details preview (existing client selected) -->
 				<div class="ui-section" data-ng-show="clientview">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.clientdetails' | translate}}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-user" aria-hidden="true"></i> {{'label.heading.clientdetails' | translate}}</h4>
 					</div>
 					<div class="ui-grid">
 						<div class="ui-field">

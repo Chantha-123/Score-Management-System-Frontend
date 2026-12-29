@@ -1,14 +1,16 @@
 <div class="content-container" ng-controller="EditExternalServicesConfigurationController">
-        <ul class="breadcrumb">
-            <li><a href="#/system">{{'label.anchor.system' | translate}}</a></li>
-            <li><a href="#/externalservices">{{'label.anchor.externalServices' | translate}}</a></li>
-            <li class="active">{{'label.anchor.editExternalServicesConfiguration' | translate}}</li>
-        </ul>
+        <div class="ca-page-hero">
+            <h2 class="ca-page-title">{{'label.anchor.editExternalServicesConfiguration' | translate}}</h2>
+            <div>
+                <span class="ca-hero-chip"><i class="fa-solid fa-gears" aria-hidden="true"></i> <a href="#/system">{{'label.anchor.system' | translate}}</a></span>
+                <span class="ca-hero-chip"><i class="fa-solid fa-list" aria-hidden="true"></i> <a href="#/externalservices">{{'label.anchor.externalServices' | translate}}</a></span>
+            </div>
+        </div>
     <form name="editExternalServicesConfigurationForm" novalidate="" 
-    class="card form-horizontal well" ng-submit="submit()">
+    class="ca-card form-horizontal" ng-submit="submit()">
         <api-validate></api-validate>
         <fieldset>
-            <legend>{{ 'label.anchor.editExternalServicesConfiguration' | translate }}</legend>
+            <div class="ca-section-heading"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> {{ 'label.anchor.editExternalServicesConfiguration' | translate }}</div>
             <div class="form-group" ng-repeat="(names, values) in formData">
                         <label class="control-label col-sm-2" for="configname">{{names}}</label>
 
@@ -18,7 +20,7 @@
                         </div>
             </div>
 
-            <div class="col-md-offset-3">
+            <div class="ca-form-actions">
                 <button id="cancel" type="reset" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate
                     }}
                 </button>

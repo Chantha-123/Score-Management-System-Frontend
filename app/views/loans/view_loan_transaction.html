@@ -1,28 +1,34 @@
-<div class="content-container ui-v2" ng-controller="ViewLoanTransactionController">
+<div class="content-container ui-v2 cs-page vc-page" ng-controller="ViewLoanTransactionController">
 
-	<div class="ui-page-head">
+	<nav class="ui-crumb">
+		<a href="#/richdashboard" class="ui-crumb-home" title="{{'label.anchor.home' | translate}}" aria-label="{{'label.anchor.home' | translate}}"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+		<span class="ui-crumb-sep">/</span>
+		<a href="#/viewloanaccount/{{transaction.accountId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
+		<span class="ui-crumb-sep">/</span>
+		<span>{{ 'label.anchor.viewtransaction' | translate}}</span>
+	</nav>
+	<div class="ui-page-head ui-page-head--tile">
 		<div class="ui-page-head-main">
-			<nav class="ui-crumb">
-				<a href="#/viewloanaccount/{{transaction.accountId}}">{{'label.anchor.viewloanaccount' | translate}}</a>
-				<span class="ui-crumb-sep">/</span>
-				<span>{{ 'label.anchor.viewtransaction' | translate}}</span>
-			</nav>
-			<h1 class="ui-title">
-				{{transaction.type.value}}
-				<span class="ui-pill ui-pill--muted" ng-show="transaction.manuallyReversed">{{'label.heading.reversed' | translate}}</span>
-			</h1>
-			<p class="ui-subtitle">{{ 'label.heading.id' | translate}} {{transaction.id}} &middot; {{transaction.date | DateFormat}}</p>
+			<span class="ui-head-tile"><i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i></span>
+			<div class="vc-title-row">
+				<h1 class="ui-title">{{transaction.type.value}}</h1>
+				<span class="ui-pill ui-pill--muted" ng-show="transaction.manuallyReversed"><i class="fa fa-circle vc-dot" aria-hidden="true"></i>{{'label.heading.reversed' | translate}}</span>
+			</div>
+			<p class="ui-subtitle vc-meta">
+				<span><i class="fa-solid fa-hashtag" aria-hidden="true"></i> {{ 'label.heading.id' | translate}} : <strong>{{transaction.id}}</strong></span>
+				<span><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> {{transaction.date | DateFormat}}</span>
+			</p>
 		</div>
 		<div class="ui-head-actions" ng-hide="transaction.type.contra">
 			<a href="#/loanaccount/{{transaction.accountId}}/modifytransaction?transactionId={{transaction.id}}"
-			   class="btn btn-default btn-sm" has-permission='ADJUST_LOAN' ng-hide="transaction.type.id == 17">
+			   class="btn btn-default" has-permission='ADJUST_LOAN' ng-hide="transaction.type.id == 17">
 				<i class="fa fa-pencil"></i> {{ 'label.button.edit' | translate}}
 			</a>
-			<a ng-click="undo(transaction.accountId, transaction.id)" class="btn btn-danger-outline btn-sm" has-permission='ADJUST_LOAN'
+			<a ng-click="undo(transaction.accountId, transaction.id)" class="btn btn-danger-outline" has-permission='ADJUST_LOAN'
 			   ng-hide="(transaction.type.id == 24 && !isLatestTransaction) || transaction.type.id == 17">
 				<i class="fa fa-undo"></i> {{ 'label.button.undo' | translate}}
 			</a>
-			<a ng-click="undo(transaction.accountId, transaction.id)" class="btn btn-danger-outline btn-sm" has-permission='UNDOCHARGEFEE_LOAN'
+			<a ng-click="undo(transaction.accountId, transaction.id)" class="btn btn-danger-outline" has-permission='UNDOCHARGEFEE_LOAN'
 			   ng-show="transaction.type.id == 17 && isLatestTransaction">
 				<i class="fa fa-undo"></i> {{ 'label.button.undo' | translate}}
 			</a>
@@ -43,43 +49,42 @@
 		</div>
 	</script>
 
-	<div class="ui-card">
-		<div class="ui-card-head">
-			<h3 class="ui-card-title">{{ 'label.heading.details' | translate}}</h3>
-		</div>
-		<div class="ui-card-body ui-card-body--flush">
-			<div class="ui-table-wrap">
-				<table class="ui-table">
-					<tbody>
-					<tr>
-						<th scope="row" class="width30">{{ 'label.heading.id' | translate}}</th>
-						<td>{{transaction.id}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{ 'label.heading.type' | translate}}</th>
-						<td>{{transaction.type.value}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{ 'label.heading.date' | translate}}</th>
-						<td>{{transaction.date | DateFormat}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{ 'label.heading.currency' | translate}}</th>
-						<td>{{transaction.currency.name}}</td>
-					</tr>
-					<tr>
-						<th scope="row">{{ 'label.heading.amount' | translate}}</th>
-						<td><strong class="ui-num">{{transaction.amount | number}}</strong></td>
-					</tr>
-					</tbody>
-				</table>
-			</div>
+	<div class="ui-card vc-profile">
+		<div class="vc-info">
+			<section class="vc-panel vc-panel--cols">
+				<h3 class="vc-panel-head"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{ 'label.heading.details' | translate}}</h3>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.id' | translate}}</div>
+					<div class="vc-info-value">{{transaction.id}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-tag" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.type' | translate}}</div>
+					<div class="vc-info-value">{{transaction.type.value}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.date' | translate}}</div>
+					<div class="vc-info-value">{{transaction.date | DateFormat}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-coins" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.currency' | translate}}</div>
+					<div class="vc-info-value">{{transaction.currency.name}}</div>
+				</div>
+				<div class="vc-info-row">
+					<span class="vc-info-icon"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.amount' | translate}}</div>
+					<div class="vc-info-value"><strong class="ui-num">{{transaction.amount | number}}</strong></div>
+				</div>
+			</section>
 		</div>
 	</div>
 
 	<div class="ui-card" ng-show="transaction.type.repayment">
 		<div class="ui-card-head">
-			<h3 class="ui-card-title">{{ 'label.heading.transactiondetails' | translate}}</h3>
+			<h3 class="ui-card-title"><i class="fa fa-list" aria-hidden="true"></i> {{ 'label.heading.transactiondetails' | translate}}</h3>
 		</div>
 		<div class="ui-card-body ui-card-body--flush">
 			<div class="ui-table-wrap">
@@ -97,41 +102,41 @@
 		</div>
 	</div>
 
-	<div class="ui-card" ng-show="transaction.paymentDetailData">
-		<div class="ui-card-head">
-			<h3 class="ui-card-title">{{ 'label.heading.paymentdetails' | translate}}</h3>
-		</div>
-		<div class="ui-card-body ui-card-body--flush">
-			<div class="ui-table-wrap">
-				<table class="ui-table">
-					<tbody>
-					<tr ng-show="transaction.paymentDetailData.paymentType">
-						<th scope="row" class="width30">{{ 'label.heading.paymenttype' | translate}}</th>
-						<td>{{transaction.paymentDetailData.paymentType.name}}</td>
-					</tr>
-					<tr ng-show="transaction.paymentDetailData.accountNumber">
-						<th scope="row">{{ 'label.heading.accnum' | translate}}</th>
-						<td>{{transaction.paymentDetailData.accountNumber}}</td>
-					</tr>
-					<tr ng-show="transaction.paymentDetailData.checkNumber">
-						<th scope="row">{{ 'label.heading.checknumber' | translate}}</th>
-						<td>{{transaction.paymentDetailData.checkNumber}}</td>
-					</tr>
-					<tr ng-show="transaction.paymentDetailData.routingCode">
-						<th scope="row">{{ 'label.heading.routingcode' | translate}}</th>
-						<td>{{transaction.paymentDetailData.routingCode}}</td>
-					</tr>
-					<tr ng-show="transaction.paymentDetailData.receiptNumber">
-						<th scope="row">{{ 'label.heading.receiptnumber' | translate}}</th>
-						<td>{{transaction.paymentDetailData.receiptNumber}}</td>
-					</tr>
-					<tr ng-show="transaction.paymentDetailData.bankNumber">
-						<th scope="row">{{ 'label.heading.banknumber' | translate}}</th>
-						<td>{{transaction.paymentDetailData.bankNumber}}</td>
-					</tr>
-					</tbody>
-				</table>
-			</div>
+	<div class="ui-card vc-profile" ng-show="transaction.paymentDetailData">
+		<div class="vc-info">
+			<section class="vc-panel vc-panel--cols">
+				<h3 class="vc-panel-head"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> {{ 'label.heading.paymentdetails' | translate}}</h3>
+				<div class="vc-info-row" ng-show="transaction.paymentDetailData.paymentType">
+					<span class="vc-info-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.paymenttype' | translate}}</div>
+					<div class="vc-info-value">{{transaction.paymentDetailData.paymentType.name}}</div>
+				</div>
+				<div class="vc-info-row" ng-show="transaction.paymentDetailData.accountNumber">
+					<span class="vc-info-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.accnum' | translate}}</div>
+					<div class="vc-info-value">{{transaction.paymentDetailData.accountNumber}}</div>
+				</div>
+				<div class="vc-info-row" ng-show="transaction.paymentDetailData.checkNumber">
+					<span class="vc-info-icon"><i class="fa-solid fa-money-check" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.checknumber' | translate}}</div>
+					<div class="vc-info-value">{{transaction.paymentDetailData.checkNumber}}</div>
+				</div>
+				<div class="vc-info-row" ng-show="transaction.paymentDetailData.routingCode">
+					<span class="vc-info-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.routingcode' | translate}}</div>
+					<div class="vc-info-value">{{transaction.paymentDetailData.routingCode}}</div>
+				</div>
+				<div class="vc-info-row" ng-show="transaction.paymentDetailData.receiptNumber">
+					<span class="vc-info-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.receiptnumber' | translate}}</div>
+					<div class="vc-info-value">{{transaction.paymentDetailData.receiptNumber}}</div>
+				</div>
+				<div class="vc-info-row" ng-show="transaction.paymentDetailData.bankNumber">
+					<span class="vc-info-icon"><i class="fa-solid fa-landmark" aria-hidden="true"></i></span>
+					<div class="vc-info-label">{{ 'label.heading.banknumber' | translate}}</div>
+					<div class="vc-info-value">{{transaction.paymentDetailData.bankNumber}}</div>
+				</div>
+			</section>
 		</div>
 	</div>
 

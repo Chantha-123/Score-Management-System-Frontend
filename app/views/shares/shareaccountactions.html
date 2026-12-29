@@ -1,14 +1,13 @@
 <div class="content-container" ng-controller="ShareAccountActionsController">
-    <ul class="breadcrumb">
-        <li><a href="#/viewshareaccount/{{accountId}}">{{'label.anchor.viewshareaccount' | translate}}</a></li>
-        <li class="active">{{action}}</li>
-    </ul>
-    <div class="card">
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{action}}</h2>
+        <div>
+            <span class="ca-hero-chip"><i class="fa-solid fa-list" aria-hidden="true"></i> <a href="#/viewshareaccount/{{accountId}}">{{'label.anchor.viewshareaccount' | translate}}</a></span>
+        </div>
+    </div>
+    <div class="ca-card">
         <div class="content">
-            <div class="toolbar">
-                <h4>{{ title | translate}}</h4>
-            </div>
-            <br>
+            <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{ title | translate}}</div>
             <form name="shareccountactionform" novalidate="" class="form-horizontal" rc-submit="submit()">
                 <api-validate></api-validate>
                 <fieldset>
@@ -108,12 +107,12 @@
                     <div class="form-group" ng-show="showDelete || waiveCharge || inactivateCharge">
                         <label class="control-label col-sm-2">{{ 'label.areyousure' | translate }}</label>
                     </div>
-                    <div class="col-md-offset-3" ng-show="showDelete">
+                    <div class="ca-form-actions" ng-show="showDelete">
                         <button type="reset" ng-click="submit()" has-permission='{{taskPermissionName}}' class="btn btn-default">{{ 'label.button.confirm' | translate }}</button>
                         <button type="submit" ng-click="cancel()" class="btn btn-primary">{{ 'label.button.cancel' | translate }}</button>
                     </div>
 
-                    <div class="col-md-offset-3" ng-hide="showDelete">
+                    <div class="ca-form-actions" ng-hide="showDelete">
                         <button id="cancel" ng-click="cancel()" class="btn btn-default">{{ 'label.button.cancel' | translate }}</button>
                         <button id="save" type="submit" has-permission='{{taskPermissionName}}' class="btn btn-primary">{{ 'label.button.save' | translate }}</button>
                     </div>

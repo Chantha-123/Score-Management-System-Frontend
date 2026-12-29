@@ -23,7 +23,7 @@
                         taskPermissionName: "UPDATE_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-default",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     },
                     {
@@ -34,7 +34,7 @@
                         taskPermissionName: "ACTIVATE_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-primary",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     },
                     {
@@ -45,19 +45,19 @@
                         taskPermissionName: "CLOSE_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-danger-outline",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: true
                     },
                     {
                         name: "label.button.reject",
                         href: "#/client",
                         subhref: "reject",
-                        icon: "fa fa-remove-circle",
+                        icon: "fa fa-times-circle-o",
                         taskPermissionName: "REJECT_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-danger-outline",
-                        // inMore: shown in the page header "More" menu instead of as a button
-                        inMore: true
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
+                        inMore: false
                     }
                 ],
                 "Closed":[
@@ -69,7 +69,7 @@
                         taskPermissionName: "REACTIVATE_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-primary",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     }
 
@@ -83,7 +83,7 @@
                         taskPermissionName: "UNDOREJECT_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-danger-outline",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     }
 
@@ -97,7 +97,7 @@
                         taskPermissionName: "UNDOWITHDRAWAL_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-danger-outline",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     }
 
@@ -111,7 +111,7 @@
                         taskPermissionName: "UPDATE_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-default",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     },
                     // "New Loan" (#/newclientloanaccount) removed: the onboarding
@@ -143,7 +143,7 @@
                         taskPermissionName: "CLOSE_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-danger-outline",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     },
 
@@ -157,7 +157,7 @@
                         taskPermissionName: "ACCEPTTRANSFER_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-primary",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     },
                     {
@@ -168,7 +168,7 @@
                         taskPermissionName: "REJECTTRANSFER_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-danger-outline",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     },
                     {
@@ -179,7 +179,7 @@
                         taskPermissionName: "WITHDRAWTRANSFER_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-danger-outline",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     }
                 ],
@@ -192,7 +192,7 @@
                         taskPermissionName: "WITHDRAWTRANSFER_CLIENT",
                         // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                         btnClass: "btn-danger-outline",
-                        // inMore: shown in the page header "More" menu instead of as a button
+                        // inMore: true = not shown on the client page (its "More" menu was removed)
                         inMore: false
                     }
                 ],
@@ -204,7 +204,7 @@
                     taskPermissionName: "ASSIGNSTAFF_CLIENT",
                     // UI role: btn-primary (one main action), btn-default, btn-danger-outline (close/reject/undo)
                     btnClass: "btn-default",
-                    // inMore: shown in the page header "More" menu instead of as a button
+                    // inMore: true = not shown on the client page (its "More" menu was removed)
                     inMore: true
                 }
             }

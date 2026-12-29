@@ -20,6 +20,7 @@
              };*/
 
             scope.UsersPerPage = 15;
+            scope.currentPage = 1; // kept in step by dir-paginate, used for the row numbers
             resourceFactory.userListResource.getAllUsers(function (data) {
                 scope.users = data;
             });

@@ -2,17 +2,17 @@
     <api-validate></api-validate>
 
     <!-- ── Page Header ─────────────────────────────────────────── -->
-    <div class="ui-page-head">
+    <div class="ui-page-head ui-page-head--tile">
         <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
             <h1 class="ui-title">{{'label.anchor.clients' | translate}}</h1>
-            <p class="ui-subtitle">{{totalClients}} {{'label.heading.recordsfound' | translate}}</p>
         </div>
         <div class="ui-head-actions">
             <!-- <a href="#/bulkimportclients" class="btn btn-default" has-permission='CREATE_CLIENT'>
                 <i class="fa fa-upload"></i> {{'label.button.importclients' | translate}}
             </a> -->
             <a href="#/onboarding" class="btn btn-default" has-permission='CREATE_LOAN'>
-                <i class="fa fa-magic"></i> {{'label.button.onboarding' | translate}}
+                <i class="fa-solid fa-user-plus"></i> {{'label.button.onboarding' | translate}}
             </a>
             <a href="#/createclient" class="btn btn-primary" has-permission='CREATE_CLIENT'>
                 <i class="fa fa-plus"></i> {{'label.button.createclient' | translate}}
@@ -22,83 +22,89 @@
 
     <!-- ── KPIs ────────────────────────────────────────────────── -->
     <div class="ui-kpis">
-        <div class="ui-kpi">
-            <span class="ui-kpi-label">{{'label.heading.totalclients' | translate}}</span>
-            <span class="ui-kpi-value">{{totalClients}}</span>
+        <div class="ui-kpi ui-kpi--info">
+            <i class="fa-solid fa-users ui-kpi-icon" aria-hidden="true"></i>
+            <div class="ui-kpi-text">
+                <span class="ui-kpi-label">{{'label.heading.total' | translate}}</span>
+                <span class="ui-kpi-value">{{totalClients}}</span>
+            </div>
         </div>
-        <div class="ui-kpi">
-            <span class="ui-kpi-label">{{'label.heading.active' | translate}}</span>
-            <span class="ui-kpi-value">{{countByStatus('clientStatusType.active')}}</span>
-            <span class="ui-kpi-note">{{'label.heading.thispage' | translate}}</span>
+        <div class="ui-kpi ui-kpi--success">
+            <i class="fa-solid fa-circle-check ui-kpi-icon" aria-hidden="true"></i>
+            <div class="ui-kpi-text">
+                <span class="ui-kpi-label">{{'label.heading.active' | translate}}</span>
+                <span class="ui-kpi-value">{{countByStatus('clientStatusType.active')}} <small class="ui-kpi-note">{{'label.heading.thispage' | translate}}</small></span>
+            </div>
         </div>
-        <div class="ui-kpi">
-            <span class="ui-kpi-label">{{'label.heading.pending' | translate}}</span>
-            <span class="ui-kpi-value">{{countByStatus('clientStatusType.submitted.and.pending.approval') + countByStatus('clientStatusType.pending')}}</span>
-            <span class="ui-kpi-note">{{'label.heading.thispage' | translate}}</span>
+        <div class="ui-kpi ui-kpi--warning">
+            <i class="fa-solid fa-clock ui-kpi-icon" aria-hidden="true"></i>
+            <div class="ui-kpi-text">
+                <span class="ui-kpi-label">{{'label.heading.pending' | translate}}</span>
+                <span class="ui-kpi-value">{{countByStatus('clientStatusType.submitted.and.pending.approval') + countByStatus('clientStatusType.pending')}} <small class="ui-kpi-note">{{'label.heading.thispage' | translate}}</small></span>
+            </div>
         </div>
     </div>
 
-    <!-- ── Main Card ───────────────────────────────────────────── -->
-    <div class="ui-card">
-
-        <!-- Search & Filter Bar -->
-        <div class="cp-search-bar">
-            <form ng-submit="search()" class="cp-search-form">
-                <div class="cp-input-wrap">
-                    <i class="fa fa-filter cp-input-icon"></i>
-                    <input ng-autofocus="true" ng-model="filterText" ng-keyup="onFilter()" type="text"
-                           class="cp-input"
-                           placeholder="{{'label.input.filterbynameaccno' | translate}}">
-                </div>
-                <div class="cp-input-wrap cp-input-grow">
-                    <i class="fa fa-search cp-input-icon"></i>
-                    <input data-ng-model="searchText" type="text"
-                           placeholder="{{'label.input.searchByNameAccNo' | translate}}"
-                           class="cp-input"/>
-                    <button type="submit" class="cp-search-submit"><i class="fa fa-search"></i></button>
-                </div>
-                <label class="cp-toggle-wrap">
-                    <input type="checkbox" id="showAll" name="showAll" ng-model="showClosed" class="cp-toggle-chk">
-                    <span class="cp-toggle-track"><span class="cp-toggle-thumb"></span></span>
-                    <span class="cp-toggle-text">{{'label.button.showall' | translate}}</span>
-                </label>
-            </form>
+    <!-- ── Search & Filter ─────────────────────────────────────── -->
+    <form ng-submit="search()" class="cp-search-form">
+        <div class="cp-input-wrap">
+            <i class="fa fa-filter cp-input-icon"></i>
+            <input ng-autofocus="true" ng-model="filterText" ng-keyup="onFilter()" type="text"
+                   class="cp-input"
+                   placeholder="{{'label.input.filterbyname.short' | translate}}">
         </div>
+        <div class="cp-input-wrap cp-input-grow">
+            <i class="fa fa-search cp-input-icon"></i>
+            <input data-ng-model="searchText" type="text"
+                   placeholder="{{'label.input.searchclients.short' | translate}}"
+                   class="cp-input"/>
+            <button type="submit" class="cp-search-submit" aria-label="{{'label.input.searchclients.short' | translate}}"><i class="fa fa-search"></i></button>
+        </div>
+        <label class="cp-toggle-wrap">
+            <input type="checkbox" id="showAll" name="showAll" ng-model="showClosed" class="cp-toggle-chk">
+            <span class="cp-toggle-track"><span class="cp-toggle-thumb"></span></span>
+            <span class="cp-toggle-text">{{'label.button.showall' | translate}}</span>
+        </label>
+    </form>
+
+    <!-- ── Table Card ──────────────────────────────────────────── -->
+    <div class="ui-card">
 
         <!-- Data Table -->
         <div class="ui-table-wrap">
             <table class="ui-table">
                 <thead>
                 <tr>
+                    <th class="cp-th-no">{{'label.heading.rowno' | translate}}</th>
                     <th>{{'label.heading.name' | translate}}</th>
-                    <th>{{'label.heading.clientno' | translate}}</th>
-                    <th>{{'label.heading.externalid' | translate}}</th>
+                    <th>{{'label.heading.cid' | translate}}</th>
+                    <th>{{'label.heading.refcid' | translate}}</th>
                     <th>{{'label.heading.status' | translate}}</th>
                     <th>{{'label.heading.office' | translate}}</th>
-                    <th>{{'label.heading.staff' | translate}}</th>
+                    <th>{{'label.heading.assignedstaff' | translate}}</th>
                     <th class="cp-th-arrow"></th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr dir-paginate="client in clients | orderBy:'displayName':reverse | filter:filterText | itemsPerPage: clientsPerPage"
+                <tr dir-paginate="client in clients | orderBy:'displayName':reverse | filter:filterText | filter:isVisible | itemsPerPage: clientsPerPage"
                     total-items="totalClients" pagination-id="clients"
-                    ng-show="client.status.code != 'clientStatusType.closed' || showClosed"
                     class="cp-row"
                     data-ng-click="routeTo(client.id)">
+                    <td class="cp-td-num">{{pageOffset + $index + 1}}</td>
                     <td>
                         <div class="cp-td-name">
                             <span class="cp-avatar">{{client.displayName.charAt(0).toUpperCase()}}</span>
                             <span class="cp-name-text">{{client.displayName}}</span>
                         </div>
                     </td>
-                    <td>{{client.accountNo}}</td>
+                    <td class="cp-td-num">{{client.accountNo}}</td>
                     <td>{{client.externalId}}</td>
                     <td>
                         <span class="cp-badge {{client.status.code | StatusLookup}}">{{client.status.value}}</span>
                         <small class="cp-substatus" ng-if="client.subStatus.description">&nbsp;{{client.subStatus.description}}</small>
                     </td>
                     <td>{{client.officeName}}</td>
-                    <td>{{client.staffName}}</td>
+                    <td>{{client.staffName || '–'}}</td>
                     <td class="cp-td-arrow"><i class="fa fa-chevron-right"></i></td>
                 </tr>
                 </tbody>

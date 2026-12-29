@@ -12,10 +12,19 @@
 
             scope.clientsPerPage = 15;
 
+            // Rows before the current page, so the "No." column keeps counting across pages
+            scope.pageOffset = 0;
+
+            // Closed clients are filtered out (not just hidden) so row numbers have no gaps
+            scope.isVisible = function (client) {
+                return scope.showClosed || !client.status || client.status.code !== 'clientStatusType.closed';
+            };
+
             scope.getResultsPage = function (pageNumber) {
                 if(scope.searchText){
                     var startPosition = (pageNumber - 1) * scope.clientsPerPage;
                     scope.clients = scope.actualClients.slice(startPosition, startPosition + scope.clientsPerPage);
+                    scope.pageOffset = startPosition;
                     return;
                 }
                 var items = resourceFactory.clientResource.getAllClients({
@@ -23,6 +32,7 @@
                     limit: scope.clientsPerPage
                 }, function (data) {
                     scope.clients = data.pageItems;
+                    scope.pageOffset = (pageNumber - 1) * scope.clientsPerPage;
                 });
             }
             scope.initPage = function () {
@@ -32,6 +42,7 @@
                     limit: scope.clientsPerPage
                 }, function (data) {
                     scope.totalClients = data.totalFilteredRecords;
+                    scope.pageOffset = 0;
                     scope.clients = data.pageItems;
                 });
             }
@@ -90,6 +101,7 @@
                         }
                         var numberOfClients = scope.actualClients.length;
                         scope.totalClients = numberOfClients;
+                        scope.pageOffset = 0;
                         scope.clients = scope.actualClients.slice(0, scope.clientsPerPage);
                     });
                 }

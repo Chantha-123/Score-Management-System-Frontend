@@ -1,11 +1,13 @@
 <div class="content-container" ng-controller="CreateSelfServiceUserController">
-    <ul class="breadcrumb">
-        <li><a href="#/viewclient/{{clientId}}">{{formData.firstname}} {{formData.lastname}}</a></li>
-        <li class="active">{{'label.createselfserviceuser' | translate}}</li>
-    </ul>
-    <div class="card">
-        <form name="createselfserviceuserform" novalidate="" class="card form-horizontal well" rc-submit="submit()">
-            <legend>{{'label.createselfserviceuser' | translate}}</legend>
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{'label.createselfserviceuser' | translate}}</h2>
+        <div>
+            <span class="ca-hero-chip"><i class="fa-solid fa-user" aria-hidden="true"></i> <a href="#/viewclient/{{clientId}}">{{formData.firstname}} {{formData.lastname}}</a></span>
+        </div>
+    </div>
+    <div class="ca-card">
+        <form name="createselfserviceuserform" novalidate="" class="form-horizontal" rc-submit="submit()">
+            <div class="ca-section-heading"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> {{'label.createselfserviceuser' | translate}}</div>
             <api-validate></api-validate>
             <fieldset>
                 <div class="form-group">
@@ -117,15 +119,11 @@
                         {{ (accountActive ? 'label.tooltip.loanProduct.active' : 'label.tooltip.loanProduct.inActive') | translate }}
                     </div>
                 </div>
-                <div class="form-group">
-                    <div class="col-sm-3 col-sm-offset-2">
-                        <input type="submit" value="{{'label.button.activateselfservice' | translate }}" ng-disabled="accountActive" ng-class="accountActive ? 'btn btn-md btn-disabled' : 'btn btn-md btn-primary' "/>
-                    </div>
-                    <div class="col-sm-2">
-                        <a uib-tooltip="{{'label.button.selfserviceactivatehelp' | translate}}" class="ng-binding">
+                <div class="ca-form-actions">
+                    <a uib-tooltip="{{'label.button.selfserviceactivatehelp' | translate}}" class="ng-binding">
                                 <i class="fa fa-question-circle fa-2x"></i>
                         </a>
-                    </div>
+                    <input type="submit" value="{{'label.button.activateselfservice' | translate }}" ng-disabled="accountActive" ng-class="accountActive ? 'btn btn-md btn-disabled' : 'btn btn-md btn-primary' "/>
                 </div>
             </fieldset>
         </form>

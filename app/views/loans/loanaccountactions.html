@@ -1,12 +1,17 @@
-<div class="content-container ui-v2 la-page" ng-controller="LoanAccountActionsController">
+<div class="content-container ui-v2 la-page cs-page cc-page fm-page ff-page" ng-controller="LoanAccountActionsController">
 
 	<div class="ui-page-head">
 		<div class="ui-page-head-main">
-			<div class="ui-crumb">
+			<span class="ui-head-tile"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i></span>
+			<nav class="ui-crumb">
+				<a href="#/richdashboard" class="ui-crumb-home" title="{{'label.anchor.home' | translate}}" aria-label="{{'label.anchor.home' | translate}}"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+				<span class="ui-crumb-sep">/</span>
+				<a ng-show="loan.clientId" href="#/clients">{{'label.anchor.clients' | translate}}</a>
+				<span class="ui-crumb-sep" ng-show="loan.clientId">/</span>
 				<a ng-show="loan.clientId" href="#/viewclient/{{loan.clientId}}">{{loan.clientName}}</a>
 				<span class="ui-crumb-sep" ng-show="loan.clientId">/</span>
 				<a href="#/viewloanaccount/{{accountId}}">{{'label.heading.loanaccount' | translate}} #{{loan.accountNo || accountId}}</a>
-			</div>
+			</nav>
 			<h1 class="ui-title">{{ title | translate }}</h1>
 		</div>
 	</div>
@@ -25,6 +30,10 @@
 						</div>
 						<api-validate></api-validate>
 
+						<!-- confirm-only actions have no fields, so no heading -->
+						<div class="ui-section-head" ng-hide="showDelete || showwaiveforspecicficduedate">
+							<h2 class="ui-section-title"><i class="fa-solid fa-file-pen" aria-hidden="true"></i> {{'label.heading.details' | translate}}</h2>
+						</div>
 						<div class="ui-grid">
 							<div class="ui-span-all" ng-if="showChargeFeeFields && feeLock.locked">
 								<div class="ui-callout ui-callout--warning" role="status">
@@ -190,7 +199,7 @@
 										</a>
 									</div>
 									<div class="ui-span-all" uib-collapse="!showPaymentDetails">
-										<div class="ui-grid">
+										<div class="ui-grid la-payment">
 											<div class="ui-field">
 												<label for="accountNumber">{{ 'label.input.accnum' | translate}}</label>
 												<input id="accountNumber" type="text" class="form-control" ng-model="formData.accountNumber">
@@ -355,6 +364,9 @@
 							<span ng-repeat="table in submittedDatatables"><i class="fa fa-check"></i>Entry in ` {{table}} ` has been made successfully. If the inputs are changed, the datatable entries will be updated.<br></span>
 						</div>
 						<api-validate></api-validate>
+						<div class="ui-section-head">
+							<h2 class="ui-section-title"><i class="fa-solid fa-table" aria-hidden="true"></i> {{datatable.registeredTableName | prettifyDataTableColumn}}</h2>
+						</div>
 						<div class="ui-grid">
 							<div class="ui-field" ng-repeat="columnHeader in datatable.columnHeaders">
 								<label>{{ columnHeader.columnName | prettifyDataTableColumn }}

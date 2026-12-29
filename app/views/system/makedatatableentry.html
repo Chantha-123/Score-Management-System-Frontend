@@ -1,20 +1,18 @@
 <div class="content-container">
-    <ul class="breadcrumb">
-        <li><a href="#/system">{{'label.anchor.system' | translate}}</a></li>
-        <li class="active">{{'label.anchor.makedatatableentry' | translate}}</li>
-    </ul>
-    <div class="card">
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{'label.anchor.makedatatableentry' | translate}}</h2>
+        <div>
+            <span class="ca-hero-chip"><i class="fa-solid fa-gears" aria-hidden="true"></i> <a href="#/system">{{'label.anchor.system' | translate}}</a></span>
+        </div>
+    </div>
+    <div class="ca-card">
         <div class="content">
-            <div class="toolbar">
-                <h4>{{ 'label.heading.makedatatableentry' | translate }}</h4>
-            </div>
-            <br/>
+            <div class="ca-section-heading"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> {{ 'label.heading.makedatatableentry' | translate }}</div>
             <api-validate></api-validate>
            <form class="form-horizontal" ng-controller="MakeDataTableEntryController" ng-submit="submit()">
 
                <fieldset>
-                   <h3>{{ 'label.heading.datatablename' | translate }}-<strong>{{tableName}}</strong></h3>
-                   <hr/>
+                   <h4>{{ 'label.heading.datatablename' | translate }}-<strong>{{tableName}}</strong></h4>
                    <div class="form-group" ng-repeat="columnHeader in columnHeaders">
                        <label class="control-label col-sm-3">{{ columnHeader.columnName | prettifyDataTableColumn }}
                            <span ng-show="!columnHeader.isColumnNullable" class="required">*</span>
@@ -67,7 +65,7 @@
                            </span>
                        </div>
                    </div>
-                   <div class="col-md-offset-3">
+                   <div class="ca-form-actions">
                        <a id="cancel" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate }}</a>
                        <button id="save" type="submit" class="btn btn-primary" has-permission='CREATE_{{tableName}}'>{{ 'label.button.save' | translate }}</button>
                    </div>

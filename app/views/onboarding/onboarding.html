@@ -1,8 +1,9 @@
-<div class="content-container ui-v2 ob-page" ng-controller="OnboardingWizardController">
+<div class="content-container ui-v2 ob-page cs-page cc-page fm-page ff-page" ng-controller="OnboardingWizardController">
 
 	<!-- Page header -->
 	<div class="ui-page-head">
 		<div class="ui-page-head-main">
+			<span class="ui-head-tile"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span>
 			<div class="ui-crumb">
 				<a href="#/clients">{{'label.anchor.clients' | translate}}</a>
 				<span class="ui-crumb-sep">/</span>
@@ -223,7 +224,7 @@
 
 				<div class="ui-section">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.assignment' | translate}}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> {{'label.heading.assignment' | translate}}</h4>
 					</div>
 					<div class="ui-grid">
 						<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.office.required') > -1}">
@@ -243,7 +244,7 @@
 
 				<div class="ui-section">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.identity' | translate}}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-id-card" aria-hidden="true"></i> {{'label.heading.identity' | translate}}</h4>
 					</div>
 					<div class="ui-grid">
 						<div class="ui-field">
@@ -309,7 +310,7 @@
 
 				<div class="ui-section">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.onboarding.livingaddress' | translate}}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{'label.heading.onboarding.livingaddress' | translate}}</h4>
 					</div>
 					<div class="ui-grid ob-grid-4">
 						<div class="ui-field">
@@ -337,7 +338,7 @@
 
 				<div class="ui-section" ng-if="clientTemplate.isAddressEnabled">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.address' | translate}}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{'label.heading.address' | translate}}</h4>
 					</div>
 					<div class="ui-grid">
 						<div class="ui-field">
@@ -370,7 +371,7 @@
 
 				<div class="ui-section">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.activation' | translate}}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{'label.heading.activation' | translate}}</h4>
 					</div>
 					<div class="ui-grid">
 						<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.activationdate.required') > -1 || ui.errors.indexOf('validation.msg.onboarding.activationdate.future') > -1}">
@@ -469,7 +470,7 @@
 			<div class="ui-card-body">
 				<div class="ui-section">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.product' | translate}}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-box" aria-hidden="true"></i> {{'label.heading.product' | translate}}</h4>
 					</div>
 					<div class="ui-grid">
 						<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.product.required') > -1}">
@@ -519,7 +520,7 @@
 
 					<div class="ui-section">
 						<div class="ui-section-head">
-							<h4 class="ui-section-title">{{'label.heading.terms' | translate}}</h4>
+							<h4 class="ui-section-title"><i class="fa-solid fa-file-contract" aria-hidden="true"></i> {{'label.heading.terms' | translate}}</h4>
 						</div>
 						<div class="ui-grid ui-grid-3">
 							<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.terms.required') > -1 && !(ob.loan.loanTermFrequency > 0)}">
@@ -565,7 +566,7 @@
 
 					<div class="ui-section">
 						<div class="ui-section-head">
-							<h4 class="ui-section-title">{{'label.heading.interest' | translate}}</h4>
+							<h4 class="ui-section-title"><i class="fa-solid fa-percent" aria-hidden="true"></i> {{'label.heading.interest' | translate}}</h4>
 						</div>
 						<div class="ui-grid ui-grid-3">
 							<div class="ui-field" ng-class="{'has-error': ui.errors.indexOf('validation.msg.onboarding.interestrate.required') > -1}">
@@ -606,7 +607,7 @@
 
 					<div class="ui-section">
 						<div class="ui-section-head">
-							<h4 class="ui-section-title">{{'label.heading.charges' | translate}}</h4>
+							<h4 class="ui-section-title"><i class="fa-solid fa-coins" aria-hidden="true"></i> {{'label.heading.charges' | translate}}</h4>
 						</div>
 						<div class="ui-table-wrap" ng-show="ob.loan.charges.length > 0">
 							<table class="table ui-table">

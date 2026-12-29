@@ -1,7 +1,8 @@
-<div class="content-container ui-v2 je-page">
+<div class="content-container ui-v2 je-page cs-page cc-page fm-page ff-page">
 
 	<div class="ui-page-head">
 		<div class="ui-page-head-main">
+			<span class="ui-head-tile"><i class="fa-solid fa-calculator" aria-hidden="true"></i></span>
 			<nav class="ui-crumb" aria-label="breadcrumb">
 				<a href="#/accounting">{{'label.anchor.accounting' | translate}}</a>
 				<span class="ui-crumb-sep" aria-hidden="true">/</span>
@@ -57,7 +58,7 @@
 				<!-- Header info -->
 				<div class="ui-section">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title">{{'label.heading.transactiondetails' | translate}}</h4>
+						<h4 class="ui-section-title"><i class="fa-solid fa-receipt" aria-hidden="true"></i> {{'label.heading.transactiondetails' | translate}}</h4>
 					</div>
 					<div class="ui-grid">
 						<div class="ui-field">
@@ -89,7 +90,7 @@
 				<!-- Debit lines -->
 				<div class="ui-section je-lines">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title" id="debitLinesTitle">{{ 'label.input.debit' | translate }}<span class="required" aria-hidden="true">*</span></h4>
+						<h4 class="ui-section-title" id="debitLinesTitle"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> {{ 'label.input.debit' | translate }}<span class="required" aria-hidden="true">*</span></h4>
 					</div>
 					<div class="ui-table-wrap">
 						<table class="table ui-table je-lines-table" aria-labelledby="debitLinesTitle">
@@ -156,7 +157,7 @@
 				<!-- Credit lines -->
 				<div class="ui-section je-lines">
 					<div class="ui-section-head">
-						<h4 class="ui-section-title" id="creditLinesTitle">{{ 'label.input.credit' | translate }}<span class="required" aria-hidden="true">*</span></h4>
+						<h4 class="ui-section-title" id="creditLinesTitle"><i class="fa-solid fa-circle-minus" aria-hidden="true"></i> {{ 'label.input.credit' | translate }}<span class="required" aria-hidden="true">*</span></h4>
 					</div>
 					<div class="ui-table-wrap">
 						<table class="table ui-table je-lines-table" aria-labelledby="creditLinesTitle">
@@ -263,7 +264,7 @@
 					</div>
 					<div id="paymentDetails" uib-collapse="!showPaymentDetails">
 						<div class="ui-section-head" style="margin-bottom:14px">
-							<h4 class="ui-section-title">{{'label.heading.paymentdetails' | translate}}</h4>
+							<h4 class="ui-section-title"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> {{'label.heading.paymentdetails' | translate}}</h4>
 						</div>
 						<div class="ui-grid ui-grid-3">
 							<div class="ui-field">

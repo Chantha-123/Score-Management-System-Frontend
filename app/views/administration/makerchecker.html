@@ -1,55 +1,57 @@
-<form class="content-container" data-ng-controller="MakerCheckerController" ng-submit="submit()">
-    <div ng-hide="isDisabled">
-        <ul class="breadcrumb">
-            <li><a href="#/system">{{'label.anchor.system' | translate}}</a></li>
-            <li><a href="#/admin/viewmctasks">{{'label.anchor.viewmakercheckersettings' | translate}}</a></li>
-            <li class="active">{{'label.anchor.editmakerchecker' | translate}}</li>
-        </ul>
-    </div>
-    <div ng-show="isDisabled">
-        <ul class="breadcrumb">
-            <li><a href="#/system">{{'label.anchor.system' | translate}}</a></li>
-            <li class="active">{{'label.anchor.viewmakercheckersettings' | translate}}</li>
-        </ul>
-    </div>
-    <div class="card">
-        <div class="container">
-            <div class="toolbar">
-                <h3>{{'label.heading.makercheckertasks' | translate}}</h3>
-            </div>
-            <br>
-            <div class="pull-corner" ng-show="isDisabled">
-                <div class="btn-group">
-                    <a class="btn btn-primary" ng-click="editMCTasks();" has-permission='UPDATE_PERMISSION'><i class="fa fa-edit "></i>&nbsp;&nbsp;{{'label.button.edit' | translate }}</a>
-                </div>
-            </div>
-            <table width="100%">
-                <tr>
-                    <td width="25%" valign="top">
-                        <table width="100%">
-                            <tr ng-repeat="grouping in groupings" ng-class="{graybg: grouping == previousGrouping}">
-                                <td><a ng-click="showPermissions(grouping);"><span>{{formatName(grouping)}}</span></a></td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td class="left-border" valign="top">
-                        <table width="100%">
-                            <tr ng-repeat="permission in permissions.permissions">
-                                <td><input id="{{permission.code}}" type="checkbox" ng-model="formData[permission.code]"
-                                           ng-disabled="isDisabled">
-                                &nbsp;&nbsp;<label for="{{permission.code}}">{{permissionName(permission.code)}}</label>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
+<form class="content-container ui-v2 cs-page vc-page" data-ng-controller="MakerCheckerController" ng-submit="submit()">
 
-            <div class="col-md-offset-3" ng-hide="isDisabled">
-                <a id="cancel" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate}}</a>
-                <button id="save" type="submit" class="btn btn-primary" has-permission='UPDATE_PERMISSION'>{{ 'label.button.save' | translate}}</button>
+    <!-- Page header -->
+    <nav class="ui-crumb">
+        <a href="#/system">{{'label.anchor.system' | translate}}</a>
+        <span class="ui-crumb-sep">/</span>
+        <span ng-show="isDisabled">{{'label.anchor.viewmakercheckersettings' | translate}}</span>
+        <span ng-hide="isDisabled">{{'label.anchor.editmakerchecker' | translate}}</span>
+    </nav>
+    <div class="ui-page-head ui-page-head--tile">
+        <div class="ui-page-head-main">
+            <span class="ui-head-tile"><i class="fa-solid fa-user-check" aria-hidden="true"></i></span>
+            <div class="vc-title-row">
+                <h1 class="ui-title">{{'label.heading.makercheckertasks' | translate}}</h1>
             </div>
+        </div>
+        <div class="ui-head-actions" ng-show="isDisabled">
+            <a class="btn btn-primary" ng-click="editMCTasks();" has-permission='UPDATE_PERMISSION'>
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> {{'label.button.edit' | translate }}
+            </a>
         </div>
     </div>
 
+    <api-validate></api-validate>
+    <div class="ui-card vc-profile">
+        <div class="vr-layout">
+            <!-- Permission groups -->
+            <section class="vc-panel">
+                <h2 class="vc-panel-head"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> {{'label.heading.permissions' | translate}}</h2>
+                <div class="vr-groups">
+                    <button type="button" class="vr-group" ng-repeat="grouping in groupings"
+                            ng-class="{'is-current': grouping == previousGrouping}"
+                            ng-click="showPermissions(grouping);">{{formatName(grouping)}}</button>
+                </div>
+            </section>
+
+            <!-- Tasks of the selected group -->
+            <section class="vc-panel">
+                <h2 class="vc-panel-head"><i class="fa-solid fa-list-check" aria-hidden="true"></i> {{formatName(previousGrouping)}}</h2>
+                <div class="vr-perms">
+                    <label class="vr-perm" for="{{permission.code}}" ng-repeat="permission in permissions.permissions">
+                        <input id="{{permission.code}}" type="checkbox" ng-model="formData[permission.code]"
+                               ng-disabled="isDisabled">
+                        <span>{{permissionName(permission.code)}}</span>
+                    </label>
+                </div>
+            </section>
+        </div>
+
+        <div class="vr-foot" ng-hide="isDisabled">
+            <a id="cancel" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate}}</a>
+            <button id="save" type="submit" class="btn btn-primary" has-permission='UPDATE_PERMISSION'>
+                <i class="fa-solid fa-check" aria-hidden="true"></i> {{ 'label.button.save' | translate}}
+            </button>
+        </div>
+    </div>
 </form>

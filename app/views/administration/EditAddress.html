@@ -1,7 +1,13 @@
-<div ng-controller="EditAddressController">
+<div class="content-container" ng-controller="EditAddressController">
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{'label.heading.address' | translate}}</h2>
+        <div>
+            <span class="ca-hero-chip"><i class="fa-solid fa-user" aria-hidden="true"></i> <a href="#/clients">{{'label.anchor.clients' | translate}}</a></span>
+        </div>
+    </div>
 
 
-    <form name="FieldConfiguration" novalidate="" class="form-horizontal well" >
+    <form name="FieldConfiguration" novalidate="" class="ca-card form-horizontal" >
         <api-validate></api-validate>
         <fieldset>
 
@@ -137,8 +143,8 @@
             </div>-->
 
 
-            <div class="col-md-offset-3" ng-model="editable">
-                <button id="cancel"   ng-click="routeTo()" class="btn btn-primary">{{
+            <div class="ca-form-actions" ng-model="editable">
+                <button id="cancel"   ng-click="routeTo()" class="btn btn-default">{{
                     'label.button.cancel' | translate }}
                 </button>
 

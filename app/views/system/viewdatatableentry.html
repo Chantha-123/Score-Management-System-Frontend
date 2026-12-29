@@ -1,10 +1,10 @@
 <div class="content-container">
-    <div class="card">
+    <div class="ca-page-hero">
+        <h2 class="ca-page-title">{{'label.heading.viewdatatableentry' | translate}}</h2>
+    </div>
+    <div class="ca-card">
         <div class="content">
-            <div class="toolbar">
-                <h4>{{ 'label.heading.viewdatatableentry' | translate }}</h4>
-            </div>
-            <br/>
+            <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{ 'label.heading.viewdatatableentry' | translate }}</div>
             <form class="form-horizontal" ng-controller="DataTableEntryController" ng-submit="submit()">
                 <div ng-show="isViewMode">
                     <div class="row">
@@ -30,8 +30,7 @@
                             <button class="btn btn-primary" ng-click="delete()">{{'label.button.confirm' | translate}}</button>
                         </div>
                     </script>
-                    <h3>{{ 'label.heading.datatablename' | translate }}-<strong>{{tableName}}</strong></h3>
-                    <hr>
+                    <div class="ca-section-heading"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <span>{{ 'label.heading.datatablename' | translate }}-<strong>{{tableName}}</strong></span></div>
                     <table class="width100">
                         <tr ng-repeat="column in columnHeaders">
                             <td class="width30">{{column.columnName | prettifyDataTableColumn}}:</td>
@@ -39,12 +38,10 @@
                         </tr>
                     </table>
                 </div>
-                <div class="well" ng-hide="isViewMode">
-                    <h2>{{ 'label.heading.editdatatableentry' | translate }}</h2>
+                <div ng-hide="isViewMode">
+                    <div class="ca-section-heading"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> {{ 'label.heading.editdatatableentry' | translate }}</div>
                     <api-validate></api-validate>
-                    <fieldset>
-                        <legend>{{ 'label.heading.datatablename' | translate }}-<strong>{{tableName}}</strong></legend>
-                    </fieldset>
+                    <h4>{{ 'label.heading.datatablename' | translate }}-<strong>{{tableName}}</strong></h4>
                     <div class="form-group" ng-repeat="columnHeader in columnHeaders">
                         <label class="control-label col-sm-3">{{ columnHeader.columnName | prettifyDataTableColumn}}
                             <span ng-show="!columnHeader.isColumnNullable" class="required">*</span>
@@ -98,7 +95,7 @@
                         </div>
 
                     </div>
-                    <div class="col-md-offset-3">
+                    <div class="ca-form-actions">
                         <a id="cancel" class="btn btn-default" ng-click="cancel()">{{ 'label.button.cancel' | translate }}</a>
                         <button id="save" type="submit" has-permission='UPDATE_{{tableName}}' class="btn btn-primary">{{ 'label.button.save' | translate }}</button>
                     </div>
