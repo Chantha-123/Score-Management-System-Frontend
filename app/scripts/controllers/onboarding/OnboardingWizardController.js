@@ -31,16 +31,17 @@
             var MAKER_CHECKER_BLOCKING = ['CREATE_CLIENT', 'CREATE_CLIENTIDENTIFIER', 'CREATE_LOAN', 'CREATE_COLLATERAL', 'CREATE_GUARANTOR',
                 'CREATE_LOANCOBORROWER'];
 
+            // short: label for the step bar when the full title is too long for it
             var ALL_STEPS = [
-                {key: 'customer', icon: 'fa-user-circle', title: 'label.heading.onboarding.step.customer'},
+                {key: 'customer', icon: 'fa-user', title: 'label.heading.onboarding.step.customer'},
                 {key: 'client', icon: 'fa-user', title: 'label.heading.onboarding.step.client'},
-                {key: 'identifiers', icon: 'fa-id-card-o', title: 'label.heading.onboarding.step.identifiers'},
-                {key: 'collateral', icon: 'fa-diamond', title: 'label.heading.onboarding.step.collateral'},
-                {key: 'parties', icon: 'fa-users', title: 'label.heading.onboarding.step.parties'},
-                {key: 'loan', icon: 'fa-money', title: 'label.heading.onboarding.step.loan'},
-                {key: 'schedule', icon: 'fa-table', title: 'label.heading.onboarding.step.schedule'},
+                {key: 'identifiers', icon: 'fa-address-card', title: 'label.heading.onboarding.step.identifiers', short: 'label.heading.onboarding.short.identifiers'},
+                {key: 'collateral', icon: 'fa-layer-group', title: 'label.heading.onboarding.step.collateral', short: 'label.heading.onboarding.short.collateral'},
+                {key: 'parties', icon: 'fa-users', title: 'label.heading.onboarding.step.parties', short: 'label.heading.onboarding.guarantors'},
+                {key: 'loan', icon: 'fa-calendar', title: 'label.heading.onboarding.step.loan'},
+                {key: 'schedule', icon: 'fa-calculator', title: 'label.heading.onboarding.step.schedule', short: 'label.heading.onboarding.short.schedule'},
                 {key: 'approval', icon: 'fa-check-square-o', title: 'label.heading.onboarding.step.approval'},
-                {key: 'review', icon: 'fa-flag-checkered', title: 'label.heading.onboarding.step.review'}
+                {key: 'review', icon: 'fa-flag', title: 'label.heading.onboarding.step.review'}
             ];
 
             // ------------------------------------------------------------------ state
@@ -457,7 +458,14 @@
             scope.addIdentifier = function () {
                 scope.ob.identifiers.push({documentTypeId: null, documentKey: '', description: '', status: 'Active'});
             };
+            // image files get a local preview URL, released when the file is replaced or its row removed
+            function releasePreview(index) {
+                if (scope.files[index] && scope.files[index].previewUrl) {
+                    window.URL.revokeObjectURL(scope.files[index].previewUrl);
+                }
+            }
             scope.removeIdentifier = function (index) {
+                releasePreview(index);
                 scope.ob.identifiers.splice(index, 1);
                 // keep files aligned with their rows
                 var files = {};
@@ -472,7 +480,11 @@
                 scope.files = files;
             };
             scope.setFile = function (index, file) {
+                releasePreview(index);
                 if (file) {
+                    if (/^image\//.test(file.type)) {
+                        file.previewUrl = window.URL.createObjectURL(file);
+                    }
                     scope.files[index] = file;
                 } else {
                     delete scope.files[index];
@@ -648,6 +660,10 @@
             };
             scope.needsDueDate = function (charge) {
                 return charge.chargeTimeType && charge.chargeTimeType.id === SPECIFIED_DUE_DATE_CHARGE_TIME;
+            };
+            // the due date column only shows when one of the charges is collected on a given date
+            scope.anyChargeNeedsDueDate = function () {
+                return _.some(scope.ob.loan.charges, scope.needsDueDate);
             };
 
             scope.productLimits = function () {

@@ -413,6 +413,7 @@ define(['Q', 'underscore', 'mifosX'], function (Q) {
             'ScrollbarTopDirective',
             'ChosenComboboxDirective',
             'NumberFormatDirective',
+            'AmountInputDirective',
             'SuccessfulResponsesDirective',
             'TabsPersistenceDirective',
             'ScrollableDirective',

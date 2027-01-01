@@ -1,0 +1,13 @@
+<!-- Who the application is for: strip shown on every wizard step. New customers are not registered yet, so they have no ID or status. -->
+<div class="ob-cust-bar">
+	<i class="fa-solid fa-users ob-cust-icon" aria-hidden="true"></i>
+	<strong class="ob-cust-name">{{mode == 'existing' ? customer.data.displayName : ob.client.firstname + ' ' + ob.client.lastname}}</strong>
+	<span class="ui-pill" ng-if="mode == 'existing'" ng-class="customer.data.active ? 'ui-pill--success' : 'ui-pill--danger'"><i class="fa fa-circle" aria-hidden="true"></i> {{customer.data.status}}</span>
+	<span class="ui-pill ui-pill--info" ng-if="mode != 'existing'">{{'label.input.onboarding.newcustomer' | translate}}</span>
+	<span class="ob-cust-fact" ng-if="mode == 'existing'"><i class="fa-solid fa-address-card" aria-hidden="true"></i> {{'label.heading.clientid.short' | translate}} : {{customer.data.accountNo}}</span>
+	<span class="ob-cust-fact"><i class="fa-solid fa-building" aria-hidden="true"></i> {{mode == 'existing' ? customer.data.officeName : findById(opt.offices, ob.client.officeId).name}}</span>
+	<span class="ob-cust-links" ng-if="isStep('customer')">
+		<a href="#/viewclient/{{customer.data.id}}" target="_blank"><i class="fa fa-external-link"></i> {{'label.button.onboarding.viewclient' | translate}}</a>
+		<a href="#/editclient/{{customer.data.id}}" has-permission="UPDATE_CLIENT"><i class="fa fa-edit"></i> {{'label.button.onboarding.editcustomer' | translate}}</a>
+	</span>
+</div>
