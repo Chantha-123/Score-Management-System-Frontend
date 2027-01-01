@@ -7,7 +7,7 @@
 			<div class="ui-crumb">
 				<a href="#/clients">{{'label.anchor.clients' | translate}}</a>
 				<span class="ui-crumb-sep">/</span>
-				<a href="#/onboarding">{{'label.heading.onboarding' | translate}}</a>
+				<a href="#/onboarding" ng-click="openChooser($event)">{{'label.heading.onboarding' | translate}}</a>
 			</div>
 			<h1 class="ui-title">{{(mode == 'existing' ? 'label.heading.onboarding.existing' : 'label.heading.onboarding') | translate}}</h1>
 		</div>
@@ -117,7 +117,7 @@
 				class="{{isStep(s.key) ? 'is-current' : ''}} {{$index < stepIndex() ? 'is-done' : ''}}"
 				ng-class="{'ob-active': isStep(s.key), 'ob-done': $index < stepIndex(), 'ob-locked': !ob.visited[s.key]}"
 				title="{{s.title | translate}}" ng-click="goTo(s.key)">
-				<span class="ob-step-icon"><i class="fa" ng-class="$index < stepIndex() ? 'fa-check' : s.icon"></i></span>
+				<span class="ob-step-icon"><i ng-class="$index < stepIndex() ? 'fa fa-check' : (s.iconStyle || 'fa') + ' ' + s.icon"></i></span>
 				<span class="ob-step-title">{{(s.short || s.title) | translate}}</span>
 			</li>
 		</ol>
@@ -653,7 +653,7 @@
 		<!-- ═══════════════ Step: Schedule preview ═══════════════ -->
 		<div class="ui-card ob-compact ob-vivid ob-sched" ng-show="isStep('schedule')">
 			<div class="ui-card-head">
-				<h3 class="ui-card-title"><i class="fa fa-calculator"></i> {{'label.heading.onboarding.short.schedule' | translate}}</h3>
+				<h3 class="ui-card-title"><i class="fa-solid fa-calculator" aria-hidden="true"></i> {{'label.heading.onboarding.short.schedule' | translate}}</h3>
 				<button type="button" class="btn btn-default btn-sm" ng-click="schedule.payloadHash = null; previewSchedule()">
 					<i class="fa fa-refresh"></i> {{'label.button.onboarding.recalculate' | translate}}
 				</button>

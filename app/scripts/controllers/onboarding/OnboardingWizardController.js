@@ -32,6 +32,7 @@
                 'CREATE_LOANCOBORROWER'];
 
             // short: label for the step bar when the full title is too long for it
+            // iconStyle: icon class to use instead of 'fa', whose older font has no calculator
             var ALL_STEPS = [
                 {key: 'customer', icon: 'fa-user', title: 'label.heading.onboarding.step.customer'},
                 {key: 'client', icon: 'fa-user', title: 'label.heading.onboarding.step.client'},
@@ -39,7 +40,7 @@
                 {key: 'collateral', icon: 'fa-layer-group', title: 'label.heading.onboarding.step.collateral', short: 'label.heading.onboarding.short.collateral'},
                 {key: 'parties', icon: 'fa-users', title: 'label.heading.onboarding.step.parties', short: 'label.heading.onboarding.guarantors'},
                 {key: 'loan', icon: 'fa-calendar', title: 'label.heading.onboarding.step.loan'},
-                {key: 'schedule', icon: 'fa-calculator', title: 'label.heading.onboarding.step.schedule', short: 'label.heading.onboarding.short.schedule'},
+                {key: 'schedule', icon: 'fa-calculator', iconStyle: 'fa-solid', title: 'label.heading.onboarding.step.schedule', short: 'label.heading.onboarding.short.schedule'},
                 {key: 'approval', icon: 'fa-check-square-o', title: 'label.heading.onboarding.step.approval'},
                 {key: 'review', icon: 'fa-flag', title: 'label.heading.onboarding.step.review'}
             ];
@@ -376,6 +377,26 @@
             };
             scope.switchToNew = function () {
                 location.path('/onboarding').search({start: 'new'});
+            };
+            // breadcrumb: back to the new/existing chooser. On /onboarding itself the link would not change the page, so the
+            // chooser is opened here; the new-customer draft is kept and picked up again by "new customer"
+            scope.openChooser = function ($event) {
+                if (location.path() !== '/onboarding' || location.search().start) {
+                    return;   // the link loads the chooser
+                }
+                $event.preventDefault();
+                if (scope.ui.submitting || !scope.mode) {
+                    return;
+                }
+                if (scope.ui.result) {
+                    scope.startOver();
+                    return;
+                }
+                saveDraft();   // before the mode changes: the draft key depends on it
+                scope.mode = null;
+                scope.ui.errors = [];
+                scope.ui.serverError = null;
+                scope.hasNewDraft = true;
             };
             scope.customerHasArrears = function () {
                 return _.some(scope.customer.loans, function (l) {
