@@ -1229,6 +1229,7 @@
 	"error.msg.loan.fee.lock.no.waiver.to.undo": "សេវាចុងក្រោយនៃឥណទាននេះមិនត្រូវបានលើកលែងទេ។",
 	"error.msg.loan.fee.lock.waiver.already.used": "មិនអាចមោឃភាពការលើកលែងបានទេ ព្រោះបានបង់លើកបន្ទាប់រួចហើយ។",
 	"error.msg.loan.fee.lock.loan.not.active": "អាចលើកលែងសេវាបានតែលើឥណទានសកម្មប៉ុណ្ណោះ។",
+	"error.msg.loan.transaction.amount.does.not.fit.rounding": "ចំនួន {{params[0].value}} មិនត្រូវនឹងការកំណត់បង្គត់របស់ឥណទាននេះទេ។ ចំនួនជិតបំផុតដែលទទួលយកបានគឺ {{params[1].value}}។",
 	"error.msg.loan.charge.fee.amount.rounds.to.zero": "សេវាស្មើសូន្យបន្ទាប់ពីបង្គត់។ សូមបញ្ចូលចំនួនធំជាងនេះ ឬលើកលែងសេវា។",
 	"validation.msg.loan.transaction.note.cannot.be.blank": "សូមបញ្ចូលមូលហេតុ ដើម្បីកែប្រែ ឬលើកលែងសេវា។",
 	"validation.msg.loan.transaction.amount.not.greater.than.zero": "ចំនួនសេវាត្រូវតែធំជាង 0។",

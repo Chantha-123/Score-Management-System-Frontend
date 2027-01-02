@@ -434,6 +434,7 @@
                     resourceFactory.LoanAccountResource.getLoanAccountDetails({loanId: scope.accountId}, function (loan) {
                         scope.outstandingPrincipal = loan.summary.principalOutstanding;
                         scope.chargeFeeDecimals = loan.currency.decimalPlaces;
+                        scope.chargeFeeMultiplesOf = loan.currency.inMultiplesOf;
                         resourceFactory.chargeResource.getAllCharges(function (charges) {
                             // on-demand (chargeTimeType 17) charges in the loan's currency
                             scope.onDemandCharges = _.filter(charges, function (charge) {
@@ -522,6 +523,20 @@
             var toNumber = function (value) {
                 return Number(String(value === undefined || value === null ? '' : value).replace(/,/g, ''));
             };
+            // same rounding as the server: to the loan's multiple when one is set (halfway goes up), otherwise to its
+            // decimals (halfway goes to the even digit)
+            var roundToLoanCurrency = function (amount) {
+                var multiple = scope.chargeFeeMultiplesOf;
+                var unit = multiple > 0 ? multiple : Math.pow(10, -scope.chargeFeeDecimals);
+                // drops binary noise such as 1.005 * 100 = 100.49999999999999
+                var units = Number((amount / unit).toFixed(6));
+                var whole = Math.floor(units);
+                var rest = Number((units - whole).toFixed(6));
+                if (rest > 0.5 || (rest === 0.5 && (multiple > 0 || whole % 2 === 1))) {
+                    whole += 1;
+                }
+                return Number((whole * unit).toFixed(scope.chargeFeeDecimals));
+            };
             var chargeFeeAmountForRate = function (charge, rate) {
                 var amount = scope.outstandingPrincipal * rate / 100;
                 if (charge.minCap && amount < charge.minCap) {
@@ -530,7 +545,7 @@
                 if (charge.maxCap && amount > charge.maxCap) {
                     amount = charge.maxCap;
                 }
-                return Number(amount.toFixed(scope.chargeFeeDecimals));
+                return roundToLoanCurrency(amount);
             };
             scope.onChargeFeeChange = function () {
                 var charge = _.findWhere(scope.onDemandCharges, {id: scope.formData.chargeId});
@@ -561,10 +576,10 @@
                     fee.rate = fee.adjusted ? undefined : fee.charge.amount;
                 }
             };
-            // the server rounds to the currency's decimals, so show the amount that will really be posted
+            // the server rounds to the loan's decimals and multiple, so show the amount that will really be posted
             scope.roundChargeFeeAmount = function () {
                 if (scope.chargeFee.amount > 0) {
-                    scope.chargeFee.amount = Number(Number(scope.chargeFee.amount).toFixed(scope.chargeFeeDecimals));
+                    scope.chargeFee.amount = roundToLoanCurrency(Number(scope.chargeFee.amount));
                 }
             };
             scope.waiveFeeLock = function () {

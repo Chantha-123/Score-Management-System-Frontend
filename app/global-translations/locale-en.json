@@ -1669,6 +1669,7 @@
   "error.msg.loan.fee.lock.waiver.already.used": "The waiver cannot be undone because later installments have already been repaid.",
   "error.msg.loan.fee.lock.loan.not.active": "Fees can only be waived on an active loan.",
   "error.msg.loan.charge.fee.amount.rounds.to.zero": "The fee is zero after rounding. Enter a larger fee or waive it.",
+  "error.msg.loan.transaction.amount.does.not.fit.rounding": "Amount {{params[0].value}} does not fit this loan's rounding settings. The nearest accepted amount is {{params[1].value}}.",
   "validation.msg.loan.transaction.note.cannot.be.blank": "Enter a reason to change or waive the fee.",
   "validation.msg.loan.transaction.amount.not.greater.than.zero": "Fee amount must be greater than 0.",
   "validation.msg.loan.transaction.rate.not.greater.than.zero": "Fee rate must be greater than 0.",
